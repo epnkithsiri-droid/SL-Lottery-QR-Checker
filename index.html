@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ලොතරැයි ප්‍රතිඵල පරීක්ෂක - Lottery Result Checker</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans Sinhala", Arial, sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 16px;
+      color: #111827;
+    }
+    .app-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #1e3a8a;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 14px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 11px 12px;
+      font-size: 15px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #1d4ed8;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #1d4ed8;
+      color: #fff;
+    }
+    .btn-scan {
+      width: 100%;
+      background: #0f766e;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .btn-stop {
+      width: 100%;
+      background: #dc2626;
+      color: #fff;
+      margin-top: 8px;
+      display: none;
+    }
+    #reader {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .ticket-card {
+      background: #fdecec;
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      border: 1px solid #f5d0d0;
+    }
+    .ticket-card-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ea580c;
+      margin-bottom: 6px;
+    }
+    .ticket-meta {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    .ticket-day {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 14px;
+    }
+    .balls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .letter-box {
+      background: #111827;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      min-width: 38px;
+      height: 44px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+    }
+    .num-ball {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      color: #111827;
+      font-size: 17px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .num-ball.purple {
+      border-color: #7e22ce;
+    }
+    .special-char-box {
+      background: #111827;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      min-width: 38px;
+      height: 44px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+    }
+    .num-ball.kapruka-ball {
+      border-color: #f9a8d4;
+      background: #fff5f7;
+    }
+    .num-ball.kapruka-last {
+      background: #fbcfe8;
+      border-color: #111827;
+      color: #111827;
+    }
+    .special-btn {
+      background: #dc2626;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+    }
+    .special-box {
+      margin: 12px auto 6px;
+      max-width: 340px;
+      background: #ffffff;
+      border: 2px solid #dc2626;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .special-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin-bottom: 8px;
+    }
+    .special-digits {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .special-digit {
+      width: 32px;
+      height: 36px;
+      border-radius: 6px;
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      color: #111827;
+      font-size: 17px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vadi-box {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 18px;
+      border: 1.5px solid #9ca3af;
+      color: #374151;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .info-box {
+      background: #f9fafb;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .card-footer-tag {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .raw-qr {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #6b7280;
+      word-break: break-all;
+    }
+    .history-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .history-chip {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <div class="card">
+      <h2>ලොතරැයි ප්‍රතිඵල පරීක්ෂක</h2>
+      <div class="subtitle">Draw Number ඇතුළත් කරන්න හෝ QR Code Scan කරන්න</div>
+
+      <div class="search-row">
+        <input type="text" id="manualInput" placeholder="Draw Number (උදා: 3202, 5537, 584, 1206, 3376)" />
+        <button class="btn-primary" onclick="manualSearch()">බලන්න</button>
+      </div>
+
+      <button class="btn-scan" id="startScanBtn" onclick="startScanner()">QR Code Scan කරන්න</button>
+      <button class="btn-stop" id="stopScanBtn" onclick="stopScanner()">Scanner නවතන්න</button>
+      <div id="reader"></div>
+    </div>
+
+    <div id="result" class="card ticket-card">
+      <div class="info-box">
+        Draw Number එකක් ඇතුළත් කර <b>"බලන්න"</b> ඔබන්න හෝ QR Code Scan කරන්න.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="history-title">මෑතදී පරීක්ෂා කළ ඒවා</div>
+      <div id="history" class="history-list">
+        <span style="font-size:12px;color:#6b7280;">තවම ඉතිහාසයක් නැත</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lotteryResults = [];
+    let html5QrCode = null;
+    let isScanning = false;
+    let searchHistory = [];
+
+    async function loadResultsData() {
+      try {
+        const res = await fetch("results.json?v=" + Date.now());
+        if (res.ok) {
+          lotteryResults = await res.json();
+        }
+      } catch (err) {
+        console.error("results.json load error:", err);
+      }
+    }
+
+    function getSinhalaDayName(dateStr) {
+      if (!dateStr) return "";
+      const clean = String(dateStr).trim().replace(/\./g, "-");
+      const parts = clean.split("-");
+      if (parts.length !== 3) return "";
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(d.getTime())) return "";
+      const days = [
+        "ඉරිදා",
+        "සඳුදා",
+        "අඟහරුවාදා",
+        "බදාදා",
+        "බ්‍රහස්පතින්දා",
+        "සිකුරාදා",
+        "සෙනසුරාදා"
+      ];
+      return days[d.getDay()] || "";
+    }
+
+    function parseTicketDetails(rawText) {
+      const text = String(rawText || "").trim();
+      const drawMatch = text.match(/\b(\d{3,5})\b/);
+      const drawNumber = drawMatch ? drawMatch[1] : text;
+      const nameMap = {
+        "3202": "Ada Kotipathi",
+        "5537": "Shanida",
+        "584": "Jaya Sampatha",
+        "1206": "Sasiri",
+        "3376": "Super Ball",
+        "4644":"Govisetha",
+        "2750":"Mega Power",
+        "2432":"Dhana Nidhanaya",
+        "1711":"Handahana",
+        "0977":"Ada Sampatha",
+        "0670":"NLB Jaya",
+        "0065":"Ayubo",
+        "3202": "Ada Kotipathi",
+        "5537": "Shanida",
+        "584": "Jaya Sampatha",
+        "1206": "Sasiri",
+        "3376": "Super Ball",
+        "4644": "Govisetha",
+        "2750": "Mega Power",
+        "2432": "Dhana Nidhanaya",
+        "1711": "Handahana",
+        "0977": "Ada Sampatha",
+        "0670": "NLB Jaya",
+        "0065": "Ayubo",
+        "77": "Waasi",
+        "1111": "Supiri Dhana Sampatha",
+        "1207": "Sasiri",
+        "5089": "Lagna Wasana",
+        "2553": "Kapruka",
+        "585": "Jaya Sampatha",
+        "3203": "Ada Kotipathi",
+        "519": "Suba-dawusak",
+        "671": "NLB Jaya",
+        "2751": "Mega Power",
+        "5538":"Sanida",
+        "3377":"Super Ball"
+      };
+
+   
+      return {
+        drawNumber,
+        lotteryName: nameMap[drawNumber] || "ලොතරැයි ප්‍රතිඵලය",
+        drawDate: "2026-12-15"
+      };
+    }
+
+    function renderWinningBalls(winningStr, specialVal, drawNum) {
+      const raw = String(winningStr || "").trim();
+      if (!raw) return "";
+      const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
+      const isPurple = String(drawNum) === "1206";
+      const isKapruka = String(drawNum) === "2552";
+      const hasSpecial = Boolean(specialVal && String(specialVal).trim());
+
+      let html = `<div class="balls-row">`;
+      tokens.forEach((tok, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === tokens.length - 1;
+
+        if (/^[A-Za-z]+$/.test(tok) || (isKapruka && isFirst)) {
+          html += `<span class="${isKapruka && isFirst ? "special-char-box" : "letter-box"}">${tok.toUpperCase()}</span>`;
+        } else if (isKapruka) {
+          const extraClass = isLast ? "kapruka-last" : "kapruka-ball";
+          html += `<span class="num-ball ${extraClass}">${tok}</span>`;
+        } else {
+          html += `<span class="num-ball ${isPurple ? "purple" : ""}">${tok}</span>`;
+        }
+      });
+
+      if (hasSpecial) {
+        html += `<button type="button" class="special-btn" onclick="toggleSpecialPanel()">SPECIAL<br>DRAW</button>`;
+      }
+      html += `</div>`;
+
+      return html;
+    }
+
+    function renderSpecialNumberBox(specialStr, drawNum) {
+      if (!specialStr || !String(specialStr).trim()) return "";
+      const digits = String(specialStr).replace(/\s+/g, "").split("");
+      const labelText = String(drawNum) === "3376"
+        ? "රු. 25,000/- සඳහා විශේෂ අංකය"
+        : "රු. 50,000/- සඳහා විශේෂ අංකය";
+
+      return `
+        <div id="special-panel" class="special-box" style="display: none;">
+          <div class="special-label">${labelText}</div>
+          <div class="special-digits">
+            ${digits.map(d => `<span class="special-digit">${d}</span>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSpecialPanel() {
+      const panel = document.getElementById("special-panel");
+      if (!panel) return;
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+
+    function addToHistory(drawNum, label) {
+      if (!drawNum) return;
+      searchHistory = [
+        { draw: String(drawNum), label: label || String(drawNum) },
+        ...searchHistory.filter(item => item.draw !== String(drawNum))
+      ].slice(0, 6);
+
+      const box = document.getElementById("history");
+      box.innerHTML = searchHistory
+        .map(item => `<span class="history-chip" onclick="quickCheck('${item.draw}')">${item.label} (${item.draw})</span>`)
+        .join("");
+    }
+
+    function quickCheck(drawNum) {
+      document.getElementById("manualInput").value = drawNum;
+      checkLotteryResult(drawNum);
+    }
+
+    async function checkLotteryResult(qrText) {
+      const cleanQR = String(qrText || "").trim();
+      const resultDiv = document.getElementById("result");
+      if (!cleanQR) return;
+
+      if (!lotteryResults.length) {
+        await loadResultsData();
+      }
+
+      const details = parseTicketDetails(cleanQR);
+      const matchedItem = lotteryResults.find(
+        item => String(item.draw || "").trim() === String(details.drawNumber).trim()
+      );
+
+      if (matchedItem) {
+        const dayName = getSinhalaDayName(matchedItem.date);
+        let specialVal = matchedItem.special_number || "";
+        if (!specialVal && String(matchedItem.draw) === "5537") {
+          specialVal = "4 8 0 1 5";
+        } else if (!specialVal && String(matchedItem.draw) === "3376") {
+          specialVal = "4 3 8 1 9";
+        }
+        function getZodiacSvg(zodiacStr = "") {
+          const s = String(zodiacStr).toLowerCase();
+          if (s.includes("taurus") || s.includes("වෘෂභ")) {
+            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M5 5c1.5 3 4 4 7 4s5.5-1 7-4"/></svg>`;
+          }
+        
+        if (s.includes("libra") || s.includes("තුලා")) {
+          return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M5 19h14"/><path d="M5 9h14"/><path d="M5 9l-2 5h4l-2-5z"/><path d="M19 9l-2 5h4l-2-5z"/></svg>`;
+        }
+        if (s.includes("aries") || s.includes("මේෂ")) {
+          return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M12 9c0-3.5-2.5-5.5-5-5.5S3 5.5 3 8c0 2 1.5 3.5 3.5 3.5"/><path d="M12 9c0-3.5 2.5-5.5 5-5.5S21 5.5 21 8c0 2-1.5 3.5-3.5 3.5"/></svg>`;
+        }
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
+
+          return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
+        }
+
+        const zodiacHtml = matchedItem.zodiac
+          ? `<div class="zodiac-box" style="display:inline-flex;align-items:center;gap:10px;padding:8px 14px;margin:8px 0;border-radius:12px;background:#f3e8ff;border:1px solid #d8b4fe;font-weight:600;">${getZodiacSvg(matchedItem.zodiac)}<span>${matchedItem.zodiac}</span></div>`
+          : "";
+
+
+        resultDiv.innerHTML = `
+          <div class="ticket-card-title">${matchedItem.name}</div>
+          <div class="ticket-meta">දිනුම් අදින අංකය - ${matchedItem.draw} | ${matchedItem.date}</div>
+          ${dayName ? `<div class="ticket-day">${dayName}</div>` : ""}
+         
+          ${zodiacHtml}
+
+          ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw)}
+          ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
+          <div class="card-footer-tag">තහවුරු කළ ප්‍රතිඵල</div>
+          <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
+        `;
+        addToHistory(matchedItem.draw, matchedItem.name);
+      } else {
+        const dayName = getSinhalaDayName(details.drawDate);
+        resultDiv.innerHTML = `
+          <div class="ticket-card-title">${details.lotteryName}</div>
+          <div class="ticket-meta">දිනුම් අදින අංකය - ${details.drawNumber} | ${details.drawDate}</div>
+          ${dayName ? `<div class="ticket-day">${dayName}</div>` : ""}
+          <div class="info-box" style="border-left-color:#d97706;">
+            මෙම Draw Number එකට අදාළ ප්‍රතිඵල තවම <code>results.json</code> හි ඇතුළත් කර නැත.
+          </div>
+          <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
+        `;
+        addToHistory(details.drawNumber, details.lotteryName);
+      }
+    }
+
+    function manualSearch() {
+      const val = document.getElementById("manualInput").value.trim();
+      if (!val) {
+        alert("කරුණාකර Draw Number එකක් ඇතුළත් කරන්න.");
+        return;
+      }
+      checkLotteryResult(val);
+    }
+
+    async function startScanner() {
+      if (isScanning) return;
+      try {
+        if (!html5QrCode) {
+          html5QrCode = new Html5Qrcode("reader");
+        }
+        document.getElementById("startScanBtn").style.display = "none";
+        document.getElementById("stopScanBtn").style.display = "block";
+        isScanning = true;
+
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 230, height: 230 } },
+          async (decodedText) => {
+            await stopScanner();
+            checkLotteryResult(decodedText);
+          },
+          () => {}
+        );
+      } catch (err) {
+        isScanning = false;
+        document.getElementById("startScanBtn").style.display = "block";
+        document.getElementById("stopScanBtn").style.display = "none";
+        alert("Camera open කිරීමට නොහැකි විය: " + err);
+      }
+    }
+
+    async function stopScanner() {
+      if (html5QrCode && isScanning) {
+        try {
+          await html5QrCode.stop();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      isScanning = false;
+      document.getElementById("startScanBtn").style.display = "block";
+      document.getElementById("stopScanBtn").style.display = "none";
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    loadResultsData();
+  </script>
+</body>
+</html>
