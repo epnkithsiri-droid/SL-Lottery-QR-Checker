@@ -280,5 +280,45 @@
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
+  },
+    {
+    "name": "Kapruka",
+    "provider": "DLB",
+    "draw": "2554",
+    "date": "2026-12-17",
+    "winning_numbers": "M 09 46 53 55 19",
+    "letterColor": "#111827",
+    "specialNumbers": ["19"],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Sasiri",
+    "provider": "DLB",
+    "draw": "1208",
+    "date": "2026-12-17",
+    "winning_numbers": "22 28 30",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Supiri Dhana Sampatha",
+    "provider": "DLB",
+    "draw": "1112",
+    "date": "2026-12-17",
+    "winning_numbers": "A 9 8 0 6 0 3",
+    "letterColor": "#2563eb",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Waasi",
+    "provider": "DLB",
+    "draw": "78",
+    "date": "2026-12-17",
+    "winning_numbers": "N 56 58 06",
+    "letterColor": "#111827",
+    "specialNumbers": ["06"],
+    "specialColor": "#dc2626"
   }
 ]
