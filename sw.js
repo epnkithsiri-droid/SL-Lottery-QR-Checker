@@ -1,4 +1,4 @@
-const CACHE_NAME = "lottery-checker-v1";
+const CACHE_NAME = "lottery-checker-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -28,6 +28,8 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   const isDataOrHtml =
     url.pathname.endsWith("/results.json") ||
     url.pathname.endsWith("/index.html") ||
@@ -35,13 +37,24 @@ self.addEventListener("fetch", (event) => {
 
   if (isDataOrHtml) {
     event.respondWith(
-      fetch(event.request)
+      fetch(new Request(event.request, { cache: "no-store" }))
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          if (response && response.ok) {
+            const clone = response.clone();
+            const cacheKey = url.pathname.endsWith("/results.json")
+              ? new Request("./results.json")
+              : event.request;
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, clone));
+          }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(async () => {
+          const cache = await caches.open(CACHE_NAME);
+          if (url.pathname.endsWith("/results.json")) {
+            return (await cache.match("./results.json")) || caches.match(event.request);
+          }
+          return (await cache.match(event.request)) || cache.match("./index.html");
+        })
     );
   } else {
     event.respondWith(
