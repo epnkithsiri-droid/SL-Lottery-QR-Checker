@@ -397,7 +397,8 @@
         "5090":"Lagna Wasanawa",
         "1713":"Handahana",
         "5539":"Sanida Wasanawa",
-        "3378":"Super Ball"
+        "3378":"Super Ball",
+        "520":"Suba-dawasak"
       };
 
       const latestDate = lotteryResults.length
@@ -472,6 +473,29 @@
         </div>
       `;
     }
+function renderPromotionalBoxes(item = {}) {
+  const p1 = String(item.promotional_1 || "").trim();
+  const p2 = String(item.promotional_2 || "").trim();
+  if (!p1 && !p2) return "";
+
+  const makeBox = (label, val, extraClass = "") => {
+    if (!val) return "";
+    const tokens = val.split(/\s+/).filter(Boolean);
+    return `
+      <div class="promo-box ${extraClass}">
+        <div class="promo-title">${label}</div>
+        <div class="promo-digits">
+          ${tokens.map(t => `<span class="promo-digit">${t}</span>`).join("")}
+        </div>
+      </div>
+    `;
+  };
+
+  return (
+    makeBox("Promotional No. 1", p1, "") +
+    makeBox("Promotional No. 2", p2, "promo-2")
+  );
+}
 
     function toggleSpecialPanel() {
       const panel = document.getElementById("special-panel");
@@ -551,6 +575,7 @@
           ${zodiacHtml}
           ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, meta)}
           ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
+          ${renderPromotionalBoxes(matchedItem)} 
           <div class="card-footer-tag">තහවුරු කළ ප්‍රතිඵල</div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
         `;
