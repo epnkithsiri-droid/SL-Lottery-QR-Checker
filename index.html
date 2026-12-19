@@ -118,7 +118,8 @@
       gap: 10px;
       margin: 12px 0 16px;
     }
-    .letter-box {
+    .letter-box,
+    .special-char-box {
       background: #111827;
       color: #ffffff;
       font-size: 20px;
@@ -146,19 +147,6 @@
     }
     .num-ball.purple {
       border-color: #7e22ce;
-    }
-    .special-char-box {
-      background: #111827;
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 800;
-      min-width: 38px;
-      height: 44px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 10px;
     }
     .num-ball.kapruka-ball {
       border-color: #f9a8d4;
@@ -210,17 +198,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-    .vadi-box {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 18px;
-      border: 1.5px solid #9ca3af;
-      color: #374151;
-      font-size: 15px;
-      font-weight: 700;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.45);
     }
     .info-box {
       background: #f9fafb;
@@ -304,7 +281,8 @@
       try {
         const res = await fetch("results.json?v=" + Date.now());
         if (res.ok) {
-          lotteryResults = await res.json();
+          const data = await res.json();
+          lotteryResults = Array.isArray(data) ? data : [];
         }
       } catch (err) {
         console.error("results.json load error:", err);
@@ -332,21 +310,9 @@
 
     function parseTicketDetails(rawText) {
       const text = String(rawText || "").trim();
-      const drawMatch = text.match(/\b(\d{3,5})\b/);
+      const drawMatch = text.match(/\b(\d{2,5})\b/);
       const drawNumber = drawMatch ? drawMatch[1] : text;
       const nameMap = {
-        "3202": "Ada Kotipathi",
-        "5537": "Shanida",
-        "584": "Jaya Sampatha",
-        "1206": "Sasiri",
-        "3376": "Super Ball",
-        "4644":"Govisetha",
-        "2750":"Mega Power",
-        "2432":"Dhana Nidhanaya",
-        "1711":"Handahana",
-        "0977":"Ada Sampatha",
-        "0670":"NLB Jaya",
-        "0065":"Ayubo",
         "3202": "Ada Kotipathi",
         "5537": "Shanida",
         "584": "Jaya Sampatha",
@@ -369,54 +335,64 @@
         "519": "Suba-dawusak",
         "671": "NLB Jaya",
         "2751": "Mega Power",
-        "5538":"Sanida",
-        "3377":"Super Ball",
-        "979":"Ada Sampatha",
-        "67":"Ayubo",
-        "2434":"Dhana Nidhanaya",
-        "4646":"Govisetha",
-        "6404":"Mahajana Sampatha",
-        "2752":"Mega Power",
-        "672":"NLB Jaya",
-        "3204":"Ada Kotipathi",
-        "586":"Jaya Sampatha"
+        "5538": "Shanida",
+        "3377": "Super Ball",
+        "979": "Ada Sampatha",
+        "67": "Ayubo",
+        "2434": "Dhana Nidhanaya",
+        "4646": "Govisetha",
+        "6404": "Mahajana Sampatha",
+        "2752": "Mega Power",
+        "672": "NLB Jaya",
+        "3204": "Ada Kotipathi",
+        "586": "Jaya Sampatha"
       };
 
-   
+      const latestDate = lotteryResults.length
+        ? lotteryResults[0].date || ""
+        : "";
+
       return {
         drawNumber,
         lotteryName: nameMap[drawNumber] || "ලොතරැයි ප්‍රතිඵලය",
-        drawDate: "2026-12-15"
+        drawDate: latestDate
       };
     }
 
-   function renderWinningBalls(winningStr, specialVal, drawNum, meta = {}) {
-  
+    function renderWinningBalls(winningStr, specialVal, drawNum, meta = {}) {
       const raw = String(winningStr || "").trim();
       if (!raw) return "";
       const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
       const isPurple = String(drawNum) === "1206";
-      const isKapruka = String(drawNum) === "2552";
+      const isKapruka = String(drawNum) === "2552" || String(drawNum) === "2553";
       const hasSpecial = Boolean(specialVal && String(specialVal).trim());
-  const specialNums = Array.isArray(meta.specialNumbers) ? meta.specialNumbers.map(String) : [];
-const letterStyle = meta.letterColor ? ` style="background:${meta.letterColor}"` : "";
-const specialColor = meta.specialColor || "#dc2626";
 
-     let html = `<div class="balls-row">`;
+      const specialNums = Array.isArray(meta.specialNumbers)
+        ? meta.specialNumbers.map(n => String(n).trim())
+        : [];
+      const letterStyle = meta.letterColor
+        ? ` style="background:${meta.letterColor};border-color:${meta.letterColor};"`
+        : "";
+      const specialColor = meta.specialColor || "#dc2626";
+
+      let html = `<div class="balls-row">`;
       tokens.forEach((tok, idx) => {
         const isFirst = idx === 0;
         const isLast = idx === tokens.length - 1;
+        const cleanTok = String(tok).trim();
 
-        if (/^[A-Za-z]+$/.test(tok) || (isKapruka && isFirst)) {
-          html += `<span class="${isKapruka && isFirst ? "special-char-box" : "letter-box"}">${tok.toUpperCase()}</span>`;
+        if (/^[A-Za-z]+$/.test(cleanTok) || (isKapruka && isFirst)) {
+          const boxClass = isKapruka && isFirst ? "special-char-box" : "letter-box";
+          html += `<span class="${boxClass}"${letterStyle}>${cleanTok.toUpperCase()}</span>`;
         } else if (isKapruka) {
           const extraClass = isLast ? "kapruka-last" : "kapruka-ball";
-          html += `<span class="num-ball ${extraClass}">${tok}</span>`;
+          html += `<span class="num-ball ${extraClass}">${cleanTok}</span>`;
         } else {
-          const isSpecialNum = specialNums.includes(String(tok));
-const numStyle = isSpecialNum ? ` style="background:${specialColor}"` : "";
-html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${tok}</span>`;
-
+          const isSpecialNum = specialNums.includes(cleanTok);
+          const numStyle = isSpecialNum
+            ? ` style="background:${specialColor};border-color:${specialColor};color:#ffffff;"`
+            : "";
+          html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${cleanTok}</span>`;
         }
       });
 
@@ -469,6 +445,20 @@ html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${tok}</s
       checkLotteryResult(drawNum);
     }
 
+    function getZodiacSvg(zodiacStr = "") {
+      const s = String(zodiacStr).toLowerCase();
+      if (s.includes("taurus") || s.includes("වෘෂභ")) {
+        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M5 5c1.5 3 4 4 7 4s5.5-1 7-4"/></svg>`;
+      }
+      if (s.includes("libra") || s.includes("තුලා")) {
+        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M5 19h14"/><path d="M5 9h14"/><path d="M5 9l-2 5h4l-2-5z"/><path d="M19 9l-2 5h4l-2-5z"/></svg>`;
+      }
+      if (s.includes("aries") || s.includes("මේෂ")) {
+        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M12 9c0-3.5-2.5-5.5-5-5.5S3 5.5 3 8c0 2 1.5 3.5 3.5 3.5"/><path d="M12 9c0-3.5 2.5-5.5 5-5.5S21 5.5 21 8c0 2-1.5 3.5-3.5 3.5"/></svg>`;
+      }
+      return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
+    }
+
     async function checkLotteryResult(qrText) {
       const cleanQR = String(qrText || "").trim();
       const resultDiv = document.getElementById("result");
@@ -491,36 +481,23 @@ html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${tok}</s
         } else if (!specialVal && String(matchedItem.draw) === "3376") {
           specialVal = "4 3 8 1 9";
         }
-        function getZodiacSvg(zodiacStr = "") {
-          const s = String(zodiacStr).toLowerCase();
-          if (s.includes("taurus") || s.includes("වෘෂභ")) {
-            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M5 5c1.5 3 4 4 7 4s5.5-1 7-4"/></svg>`;
-          }
-        
-        if (s.includes("libra") || s.includes("තුලා")) {
-          return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M5 19h14"/><path d="M5 9h14"/><path d="M5 9l-2 5h4l-2-5z"/><path d="M19 9l-2 5h4l-2-5z"/></svg>`;
-        }
-        if (s.includes("aries") || s.includes("මේෂ")) {
-          return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M12 9c0-3.5-2.5-5.5-5-5.5S3 5.5 3 8c0 2 1.5 3.5 3.5 3.5"/><path d="M12 9c0-3.5 2.5-5.5 5-5.5S21 5.5 21 8c0 2-1.5 3.5-3.5 3.5"/></svg>`;
-        }
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
-
-          return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
-        }
 
         const zodiacHtml = matchedItem.zodiac
           ? `<div class="zodiac-box" style="display:inline-flex;align-items:center;gap:10px;padding:8px 14px;margin:8px 0;border-radius:12px;background:#f3e8ff;border:1px solid #d8b4fe;font-weight:600;">${getZodiacSvg(matchedItem.zodiac)}<span>${matchedItem.zodiac}</span></div>`
           : "";
 
+        const meta = {
+          letterColor: matchedItem.letterColor,
+          specialNumbers: matchedItem.specialNumbers,
+          specialColor: matchedItem.specialColor
+        };
 
         resultDiv.innerHTML = `
           <div class="ticket-card-title">${matchedItem.name}</div>
           <div class="ticket-meta">දිනුම් අදින අංකය - ${matchedItem.draw} | ${matchedItem.date}</div>
           ${dayName ? `<div class="ticket-day">${dayName}</div>` : ""}
-         
           ${zodiacHtml}
-
-          ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw)}
+          ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, meta)}
           ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
           <div class="card-footer-tag">තහවුරු කළ ප්‍රතිඵල</div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
@@ -530,7 +507,7 @@ html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${tok}</s
         const dayName = getSinhalaDayName(details.drawDate);
         resultDiv.innerHTML = `
           <div class="ticket-card-title">${details.lotteryName}</div>
-          <div class="ticket-meta">දිනුම් අදින අංකය - ${details.drawNumber} | ${details.drawDate}</div>
+          <div class="ticket-meta">දිනුම් අදින අංකය - ${details.drawNumber}${details.drawDate ? ` | ${details.drawDate}` : ""}</div>
           ${dayName ? `<div class="ticket-day">${dayName}</div>` : ""}
           <div class="info-box" style="border-left-color:#d97706;">
             මෙම Draw Number එකට අදාළ ප්‍රතිඵල තවම <code>results.json</code> හි ඇතුළත් කර නැත.
