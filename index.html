@@ -439,6 +439,10 @@
       const specialColor = meta.specialColor || "#dc2626";
 
       let html = `<div class="balls-row">`;
+        const letter = meta && meta.letter ? String(meta.letter).trim() : "";
+  if (letter) {
+    html += `<span class="letter-ball"${letterStyle}>${letter}</span>`;
+  }
       tokens.forEach((tok, idx) => {
         const isFirst = idx === 0;
         const isLast = idx === tokens.length - 1;
