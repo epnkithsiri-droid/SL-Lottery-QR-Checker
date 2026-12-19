@@ -162,6 +162,10 @@
       border-color: #111827;
       color: #111827;
     }
+    .num-ball.bonus-ball {
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
     .special-btn {
       background: #dc2626;
       color: #ffffff;
@@ -435,7 +439,7 @@
 
       const safeMeta = meta || {};
       const specialNums = Array.isArray(safeMeta.specialNumbers)
-        ? safeMeta.specialNumbers.map(n => String(n).trim())
+        ? safeMeta.specialNumbers.map(n => String(n).trim()).filter(Boolean)
         : [];
       const letterStyle = safeMeta.letterColor
         ? ` style="background:${safeMeta.letterColor};border-color:${safeMeta.letterColor};"`
@@ -473,6 +477,15 @@
           html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${cleanTok}</span>`;
         }
       });
+
+      if (specialNums.length) {
+        const existingSet = new Set(loopTokens.map(t => String(t).trim()));
+        specialNums.forEach(num => {
+          if (!num || existingSet.has(num)) return;
+          const bonusStyle = ` style="background:${specialColor};border-color:${specialColor};color:#ffffff;"`;
+          html += `<span class="num-ball bonus-ball"${bonusStyle}>${num}</span>`;
+        });
+      }
 
       if (hasSpecial) {
         html += `<button type="button" class="special-btn" onclick="toggleSpecialPanel()">SPECIAL<br>DRAW</button>`;
