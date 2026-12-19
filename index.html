@@ -418,7 +418,9 @@
         "6405": "Mahajana Sampatha",
         "1714":"Handahana",
         "5091":"Lagna Wasanawa",
-        "521":"Suba Dawasak"
+        "521":"Suba Dawasak",
+        "5540":"Sanida",
+        "3379":"Super Ball"
       };
 
       const latestDate = lotteryResults.length
@@ -501,7 +503,7 @@
     function renderSpecialNumberBox(specialStr, drawNum) {
       if (!specialStr || !String(specialStr).trim()) return "";
       const digits = String(specialStr).replace(/\s+/g, "").split("");
-      const labelText = String(drawNum) === "3376"
+      const labelText = (String(drawNum) === "3376" || String(drawNum) === "3379")
         ? "රු. 25,000/- සඳහා විශේෂ අංකය"
         : "රු. 50,000/- සඳහා විශේෂ අංකය";
 
