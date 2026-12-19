@@ -6,7 +6,7 @@
   "scope": "./",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f4f9",
+  "background_color": "#eef2f7",
   "theme_color": "#1e3a8a",
   "orientation": "portrait",
   "icons": [
@@ -15,6 +15,12 @@
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icon-512.png",
