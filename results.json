@@ -281,7 +281,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Kapruka",
     "provider": "DLB",
     "draw": "2554",
@@ -321,7 +321,7 @@
     "specialNumbers": ["06"],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Lagna Wasana",
     "provider": "DLB",
     "draw": "5090",
@@ -343,7 +343,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Shanida",
     "provider": "DLB",
     "draw": "5539",
@@ -365,7 +365,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Suba-dawusak",
     "provider": "DLB",
     "draw": "520",
@@ -378,7 +378,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Waasi",
     "provider": "DLB",
     "draw": "79",
@@ -467,17 +467,6 @@
   },
   {
     "name": "Mahajana Sampatha",
-    "provider": "NLB",
-    "draw": "6405",
-    "date": "2026-12-18",
-    "letter": "D",
-    "winning_numbers": "1 1 6 0 0 5",
-    "letterColor": "#2563eb",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
-  {
-    "name": "Lucky 7",
     "provider": "NLB",
     "draw": "6405",
     "date": "2026-12-18",
