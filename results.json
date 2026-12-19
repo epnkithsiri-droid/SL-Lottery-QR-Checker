@@ -88,7 +88,6 @@
     "date": "2026-12-15",
     "winning_numbers": "V 04 15 30 72"
   },
-  
   {
     "name": "Ada Sampatha",
     "draw": "0977",
@@ -125,7 +124,6 @@
     "date": "2026-12-16",
     "winning_numbers": "19 32 35"
   },
-  
   {
     "name": "Kapruka",
     "draw": "2553",
@@ -144,16 +142,15 @@
     "date": "2026-12-16",
     "winning_numbers": "C 06 49 50 73"
   },
-{
-  "name": "Suba-dawusak",
-  "draw": "519",
-  "date": "2026-12-16",
-  "winning_numbers": "05 14 41",
-  "zodiac": "Taurus / වෘෂභ",
-  "promotional_1": "8 4 3 4",
-  "promotional_2": "4 3 4"
-},
-
+  {
+    "name": "Suba-dawusak",
+    "draw": "519",
+    "date": "2026-12-16",
+    "winning_numbers": "05 14 41",
+    "zodiac": "Taurus / වෘෂභ",
+    "promotional_1": "8 4 3 4",
+    "promotional_2": "4 3 4"
+  },
   {
     "name": "NLB Jaya",
     "draw": "671",
@@ -194,118 +191,94 @@
     "winning_numbers": "02 07 11 30",
     "zodiac": "Aries / මේෂ"
   },
-  [
   {
-    "lottery": "Ada Sampatha",
+    "name": "Ada Sampatha",
     "provider": "NLB",
     "draw": "979",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "T",
+    "winning_numbers": "T 9 6 0 9 6 9 0 9 6",
     "letterColor": "#2563eb",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["9", "6", "0", "9", "6", "9", "0", "9", "6"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "Ayubo",
+    "name": "Ayubo",
     "provider": "NLB",
     "draw": "67",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "Q",
+    "winning_numbers": "Q 7 0 5 9",
     "letterColor": "#2563eb",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["7", "0", "5", "9"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "Dhana Nidhanaya",
+    "name": "Dhana Nidhanaya",
     "provider": "NLB",
     "draw": "2434",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "S",
+    "winning_numbers": "S 28 46 55 68",
     "letterColor": "#2563eb",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["28", "46", "55", "68"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "Govisetha",
+    "name": "Govisetha",
     "provider": "DLB",
     "draw": "4646",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "S",
+    "winning_numbers": "S 12 30 64 73",
     "letterColor": "#2563eb",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["12", "30", "64", "73"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "Mahajana Sampatha",
+    "name": "Mahajana Sampatha",
     "provider": "NLB",
     "draw": "6404",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "T",
+    "winning_numbers": "T 6 4 9 0 9 6",
     "letterColor": "#2563eb",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["6", "4", "9", "0", "9", "6"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "Mega Power",
+    "name": "Mega Power",
     "provider": "NLB",
     "draw": "2752",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "K",
+    "winning_numbers": "K 6 8 28 40",
     "letterColor": "#2563eb",
     "specialNumbers": ["6"],
-    "specialColor": "#dc2626",
-    "numbers": ["6", "8", "28", "40"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "NLB Jaya",
+    "name": "NLB Jaya",
     "provider": "NLB",
     "draw": "672",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "H",
+    "winning_numbers": "H 7 6 2 2",
     "letterColor": "#2563eb",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["7", "6", "2", "2"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "Ada Kotipathi",
+    "name": "Ada Kotipathi",
     "provider": "DLB",
     "draw": "3204",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "S",
+    "winning_numbers": "S 11 19 31 57",
     "letterColor": "#2563eb",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["11", "19", "31", "57"]
+    "specialColor": "#dc2626"
   },
   {
-    "lottery": "Jaya Sampatha",
+    "name": "Jaya Sampatha",
     "provider": "DLB",
     "draw": "586",
     "date": "2026-12-17",
-    "day": "Thursday",
-    "specialLetter": "A",
+    "winning_numbers": "A 0 6 0 3",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": "#dc2626",
-    "numbers": ["0", "6", "0", "3"]
+    "specialColor": "#dc2626"
   }
 ]
-
-
-
-
-
