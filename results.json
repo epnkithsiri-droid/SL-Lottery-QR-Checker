@@ -475,5 +475,40 @@
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
+  },
+    {
+    "name": "Handahana",
+    "provider": "NLB",
+    "draw": "1714",
+    "date": "2026-12-18",
+    "winning_numbers": "09 36 54 62",
+    "zodiac": "Virgo / කන්‍යා",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Lagna Wasana",
+    "provider": "DLB",
+    "draw": "5091",
+    "date": "2026-12-18",
+    "winning_numbers": "17 21 28 47",
+    "zodiac": "Gemini / මිථුන",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Suba-dawusak",
+    "provider": "NLB",
+    "draw": "521",
+    "date": "2026-12-18",
+    "winning_numbers": "10 50 58",
+    "zodiac": "Cancer / කටක",
+    "promotional_1": "2 8 6 6",
+    "promotional_2": "8 6 6",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   }
 ]
