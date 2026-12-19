@@ -443,9 +443,15 @@
   if (letter) {
     html += `<span class="letter-ball"${letterStyle}>${letter}</span>`;
   }
-      tokens.forEach((tok, idx) => {
+        const firstTok = String(tokens[0] || "").trim();
+  const loopTokens =
+    letter && /^[A-Za-z]+$/.test(firstTok) && firstTok.toUpperCase() === letter.toUpperCase()
+      ? tokens.slice(1)
+      : tokens;
+
+      loopTokens.forEach((tok, idx) => {
         const isFirst = idx === 0;
-        const isLast = idx === tokens.length - 1;
+        const isLast = idx === loopTokens.length - 1;
         const cleanTok = String(tok).trim();
 
         if (/^[A-Za-z]+$/.test(cleanTok) || (isKapruka && isFirst)) {
