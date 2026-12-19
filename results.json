@@ -510,5 +510,27 @@
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
+  },
+    {
+    "name": "Shanida",
+    "provider": "DLB",
+    "draw": "5540",
+    "date": "2026-12-18",
+    "winning_numbers": "T 06 08 45 57",
+    "special_number": "5 1 5 8 6",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Super Ball",
+    "provider": "DLB",
+    "draw": "3379",
+    "date": "2026-12-18",
+    "winning_numbers": "W 46 50 57 68",
+    "special_number": "7 9 9 8 6",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   }
 ]
