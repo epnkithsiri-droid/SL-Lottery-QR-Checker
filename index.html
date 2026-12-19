@@ -381,15 +381,19 @@
       };
     }
 
-    function renderWinningBalls(winningStr, specialVal, drawNum) {
+   function renderWinningBalls(winningStr, specialVal, drawNum, meta = {}) {
+  
       const raw = String(winningStr || "").trim();
       if (!raw) return "";
       const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
       const isPurple = String(drawNum) === "1206";
       const isKapruka = String(drawNum) === "2552";
       const hasSpecial = Boolean(specialVal && String(specialVal).trim());
+  const specialNums = Array.isArray(meta.specialNumbers) ? meta.specialNumbers.map(String) : [];
+const letterStyle = meta.letterColor ? ` style="background:${meta.letterColor}"` : "";
+const specialColor = meta.specialColor || "#dc2626";
 
-      let html = `<div class="balls-row">`;
+     let html = `<div class="balls-row">`;
       tokens.forEach((tok, idx) => {
         const isFirst = idx === 0;
         const isLast = idx === tokens.length - 1;
@@ -400,7 +404,10 @@
           const extraClass = isLast ? "kapruka-last" : "kapruka-ball";
           html += `<span class="num-ball ${extraClass}">${tok}</span>`;
         } else {
-          html += `<span class="num-ball ${isPurple ? "purple" : ""}">${tok}</span>`;
+          const isSpecialNum = specialNums.includes(String(tok));
+const numStyle = isSpecialNum ? ` style="background:${specialColor}"` : "";
+html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${tok}</span>`;
+
         }
       });
 
