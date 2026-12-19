@@ -119,7 +119,8 @@
       margin: 12px 0 16px;
     }
     .letter-box,
-    .special-char-box {
+    .special-char-box,
+    .letter-ball {
       background: #111827;
       color: #ffffff;
       font-size: 20px;
@@ -131,6 +132,10 @@
       align-items: center;
       justify-content: center;
       padding: 0 10px;
+    }
+    .letter-ball {
+      min-width: 44px;
+      border: 3px solid #111827;
     }
     .num-ball {
       width: 44px;
@@ -240,49 +245,48 @@
       cursor: pointer;
     }
     .promo-box {
-  margin: 10px auto 0;
-  max-width: 340px;
-  border-radius: 12px;
-  padding: 12px 14px;
-  border: 1px solid #bfdbfe;
-  background: #eff6ff;
-}
-.promo-box.promo-2 {
-  border-color: #fecaca;
-  background: #fef2f2;
-}
-.promo-title {
-  font-size: 13px;
-  font-weight: 800;
-  color: #1d4ed8;
-  margin-bottom: 8px;
-  text-align: left;
-}
-.promo-box.promo-2 .promo-title {
-  color: #dc2626;
-}
-.promo-digits {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-.promo-digit {
-  min-width: 36px;
-  height: 38px;
-  padding: 0 8px;
-  border-radius: 8px;
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.promo-box.promo-2 .promo-digit {
-  background: #dc2626;
-}
-
+      margin: 10px auto 0;
+      max-width: 340px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+    }
+    .promo-box.promo-2 {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .promo-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .promo-box.promo-2 .promo-title {
+      color: #dc2626;
+    }
+    .promo-digits {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .promo-digit {
+      min-width: 36px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .promo-box.promo-2 .promo-digit {
+      background: #dc2626;
+    }
   </style>
 </head>
 <body>
@@ -390,24 +394,24 @@
         "672": "NLB Jaya",
         "3204": "Ada Kotipathi",
         "586": "Jaya Sampatha",
-        "2554":"Kapruka",
-        "1208":"Sasiri",
-        "1112":"Supir Dhana Sampatha",
-        "78":"Waasi",
-        "5090":"Lagna Wasanawa",
-        "1713":"Handahana",
-        "5539":"Sanida Wasanawa",
-        "3378":"Super Ball",
-        "520":"Suba-dawasak",
-        "79":"Waasi",
-        "1113":"Supiri Dhana Nidhanaya",
-        "1209":"Sasiri",
-        "2555":"Kapruka",
-        "587":"Jaya Sampatha",
-        "3205":"Ada Kotipathi",
-        "673":"NLB Jaya",
-        "2753":"Mega Power",
-        "6405":"Mahajana Sampatha",
+        "2554": "Kapruka",
+        "1208": "Sasiri",
+        "1112": "Supir Dhana Sampatha",
+        "78": "Waasi",
+        "5090": "Lagna Wasanawa",
+        "1713": "Handahana",
+        "5539": "Sanida Wasanawa",
+        "3378": "Super Ball",
+        "520": "Suba-dawasak",
+        "79": "Waasi",
+        "1113": "Supiri Dhana Nidhanaya",
+        "1209": "Sasiri",
+        "2555": "Kapruka",
+        "587": "Jaya Sampatha",
+        "3205": "Ada Kotipathi",
+        "673": "NLB Jaya",
+        "2753": "Mega Power",
+        "6405": "Mahajana Sampatha",
         "6405":"Lucky"
       };
 
@@ -430,24 +434,26 @@
       const isKapruka = String(drawNum) === "2552" || String(drawNum) === "2553";
       const hasSpecial = Boolean(specialVal && String(specialVal).trim());
 
-      const specialNums = Array.isArray(meta.specialNumbers)
-        ? meta.specialNumbers.map(n => String(n).trim())
+      const safeMeta = meta || {};
+      const specialNums = Array.isArray(safeMeta.specialNumbers)
+        ? safeMeta.specialNumbers.map(n => String(n).trim())
         : [];
-      const letterStyle = meta.letterColor
-        ? ` style="background:${meta.letterColor};border-color:${meta.letterColor};"`
+      const letterStyle = safeMeta.letterColor
+        ? ` style="background:${safeMeta.letterColor};border-color:${safeMeta.letterColor};"`
         : "";
-      const specialColor = meta.specialColor || "#dc2626";
+      const specialColor = safeMeta.specialColor || "#dc2626";
 
       let html = `<div class="balls-row">`;
-        const letter = meta && meta.letter ? String(meta.letter).trim() : "";
-  if (letter) {
-    html += `<span class="letter-ball"${letterStyle}>${letter}</span>`;
-  }
-        const firstTok = String(tokens[0] || "").trim();
-  const loopTokens =
-    letter && /^[A-Za-z]+$/.test(firstTok) && firstTok.toUpperCase() === letter.toUpperCase()
-      ? tokens.slice(1)
-      : tokens;
+      const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
+      if (letter) {
+        html += `<span class="letter-ball"${letterStyle}>${letter}</span>`;
+      }
+
+      const firstTok = String(tokens[0] || "").trim();
+      const loopTokens =
+        letter && /^[A-Za-z]+$/.test(firstTok) && firstTok.toUpperCase() === letter.toUpperCase()
+          ? tokens.slice(1)
+          : tokens;
 
       loopTokens.forEach((tok, idx) => {
         const isFirst = idx === 0;
@@ -493,29 +499,30 @@
         </div>
       `;
     }
-function renderPromotionalBoxes(item = {}) {
-  const p1 = String(item.promotional_1 || "").trim();
-  const p2 = String(item.promotional_2 || "").trim();
-  if (!p1 && !p2) return "";
 
-  const makeBox = (label, val, extraClass = "") => {
-    if (!val) return "";
-    const tokens = val.split(/\s+/).filter(Boolean);
-    return `
-      <div class="promo-box ${extraClass}">
-        <div class="promo-title">${label}</div>
-        <div class="promo-digits">
-          ${tokens.map(t => `<span class="promo-digit">${t}</span>`).join("")}
-        </div>
-      </div>
-    `;
-  };
+    function renderPromotionalBoxes(item = {}) {
+      const p1 = String(item.promotional_1 || "").trim();
+      const p2 = String(item.promotional_2 || "").trim();
+      if (!p1 && !p2) return "";
 
-  return (
-    makeBox("Promotional No. 1", p1, "") +
-    makeBox("Promotional No. 2", p2, "promo-2")
-  );
-}
+      const makeBox = (label, val, extraClass = "") => {
+        if (!val) return "";
+        const tokens = val.split(/\s+/).filter(Boolean);
+        return `
+          <div class="promo-box ${extraClass}">
+            <div class="promo-title">${label}</div>
+            <div class="promo-digits">
+              ${tokens.map(t => `<span class="promo-digit">${t}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      };
+
+      return (
+        makeBox("Promotional No. 1", p1, "") +
+        makeBox("Promotional No. 2", p2, "promo-2")
+      );
+    }
 
     function toggleSpecialPanel() {
       const panel = document.getElementById("special-panel");
@@ -552,9 +559,9 @@ function renderPromotionalBoxes(item = {}) {
       if (s.includes("aries") || s.includes("මේෂ")) {
         return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M12 9c0-3.5-2.5-5.5-5-5.5S3 5.5 3 8c0 2 1.5 3.5 3.5 3.5"/><path d="M12 9c0-3.5 2.5-5.5 5-5.5S21 5.5 21 8c0 2-1.5 3.5-3.5 3.5"/></svg>`;
       }
-        if (s.includes("sagittarius") || s.includes("ධනු")) {
-    return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="12 5 19 5 19 12"></polyline><line x1="9" y1="11" x2="13" y2="15"></line></svg>`;
-  }
+      if (s.includes("sagittarius") || s.includes("ධනු")) {
+        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="12 5 19 5 19 12"></polyline><line x1="9" y1="11" x2="13" y2="15"></line></svg>`;
+      }
       return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
     }
 
@@ -586,6 +593,7 @@ function renderPromotionalBoxes(item = {}) {
           : "";
 
         const meta = {
+          letter: matchedItem.letter,
           letterColor: matchedItem.letterColor,
           specialNumbers: matchedItem.specialNumbers,
           specialColor: matchedItem.specialColor
@@ -598,7 +606,7 @@ function renderPromotionalBoxes(item = {}) {
           ${zodiacHtml}
           ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, meta)}
           ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
-          ${renderPromotionalBoxes(matchedItem)} 
+          ${renderPromotionalBoxes(matchedItem)}
           <div class="card-footer-tag">තහවුරු කළ ප්‍රතිඵල</div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
         `;
