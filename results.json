@@ -641,5 +641,27 @@
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
+  },
+    {
+    "name": "Mega Power",
+    "provider": "NLB",
+    "draw": "2754",
+    "date": "2026-12-19",
+    "letter": "Z",
+    "winning_numbers": "12 52 61 75 77",
+    "letterColor": "#2563eb",
+    "specialNumbers": ["12"],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Waasi",
+    "provider": "DLB",
+    "draw": "80",
+    "date": "2026-12-19",
+    "letter": "E",
+    "winning_numbers": "37 54",
+    "letterColor": "#111827",
+    "specialNumbers": ["11"],
+    "specialColor": "#dc2626"
   }
 ]
