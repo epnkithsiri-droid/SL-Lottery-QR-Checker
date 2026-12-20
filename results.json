@@ -1,202 +1,392 @@
 [
   {
     "name": "Ada Kotipathi",
+    "provider": "DLB",
     "draw": "3202",
     "date": "2026-12-15",
-    "winning_numbers": "I - 08 19 38 76",
-    "special_number": ""
+    "letter": "I",
+    "zodiac": "",
+    "winning_numbers": "08 19 38 76",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Shanida",
+    "provider": "DLB",
     "draw": "5537",
     "date": "2026-12-15",
-    "winning_numbers": "H - 13 23 25 75",
-    "special_number": "4 8 0 1 5"
+    "letter": "H",
+    "zodiac": "",
+    "winning_numbers": "13 23 25 75",
+    "special_number": "4 8 0 1 5",
+    "letterColor": "#111827",
+    "specialNumbers": ["4", "8", "0", "1", "5"],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Jaya Sampatha",
+    "provider": "DLB",
     "draw": "584",
     "date": "2026-12-15",
-    "winning_numbers": "C - 9 2 8 4",
-    "special_number": ""
+    "letter": "C",
+    "zodiac": "",
+    "winning_numbers": "9 2 8 4",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Sasiri",
+    "provider": "DLB",
     "draw": "1206",
     "date": "2026-12-15",
+    "letter": "",
+    "zodiac": "",
     "winning_numbers": "35 40 41",
-    "special_number": ""
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Super Ball",
+    "provider": "DLB",
     "draw": "3376",
     "date": "2026-12-15",
-    "winning_numbers": "R - 26 51 76 78",
-    "special_number": "4 3 8 1 9"
-  },
-  {
-    "name": "වාසි",
-    "draw": "76",
-    "date": "2026-12-15",
-    "winning_numbers": "I - 19 25 01",
-    "special_number": ""
-  },
-  {
-    "name": "කප්රුක",
-    "draw": "2552",
-    "date": "2026-12-15",
-    "winning_numbers": "0 - 08 10 11 73 06",
-    "special_number": ""
-  },
-  {
-    "name": "සුපිරි ධන සම්පත",
-    "draw": "1110",
-    "date": "2026-12-15",
-    "winning_numbers": "C - 1 1 9 2 8 4",
-    "special_number": ""
-  },
-  {
-    "name": "ලග්න වාසනාව",
-    "draw": "5088",
-    "date": "2026-12-15",
-    "winning_numbers": "15 25 40 42",
-    "special_number": ""
-  },
-  {
-    "name": "Mahajana Sampatha",
-    "draw": "6402",
-    "date": "2026-12-15",
-    "letter": "K",
-    "winning_numbers": "4 5 6 7 2",
-    "special_number": ""
-  },
-  {
-    "name": "Govisetha",
-    "draw": "4644",
-    "date": "2026-12-15",
-    "winning_numbers": "D 22 39 51 60"
-  },
-  {
-    "name": "Mega Power",
-    "draw": "2750",
-    "date": "2026-12-15",
-    "winning_numbers": "Q 20 15 49 51 57"
-  },
-  {
-    "name": "Dhana Nidhanaya",
-    "draw": "2432",
-    "date": "2026-12-15",
-    "winning_numbers": "V 04 15 30 72"
-  },
-  {
-    "name": "Ada Sampatha",
-    "draw": "0977",
-    "date": "2026-12-15",
-    "winning_numbers": "2 7 5 2 7 6 5 2 7 K"
-  },
-  {
-    "name": "NLB Jaya",
-    "draw": "0670",
-    "date": "2026-12-15",
-    "winning_numbers": "K 6 5 9 9"
-  },
-  {
-    "name": "Ayubo",
-    "draw": "0065",
-    "date": "2026-12-15",
-    "winning_numbers": "Q 2 6 1 0"
+    "letter": "R",
+    "zodiac": "",
+    "winning_numbers": "26 51 76 78",
+    "special_number": "4 3 8 1 9",
+    "letterColor": "#111827",
+    "specialNumbers": ["4", "3", "8", "1", "9"],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Waasi",
-    "draw": "77",
-    "date": "2026-12-16",
-    "winning_numbers": "Q 24 39 12"
-  },
-  {
-    "name": "Supiri Dhana Sampatha",
-    "draw": "1111",
-    "date": "2026-12-16",
-    "winning_numbers": "E 6 7 1 4 5 3"
-  },
-  {
-    "name": "Sasiri",
-    "draw": "1207",
-    "date": "2026-12-16",
-    "winning_numbers": "19 32 35"
+    "provider": "DLB",
+    "draw": "76",
+    "date": "2026-12-15",
+    "letter": "I",
+    "zodiac": "",
+    "winning_numbers": "19 25 01",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Kapruka",
-    "draw": "2553",
-    "date": "2026-12-16",
-    "winning_numbers": "B 13 14 21 47 39"
+    "provider": "DLB",
+    "draw": "2552",
+    "date": "2026-12-15",
+    "letter": "0",
+    "zodiac": "",
+    "winning_numbers": "08 10 11 73 06",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
-    "name": "Jaya Sampatha",
-    "draw": "585",
-    "date": "2026-12-16",
-    "winning_numbers": "E 1 4 5 3"
-  },
-  {
-    "name": "Ada Kotipathi",
-    "draw": "3203",
-    "date": "2026-12-16",
-    "winning_numbers": "C 06 49 50 73"
-  },
-  {
-    "name": "Suba-dawusak",
-    "draw": "519",
-    "date": "2026-12-16",
-    "winning_numbers": "05 14 41",
-    "zodiac": "Taurus / වෘෂභ",
-    "promotional_1": "8 4 3 4",
-    "promotional_2": "4 3 4"
-  },
-  {
-    "name": "NLB Jaya",
-    "draw": "671",
-    "date": "2026-12-16",
-    "winning_numbers": "B 0 1 5 7"
-  },
-  {
-    "name": "Mega Power",
-    "draw": "2751",
-    "date": "2026-12-16",
-    "winning_numbers": "B 02 29 52 58 77"
-  },
-  {
-    "name": "Super Ball",
-    "draw": "3377",
-    "date": "2026-12-16",
-    "winning_numbers": "L 04 25 78 79",
-    "special_number": "6 4 4 2 2"
-  },
-  {
-    "name": "Shanida",
-    "draw": "5538",
-    "date": "2026-12-16",
-    "winning_numbers": "V 26 33 46 61",
-    "special_number": "4 2 8 3 3"
+    "name": "Supiri Dhana Sampatha",
+    "provider": "DLB",
+    "draw": "1110",
+    "date": "2026-12-15",
+    "letter": "C",
+    "zodiac": "",
+    "winning_numbers": "1 1 9 2 8 4",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Lagna Wasana",
+    "provider": "DLB",
+    "draw": "5088",
+    "date": "2026-12-15",
+    "letter": "",
+    "zodiac": "",
+    "winning_numbers": "15 25 40 42",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Mahajana Sampatha",
+    "provider": "NLB",
+    "draw": "6402",
+    "date": "2026-12-15",
+    "letter": "K",
+    "zodiac": "",
+    "winning_numbers": "4 5 6 7 2",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Govisetha",
+    "provider": "DLB",
+    "draw": "4644",
+    "date": "2026-12-15",
+    "letter": "D",
+    "zodiac": "",
+    "winning_numbers": "22 39 51 60",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Mega Power",
+    "provider": "NLB",
+    "draw": "2750",
+    "date": "2026-12-15",
+    "letter": "Q",
+    "zodiac": "",
+    "winning_numbers": "20 15 49 51 57",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Dhana Nidhanaya",
+    "provider": "NLB",
+    "draw": "2432",
+    "date": "2026-12-15",
+    "letter": "V",
+    "zodiac": "",
+    "winning_numbers": "04 15 30 72",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ada Sampatha",
+    "provider": "NLB",
+    "draw": "977",
+    "date": "2026-12-15",
+    "letter": "K",
+    "zodiac": "",
+    "winning_numbers": "2 7 5 2 7 6 5 2 7",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "NLB Jaya",
+    "provider": "NLB",
+    "draw": "670",
+    "date": "2026-12-15",
+    "letter": "K",
+    "zodiac": "",
+    "winning_numbers": "6 5 9 9",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ayubo",
+    "provider": "NLB",
+    "draw": "65",
+    "date": "2026-12-15",
+    "letter": "Q",
+    "zodiac": "",
+    "winning_numbers": "2 6 1 0",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Waasi",
+    "provider": "DLB",
+    "draw": "77",
+    "date": "2026-12-16",
+    "letter": "Q",
+    "zodiac": "",
+    "winning_numbers": "24 39 12",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Supiri Dhana Sampatha",
+    "provider": "DLB",
+    "draw": "1111",
+    "date": "2026-12-16",
+    "letter": "E",
+    "zodiac": "",
+    "winning_numbers": "6 7 1 4 5 3",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Sasiri",
+    "provider": "DLB",
+    "draw": "1207",
+    "date": "2026-12-16",
+    "letter": "",
+    "zodiac": "",
+    "winning_numbers": "19 32 35",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Kapruka",
+    "provider": "DLB",
+    "draw": "2553",
+    "date": "2026-12-16",
+    "letter": "B",
+    "zodiac": "",
+    "winning_numbers": "13 14 21 47 39",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Jaya Sampatha",
+    "provider": "DLB",
+    "draw": "585",
+    "date": "2026-12-16",
+    "letter": "E",
+    "zodiac": "",
+    "winning_numbers": "1 4 5 3",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ada Kotipathi",
+    "provider": "DLB",
+    "draw": "3203",
+    "date": "2026-12-16",
+    "letter": "C",
+    "zodiac": "",
+    "winning_numbers": "06 49 50 73",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Suba-dawusak",
+    "provider": "DLB",
+    "draw": "519",
+    "date": "2026-12-16",
+    "letter": "",
+    "zodiac": "Taurus / වෘෂභ",
+    "winning_numbers": "05 14 41",
+    "special_number": "",
+    "promotional_1": "8 4 3 4",
+    "promotional_2": "4 3 4",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "NLB Jaya",
+    "provider": "NLB",
+    "draw": "671",
+    "date": "2026-12-16",
+    "letter": "B",
+    "zodiac": "",
+    "winning_numbers": "0 1 5 7",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Mega Power",
+    "provider": "NLB",
+    "draw": "2751",
+    "date": "2026-12-16",
+    "letter": "B",
+    "zodiac": "",
+    "winning_numbers": "02 29 52 58 77",
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Super Ball",
+    "provider": "DLB",
+    "draw": "3377",
+    "date": "2026-12-16",
+    "letter": "L",
+    "zodiac": "",
+    "winning_numbers": "04 25 78 79",
+    "special_number": "6 4 4 2 2",
+    "letterColor": "#111827",
+    "specialNumbers": ["6", "4", "4", "2", "2"],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Shanida",
+    "provider": "DLB",
+    "draw": "5538",
+    "date": "2026-12-16",
+    "letter": "V",
+    "zodiac": "",
+    "winning_numbers": "26 33 46 61",
+    "special_number": "4 2 8 3 3",
+    "letterColor": "#111827",
+    "specialNumbers": ["4", "2", "8", "3", "3"],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Lagna Wasana",
+    "provider": "DLB",
     "draw": "5089",
     "date": "2026-12-16",
+    "letter": "",
+    "zodiac": "Libra / තුලා",
     "winning_numbers": "32 40 52 62",
-    "zodiac": "Libra / තුලා"
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Handahana",
+    "provider": "NLB",
     "draw": "1712",
     "date": "2026-12-16",
+    "letter": "",
+    "zodiac": "Aries / මේෂ",
     "winning_numbers": "02 07 11 30",
-    "zodiac": "Aries / මේෂ"
+    "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   },
   {
     "name": "Ada Sampatha",
     "provider": "NLB",
     "draw": "979",
     "date": "2026-12-17",
-    "winning_numbers": "T 9 6 0 9 6 9 0 9 6",
+    "letter": "T",
+    "zodiac": "",
+    "winning_numbers": "9 6 0 9 6 9 0 9 6",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -206,7 +396,10 @@
     "provider": "NLB",
     "draw": "67",
     "date": "2026-12-17",
-    "winning_numbers": "Q 7 0 5 9",
+    "letter": "Q",
+    "zodiac": "",
+    "winning_numbers": "7 0 5 9",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -216,7 +409,10 @@
     "provider": "NLB",
     "draw": "2434",
     "date": "2026-12-17",
-    "winning_numbers": "S 28 46 55 68",
+    "letter": "S",
+    "zodiac": "",
+    "winning_numbers": "28 46 55 68",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -226,7 +422,10 @@
     "provider": "DLB",
     "draw": "4646",
     "date": "2026-12-17",
-    "winning_numbers": "S 12 30 64 73",
+    "letter": "S",
+    "zodiac": "",
+    "winning_numbers": "12 30 64 73",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -236,7 +435,10 @@
     "provider": "NLB",
     "draw": "6404",
     "date": "2026-12-17",
-    "winning_numbers": "T 6 4 9 0 9 6",
+    "letter": "T",
+    "zodiac": "",
+    "winning_numbers": "6 4 9 0 9 6",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -246,11 +448,12 @@
     "provider": "NLB",
     "draw": "2752",
     "date": "2026-12-17",
-    "winning_numbers": "K 6 8 28 40",
+    "letter": "K",
+    "zodiac": "",
+    "winning_numbers": "6 8 28 40",
+    "special_number": "6",
     "letterColor": "#2563eb",
-    "specialNumbers": [
-      "6"
-    ],
+    "specialNumbers": ["6"],
     "specialColor": "#dc2626"
   },
   {
@@ -258,7 +461,10 @@
     "provider": "NLB",
     "draw": "672",
     "date": "2026-12-17",
-    "winning_numbers": "H 7 6 2 2",
+    "letter": "H",
+    "zodiac": "",
+    "winning_numbers": "7 6 2 2",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -268,7 +474,10 @@
     "provider": "DLB",
     "draw": "3204",
     "date": "2026-12-17",
-    "winning_numbers": "S 11 19 31 57",
+    "letter": "S",
+    "zodiac": "",
+    "winning_numbers": "11 19 31 57",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -278,7 +487,10 @@
     "provider": "DLB",
     "draw": "586",
     "date": "2026-12-17",
-    "winning_numbers": "A 0 6 0 3",
+    "letter": "A",
+    "zodiac": "",
+    "winning_numbers": "0 6 0 3",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -288,11 +500,12 @@
     "provider": "DLB",
     "draw": "2554",
     "date": "2026-12-17",
-    "winning_numbers": "M 09 46 53 55 19",
+    "letter": "M",
+    "zodiac": "",
+    "winning_numbers": "09 46 53 55 19",
+    "special_number": "19",
     "letterColor": "#111827",
-    "specialNumbers": [
-      "19"
-    ],
+    "specialNumbers": ["19"],
     "specialColor": "#dc2626"
   },
   {
@@ -300,7 +513,10 @@
     "provider": "DLB",
     "draw": "1208",
     "date": "2026-12-17",
+    "letter": "",
+    "zodiac": "",
     "winning_numbers": "22 28 30",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -310,7 +526,10 @@
     "provider": "DLB",
     "draw": "1112",
     "date": "2026-12-17",
-    "winning_numbers": "A 9 8 0 6 0 3",
+    "letter": "A",
+    "zodiac": "",
+    "winning_numbers": "9 8 0 6 0 3",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -320,11 +539,12 @@
     "provider": "DLB",
     "draw": "78",
     "date": "2026-12-17",
-    "winning_numbers": "N 56 58 06",
+    "letter": "N",
+    "zodiac": "",
+    "winning_numbers": "56 58 06",
+    "special_number": "06",
     "letterColor": "#111827",
-    "specialNumbers": [
-      "06"
-    ],
+    "specialNumbers": ["06"],
     "specialColor": "#dc2626"
   },
   {
@@ -332,8 +552,10 @@
     "provider": "DLB",
     "draw": "5090",
     "date": "2026-12-17",
-    "winning_numbers": "21 25 43 46",
+    "letter": "",
     "zodiac": "Libra / තුලා",
+    "winning_numbers": "21 25 43 46",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -343,8 +565,10 @@
     "provider": "NLB",
     "draw": "1713",
     "date": "2026-12-17",
-    "winning_numbers": "40 44 56 59",
+    "letter": "",
     "zodiac": "Leo / සිංහ",
+    "winning_numbers": "40 44 56 59",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -354,10 +578,12 @@
     "provider": "DLB",
     "draw": "5539",
     "date": "2026-12-17",
-    "winning_numbers": "W 18 31 41 69",
+    "letter": "W",
+    "zodiac": "",
+    "winning_numbers": "18 31 41 69",
     "special_number": "7 5 6 0 6",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["7", "5", "6", "0", "6"],
     "specialColor": "#dc2626"
   },
   {
@@ -365,10 +591,12 @@
     "provider": "DLB",
     "draw": "3378",
     "date": "2026-12-17",
-    "winning_numbers": "A 06 16 68 76",
+    "letter": "A",
+    "zodiac": "",
+    "winning_numbers": "06 16 68 76",
     "special_number": "1 8 7 4 0",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["1", "8", "7", "4", "0"],
     "specialColor": "#dc2626"
   },
   {
@@ -376,8 +604,10 @@
     "provider": "DLB",
     "draw": "520",
     "date": "2026-12-17",
-    "winning_numbers": "36 43 56",
+    "letter": "",
     "zodiac": "Sagittarius / ධනු",
+    "winning_numbers": "36 43 56",
+    "special_number": "",
     "promotional_1": "7 9 9 0",
     "promotional_2": "9 9 0",
     "letterColor": "#111827",
@@ -390,11 +620,11 @@
     "draw": "79",
     "date": "2026-12-18",
     "letter": "G",
+    "zodiac": "",
     "winning_numbers": "36 81",
-    "specialNumbers": [
-      "07"
-    ],
+    "special_number": "07",
     "letterColor": "#111827",
+    "specialNumbers": ["07"],
     "specialColor": "#dc2626"
   },
   {
@@ -403,7 +633,9 @@
     "draw": "1113",
     "date": "2026-12-18",
     "letter": "D",
+    "zodiac": "",
     "winning_numbers": "6 4 9 3 1 5",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -413,7 +645,10 @@
     "provider": "DLB",
     "draw": "1209",
     "date": "2026-12-18",
+    "letter": "",
+    "zodiac": "",
     "winning_numbers": "40 41 50",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -424,11 +659,11 @@
     "draw": "2555",
     "date": "2026-12-18",
     "letter": "D",
+    "zodiac": "",
     "winning_numbers": "17 38 50 62",
-    "specialNumbers": [
-      "34"
-    ],
+    "special_number": "34",
     "letterColor": "#111827",
+    "specialNumbers": ["34"],
     "specialColor": "#fb7185"
   },
   {
@@ -437,7 +672,9 @@
     "draw": "587",
     "date": "2026-12-18",
     "letter": "D",
+    "zodiac": "",
     "winning_numbers": "9 3 1 5",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -448,7 +685,9 @@
     "draw": "3205",
     "date": "2026-12-18",
     "letter": "O",
+    "zodiac": "",
     "winning_numbers": "01 11 56 64",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -459,7 +698,9 @@
     "draw": "673",
     "date": "2026-12-18",
     "letter": "B",
+    "zodiac": "",
     "winning_numbers": "3 6 4 5",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -470,11 +711,11 @@
     "draw": "2753",
     "date": "2026-12-18",
     "letter": "Z",
+    "zodiac": "",
     "winning_numbers": "01 20 28 31",
-    "specialNumbers": [
-      "04"
-    ],
+    "special_number": "04",
     "letterColor": "#2563eb",
+    "specialNumbers": ["04"],
     "specialColor": "#dc2626"
   },
   {
@@ -483,7 +724,9 @@
     "draw": "6405",
     "date": "2026-12-18",
     "letter": "D",
+    "zodiac": "",
     "winning_numbers": "1 1 6 0 0 5",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -493,8 +736,10 @@
     "provider": "NLB",
     "draw": "1714",
     "date": "2026-12-18",
-    "winning_numbers": "09 36 54 62",
+    "letter": "",
     "zodiac": "Virgo / කන්‍යා",
+    "winning_numbers": "09 36 54 62",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -504,8 +749,10 @@
     "provider": "DLB",
     "draw": "5091",
     "date": "2026-12-18",
-    "winning_numbers": "17 21 28 47",
+    "letter": "",
     "zodiac": "Gemini / මිථුන",
+    "winning_numbers": "17 21 28 47",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -515,8 +762,10 @@
     "provider": "NLB",
     "draw": "521",
     "date": "2026-12-18",
-    "winning_numbers": "10 50 58",
+    "letter": "",
     "zodiac": "Cancer / කටක",
+    "winning_numbers": "10 50 58",
+    "special_number": "",
     "promotional_1": "2 8 6 6",
     "promotional_2": "8 6 6",
     "letterColor": "#111827",
@@ -528,10 +777,12 @@
     "provider": "DLB",
     "draw": "5540",
     "date": "2026-12-18",
-    "winning_numbers": "T 06 08 45 57",
+    "letter": "",
+    "zodiac": "",
+    "winning_numbers": "06 08 45 57",
     "special_number": "5 1 5 8 6",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["5", "1", "5", "8", "6"],
     "specialColor": "#dc2626"
   },
   {
@@ -539,10 +790,12 @@
     "provider": "DLB",
     "draw": "3379",
     "date": "2026-12-18",
-    "winning_numbers": "W 46 50 57 68",
+    "letter": "",
+    "zodiac": "",
+    "winning_numbers": "46 50 57 68",
     "special_number": "7 9 9 8 6",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["7", "9", "9", "8", "6"],
     "specialColor": "#dc2626"
   },
   {
@@ -551,7 +804,9 @@
     "draw": "674",
     "date": "2026-12-19",
     "letter": "S",
+    "zodiac": "",
     "winning_numbers": "3 1 8 4",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -562,7 +817,9 @@
     "draw": "6406",
     "date": "2026-12-19",
     "letter": "Z",
+    "zodiac": "",
     "winning_numbers": "1 8 7 7 1 0",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -573,7 +830,9 @@
     "draw": "69",
     "date": "2026-12-19",
     "letter": "Q",
+    "zodiac": "",
     "winning_numbers": "8 4 3 2",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -584,7 +843,9 @@
     "draw": "2436",
     "date": "2026-12-19",
     "letter": "I",
+    "zodiac": "",
     "winning_numbers": "21 51 63 73",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -595,7 +856,9 @@
     "draw": "4648",
     "date": "2026-12-19",
     "letter": "Y",
+    "zodiac": "",
     "winning_numbers": "5 18 57 76",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -606,7 +869,9 @@
     "draw": "981",
     "date": "2026-12-19",
     "letter": "Z",
+    "zodiac": "",
     "winning_numbers": "1 0 7 1 0 7 7 1 0",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -617,7 +882,9 @@
     "draw": "1114",
     "date": "2026-12-19",
     "letter": "H",
+    "zodiac": "",
     "winning_numbers": "0 9 8 7 3 2",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -627,7 +894,10 @@
     "provider": "DLB",
     "draw": "1210",
     "date": "2026-12-19",
+    "letter": "",
+    "zodiac": "",
     "winning_numbers": "14 16 23",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -638,7 +908,9 @@
     "draw": "3206",
     "date": "2026-12-19",
     "letter": "H",
+    "zodiac": "",
     "winning_numbers": "04 30 38 43",
+    "special_number": "",
     "letterColor": "#2563eb",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -649,7 +921,9 @@
     "draw": "588",
     "date": "2026-12-19",
     "letter": "H",
+    "zodiac": "",
     "winning_numbers": "8 7 3 2",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -660,11 +934,11 @@
     "draw": "2754",
     "date": "2026-12-19",
     "letter": "Z",
+    "zodiac": "",
     "winning_numbers": "12 52 61 75 77",
+    "special_number": "12",
     "letterColor": "#2563eb",
-    "specialNumbers": [
-      "12"
-    ],
+    "specialNumbers": ["12"],
     "specialColor": "#dc2626"
   },
   {
@@ -673,11 +947,11 @@
     "draw": "80",
     "date": "2026-12-19",
     "letter": "E",
+    "zodiac": "",
     "winning_numbers": "37 54",
+    "special_number": "11",
     "letterColor": "#111827",
-    "specialNumbers": [
-      "11"
-    ],
+    "specialNumbers": ["11"],
     "specialColor": "#dc2626"
   },
   {
@@ -685,8 +959,10 @@
     "provider": "DLB",
     "draw": "5092",
     "date": "2026-12-19",
-    "winning_numbers": "04 50 52 61",
+    "letter": "",
     "zodiac": "Cancer / කටක",
+    "winning_numbers": "04 50 52 61",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -696,8 +972,10 @@
     "provider": "NLB",
     "draw": "1715",
     "date": "2026-12-19",
-    "winning_numbers": "9 10 28 54",
+    "letter": "",
     "zodiac": "Scorpio / වෘශ්චික",
+    "winning_numbers": "9 10 28 54",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -707,8 +985,10 @@
     "provider": "NLB",
     "draw": "522",
     "date": "2026-12-19",
-    "winning_numbers": "17 19 39",
+    "letter": "",
     "zodiac": "Aquarius / කුම්භ",
+    "winning_numbers": "17 19 39",
+    "special_number": "",
     "promotional_1": "0 6 0 2",
     "promotional_2": "6 0 2",
     "letterColor": "#111827",
@@ -721,10 +1001,11 @@
     "draw": "5541",
     "date": "2026-12-19",
     "letter": "S",
+    "zodiac": "",
     "winning_numbers": "24 33 54 55",
     "special_number": "1 1 5 1 2",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["1", "1", "5", "1", "2"],
     "specialColor": "#dc2626"
   },
   {
@@ -733,10 +1014,11 @@
     "draw": "3380",
     "date": "2026-12-19",
     "letter": "E",
+    "zodiac": "",
     "winning_numbers": "01 04 08 42",
     "special_number": "5 6 8 7 4",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["5", "6", "8", "7", "4"],
     "specialColor": "#dc2626"
   },
   {
@@ -745,7 +1027,9 @@
     "draw": "2556",
     "date": "2026-12-19",
     "letter": "G",
+    "zodiac": "",
     "winning_numbers": "27 42 63 74",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -756,7 +1040,9 @@
     "draw": "3207",
     "date": "2026-12-20",
     "letter": "T",
+    "zodiac": "",
     "winning_numbers": "22 32 43 71",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -767,7 +1053,9 @@
     "draw": "589",
     "date": "2026-12-20",
     "letter": "N",
+    "zodiac": "",
     "winning_numbers": "7 6 6 0",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -778,7 +1066,9 @@
     "draw": "2557",
     "date": "2026-12-20",
     "letter": "D",
+    "zodiac": "",
     "winning_numbers": "24 28 29 51",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -788,7 +1078,10 @@
     "provider": "DLB",
     "draw": "5093",
     "date": "2026-12-20",
+    "letter": "",
+    "zodiac": "Scorpio / වෘශ්චික",
     "winning_numbers": "24 26 36 40",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -798,7 +1091,10 @@
     "provider": "DLB",
     "draw": "1211",
     "date": "2026-12-20",
+    "letter": "",
+    "zodiac": "",
     "winning_numbers": "09 15 18",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -809,9 +1105,11 @@
     "draw": "5542",
     "date": "2026-12-20",
     "letter": "E",
+    "zodiac": "",
     "winning_numbers": "02 34 42 62",
+    "special_number": "8 8 4 3 1",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["8", "8", "4", "3", "1"],
     "specialColor": "#dc2626"
   },
   {
@@ -820,7 +1118,9 @@
     "draw": "3381",
     "date": "2026-12-20",
     "letter": "V",
+    "zodiac": "",
     "winning_numbers": "30 46 47 75",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -831,7 +1131,9 @@
     "draw": "1115",
     "date": "2026-12-20",
     "letter": "N",
+    "zodiac": "",
     "winning_numbers": "4 3 7 6 6 0",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -842,7 +1144,9 @@
     "draw": "81",
     "date": "2026-12-20",
     "letter": "K",
+    "zodiac": "",
     "winning_numbers": "29 58 04",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
@@ -852,7 +1156,10 @@
     "provider": "NLB",
     "draw": "982",
     "date": "2026-12-20",
+    "letter": "",
+    "zodiac": "",
     "winning_numbers": "4 0 1 4 0 4",
+    "special_number": "",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
