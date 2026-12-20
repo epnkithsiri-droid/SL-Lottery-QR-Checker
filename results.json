@@ -749,5 +749,112 @@
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ada Kotipathi",
+    "provider": "DLB",
+    "draw": "3207",
+    "date": "2026-12-20",
+    "letter": "T",
+    "winning_numbers": "22 32 43 71",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Jaya Sampatha",
+    "provider": "DLB",
+    "draw": "589",
+    "date": "2026-12-20",
+    "letter": "N",
+    "winning_numbers": "7 6 6 0",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Kapruka",
+    "provider": "DLB",
+    "draw": "2557",
+    "date": "2026-12-20",
+    "letter": "D",
+    "winning_numbers": "24 28 29 51",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Lagna Wasana",
+    "provider": "DLB",
+    "draw": "5093",
+    "date": "2026-12-20",
+    "winning_numbers": "24 26 36 40",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Sasiri",
+    "provider": "DLB",
+    "draw": "1211",
+    "date": "2026-12-20",
+    "winning_numbers": "09 15 18",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Shanida",
+    "provider": "DLB",
+    "draw": "5542",
+    "date": "2026-12-20",
+    "letter": "E",
+    "winning_numbers": "02 34 42 62",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Super Ball",
+    "provider": "DLB",
+    "draw": "3381",
+    "date": "2026-12-20",
+    "letter": "V",
+    "winning_numbers": "30 46 47 75",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Supiri Dhana Sampatha",
+    "provider": "DLB",
+    "draw": "1115",
+    "date": "2026-12-20",
+    "letter": "N",
+    "winning_numbers": "4 3 7 6 6 0",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Waasi",
+    "provider": "DLB",
+    "draw": "81",
+    "date": "2026-12-20",
+    "letter": "K",
+    "winning_numbers": "29 58 04",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ada Sampatha",
+    "provider": "NLB",
+    "draw": "982",
+    "date": "2026-12-20",
+    "winning_numbers": "4 0 1 4 0 4",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
   }
 ]
