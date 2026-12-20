@@ -1120,9 +1120,9 @@
     "letter": "V",
     "zodiac": "",
     "winning_numbers": "30 46 47 75",
-    "special_number": "",
+    "special_number": "2 2 8 4 4",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["2", "2", "8", "4", "4"],
     "specialColor": "#dc2626"
   },
   {
