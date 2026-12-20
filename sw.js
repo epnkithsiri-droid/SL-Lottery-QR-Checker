@@ -1,9 +1,10 @@
-const CACHE_NAME = "lottery-checker-v21";
+const CACHE_NAME = "lottery-checker-v22";
 const ASSETS = [
   "./",
   "./index.html",
   "./results.json",
-  "./manifest.json"
+  "./manifest.json",
+  "./legal.html"
 ];
 
 self.addEventListener("install", (event) => {
