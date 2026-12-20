@@ -435,9 +435,11 @@
         "2754":"Mega Power",
         "5092": "Lagna Wasana",
         "1715": "Handahana",
-        "522": "Suba-dawusak"
+        "522": "Suba-dawusak",
+       "5541": "Shanida",
+        "3380": "Super Ball"
 
-  };
+      };
 
       const latestDate = lotteryResults.length
         ? lotteryResults[0].date || ""
@@ -519,7 +521,11 @@
     function renderSpecialNumberBox(specialStr, drawNum) {
       if (!specialStr || !String(specialStr).trim()) return "";
       const digits = String(specialStr).replace(/\s+/g, "").split("");
-      const labelText = (String(drawNum) === "3376" || String(drawNum) === "3379")
+     const labelText = (
+        String(drawNum) === "3376" ||
+        String(drawNum) === "3379" ||
+        String(drawNum) === "3380"
+      )
         ? "රු. 25,000/- සඳහා විශේෂ අංකය"
         : "රු. 50,000/- සඳහා විශේෂ අංකය";
 
