@@ -31,7 +31,7 @@ jobs:
         run: node scripts/bump-sw.mjs
 
       - name: Create Pull Request for manual verification
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chore: daily lottery results update"
           branch: auto/results-update
