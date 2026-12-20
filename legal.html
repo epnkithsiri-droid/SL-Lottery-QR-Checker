@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy & Terms - SL Lottery QR Checker</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.65; color: #111; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; line-height: 1.7; color: #111; }
     .lang-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
     .lang-bar button { padding: 8px 14px; border: 1px solid #ccc; background: #f5f5f5; border-radius: 8px; cursor: pointer; font-weight: 600; }
     .lang-bar button.active { background: #111; color: #fff; border-color: #111; }
     section { display: none; }
     section.active { display: block; }
-    h1, h2 { margin-top: 24px; }
-    .note { background: #fff8e6; border-left: 4px solid #d97706; padding: 12px; border-radius: 6px; }
+    h1, h2 { margin-top: 26px; }
+    hr { margin: 28px 0; border: 0; border-top: 1px solid #e5e7eb; }
+    .note { background: #fff8e6; border-left: 4px solid #d97706; padding: 12px 14px; border-radius: 6px; margin: 14px 0; }
   </style>
 </head>
 <body>
@@ -24,74 +25,173 @@
 
   <!-- SINHALA -->
   <section id="lang-si" class="active">
-    <h1>රහස්‍යතා ප්‍රතිපත්තිය සහ නියමයන් (SL Lottery QR Checker)</h1>
-    <p><strong>අවසන් යාවත්කාලීනය:</strong> 2026 දෙසැම්බර් 20</p>
+    <h1>රහස්‍යතා ප්‍රතිපත්තිය සහ නියමයන් සහ කොන්දේසි</h1>
+    <p><strong>ඇප් / සේවාව:</strong> SL Lottery QR Checker (PWA)<br />
+    <strong>අවසන් යාවත්කාලීනය:</strong> 2026 දෙසැම්බර් 20</p>
 
-    <h2>1. රහස්‍යතා ප්‍රතිපත්තිය</h2>
-    <p>මෙම PWA ඇප් එක ශ්‍රී ලංකා ලොතරැයි ප්‍රතිඵල QR කේත හෝ අංක මගින් පරීක්ෂා කිරීම සඳහා සකස් කර ඇත.</p>
+    <h2>රහස්‍යතා ප්‍රතිපත්තිය (Privacy Policy)</h2>
+    <h3>1. හැඳින්වීම</h3>
+    <p>SL Lottery QR Checker යනු ශ්‍රී ලංකා ලොතරැයි දිනුම් ප්‍රතිඵල QR කේත හෝ අංක මගින් පරීක්ෂා කිරීමට පරිශීලකයන්ට උපකාර කරන Progressive Web App (PWA) එකකි. අපි ඔබගේ රහස්‍යතාවට ගරු කරන අතර අවම දත්ත පමණක් භාවිතා කරමු.</p>
+
+    <h3>2. රැස් කරන තොරතුරු සහ භාවිතය</h3>
     <ul>
-      <li><strong>ගිණුම් අවශ්‍ය නැත:</strong> නම, දුරකථන අංකය වැනි පෞද්ගලික දත්ත රැස් නොකෙරේ.</li>
-      <li><strong>කැමරා / QR:</strong> QR scan කිරීම සඳහා කැමරාව ඔබගේ උපාංගය තුළම භාවිතා වේ; ඡායාරූප server වලට යැවෙන්නේ නැත.</li>
-      <li><strong>Cache &amp; Sync:</strong> වේගවත් සහ offline භාවිතය සඳහා <code>sw.js</code> සහ <code>results.json</code> භාවිතා වේ.</li>
+      <li><strong>ගිණුමක් අවශ්‍ය නැත:</strong> ප්‍රතිඵල පරීක්ෂා කිරීමට ගිණුමක් සෑදීම හෝ නම, දුරකථන අංකය, හැඳුනුම්පත් අංකය වැනි පෞද්ගලික තොරතුරු ලබා දීම අවශ්‍ය නැත.</li>
+      <li><strong>කැමරා / QR Scanning:</strong> QR කේත කියවීමේදී කැමරා අවසරය ඔබගේ උපාංගය තුළම පමණක් භාවිතා වේ. කැමරා දර්ශන හෝ ඡායාරූප අපගේ servers වලට upload නොකෙරේ.</li>
+      <li><strong>Offline Cache &amp; Local Storage:</strong> වේගවත් සහ offline භාවිතය සඳහා Service Worker (<code>sw.js</code>) සහ browser storage හරහා static files සහ <code>results.json</code> තාවකාලිකව ගබඩා කෙරේ.</li>
+      <li><strong>ස්වයංක්‍රීය ප්‍රතිඵල Sync:</strong> පොදු මූලාශ්‍ර (උදා: <code>lotteryresults.lk</code>) වලින් ස්වයංක්‍රීය workflows මගින් ලොතරැයි දත්ත ලබාගෙන <code>results.json</code> ලෙස ප්‍රකාශයට පත් කෙරේ. මෙහි පෞද්ගලික පරිශීලක දත්ත ඇතුළත් නොවේ.</li>
     </ul>
 
-    <h2>2. නියමයන් සහ කොන්දේසි</h2>
+    <h3>3. තෙවන පාර්ශවීය Hosting සහ Links</h3>
+    <p>මෙම ඇප් එක GitHub Pages / Netlify වැනි තෙවන පාර්ශවීය යටිතල පහසුකම් මත host කර ඇති අතර, ආරක්ෂාව සහ delivery සඳහා සාමාන්‍ය තාක්ෂණික logs (IP ලිපිනය, browser වර්ගය, වේලාව) වාර්තා විය හැක. බාහිර links (නිල ලොතරැයි වෙබ් අඩවි ඇතුළුව) එම ආයතනවල රහස්‍යතා ප්‍රතිපත්තිවලට යටත් වේ.</p>
+
+    <h3>4. ළමා රහස්‍යතාව</h3>
+    <p>මෙම ඇප් එක මගින් ළමුන්ගේ පෞද්ගලික තොරතුරු දැනුවත්ව රැස් කිරීමක් සිදු නොකෙරේ.</p>
+
+    <h3>5. ප්‍රතිපත්ති වෙනස්කම්</h3>
+    <p>විශේෂාංග හෝ නීතිමය අවශ්‍යතා අනුව මෙම ප්‍රතිපත්තිය යාවත්කාලීන කළ හැක. "අවසන් යාවත්කාලීනය" දිනය නවතම සංශෝධනය පෙන්වයි.</p>
+
+    <h3>6. සම්බන්ධ වීමට</h3>
+    <p>රහස්‍යතා ගැටළු හෝ ඉල්ලීම් සඳහා විද්‍යුත් තැපෑල: <strong>epnkithsiri@gmail.com</strong></p>
+
+    <hr />
+
+    <h2>නියමයන් සහ කොන්දේසි (Terms &amp; Conditions)</h2>
+    <h3>1. නියමයන් පිළිගැනීම</h3>
+    <p>SL Lottery QR Checker භාවිතා කිරීමෙන් ඔබ මෙම නියමයන් සහ කොන්දේසිවලට එකඟ වේ.</p>
+
+    <h3>2. තොරතුරු අරමුණ පමණයි (නිල සම්බන්ධතාවක් නැත)</h3>
     <div class="note">
-      <strong>නිල නොවන දැනුම්දීම:</strong> මෙය ස්වාධීන utility ඇප් එකකි. ජාතික ලොතරැයි මණ්ඩලය (NLB) හෝ සංවර්ධන ලොතරැයි මණ්ඩලය (DLB) සමඟ නිල සම්බන්ධතාවක් නැත.
+      <strong>නිල නොවන දැනුම්දීම:</strong> මෙය ස්වාධීන utility ඇප් එකකි. ජාතික ලොතරැයි මණ්ඩලය (NLB), සංවර්ධන ලොතරැයි මණ්ඩලය (DLB) හෝ ශ්‍රී ලංකා රජය සමඟ නිල සම්බන්ධතාවක් හෝ අනුමැතියක් නැත.
     </div>
-    <ul>
-      <li>ස්වයංක්‍රීය sync/parsing නිසා ප්‍රමාද හෝ දෝෂ ඇති විය හැක.</li>
-      <li>ත්‍යාග ලබා ගැනීමට පෙර නිල ගැසට්/දැන්වීම් හෝ බලයලත් නියෝජිතයන් මගින් ටිකට්පත තහවුරු කරගන්න.</li>
-    </ul>
-    <p><strong>සම්බන්ධ වීමට:</strong> [your-email@example.com]</p>
+
+    <h3>3. නිරවද්‍යතාව සහ තහවුරු කිරීම</h3>
+    <p>තෙවන පාර්ශවීය මූලාශ්‍රවල scraping, parsing, ප්‍රමාද හෝ format වෙනස්කම් නිසා අඩුපාඩු හෝ වැරදි දත්ත ඇති විය හැක. <strong>ටිකට්පතක් ඉවත දැමීමට හෝ ත්‍යාග ඉල්ලීමට පෙර</strong> නිල ගැසට්/දැන්වීම් හෝ බලයලත් නියෝජිතයන් මගින් ප්‍රතිඵල අනිවාර්යයෙන්ම තහවුරු කරගන්න.</p>
+
+    <h3>4. ලබා ගත හැකි බව සහ යාවත්කාලීන</h3>
+    <p>පූර්ව දැනුම්දීමකින් තොරව sync කාලසටහන්, caching හෝ විශේෂාංග වෙනස් කිරීමට හෝ නතර කිරීමට හැක. Service Worker cache නිසා අලුත් අනුවාදය load වන තෙක් පැරණි ප්‍රතිඵල තාවකාලිකව පෙනිය හැක.</p>
+
+    <h3>5. පිළිගත හැකි භාවිතය</h3>
+    <p>ඇප් එක අනිසි ලෙස භාවිතා නොකිරීමටත්, hosting/repositories වලට අනවසර ප්‍රවේශය උත්සාහ නොකිරීමටත්, නීතිමය හෝ මූල්‍ය ආරවුල් සඳහා ස්වයංක්‍රීය ප්‍රතිඵල මත පමණක් රඳා නොසිටීමටත් ඔබ එකඟ වේ.</p>
+
+    <h3>6. වගකීම් සීමා කිරීම</h3>
+    <p>නීතියෙන් ඉඩ දෙන උපරිම ප්‍රමාණයට, ඇප් ප්‍රතිඵල මත රඳා සිටීමෙන් හෝ සේවා බිඳවැටීමෙන් සිදුවන සෘජු හෝ වක්‍ර පාඩු, මගහැරුණු හිමිකම් හෝ හානි සඳහා සංවර්ධකයා වගකිව යුතු නොවේ.</p>
+
+    <h3>7. සම්බන්ධ වීමට</h3>
+    <p>සහාය හෝ විමසීම් සඳහා: <strong>epnkithsiri@gmail.com</strong></p>
   </section>
 
   <!-- ENGLISH -->
   <section id="lang-en">
-    <h1>Privacy Policy &amp; Terms (SL Lottery QR Checker)</h1>
-    <p><strong>Last updated:</strong> December 20, 2026</p>
+    <h1>Privacy Policy &amp; Terms &amp; Conditions</h1>
+    <p><strong>App / Service:</strong> SL Lottery QR Checker (PWA)<br />
+    <strong>Last updated:</strong> December 20, 2026</p>
 
-    <h2>1. Privacy Policy</h2>
-    <p>This PWA helps users verify Sri Lanka lottery results via QR code or manual lookup.</p>
+    <h2>Privacy Policy</h2>
+    <h3>1. Overview</h3>
+    <p>SL Lottery QR Checker is a Progressive Web App (PWA) designed to help users check Sri Lanka lottery draw results via QR codes or manual lookup. We respect your privacy and collect minimal data.</p>
+
+    <h3>2. Information We Collect &amp; How It Is Handled</h3>
     <ul>
-      <li><strong>No Account Required:</strong> No personal registration or identity data is collected.</li>
-      <li><strong>Camera / QR:</strong> QR scanning runs locally on your device; camera frames are not uploaded.</li>
-      <li><strong>Cache &amp; Sync:</strong> Static assets and <code>results.json</code> are cached via <code>sw.js</code> for offline/fast use.</li>
+      <li><strong>No Account Required:</strong> You do not need to create an account or submit personal identity details to check results.</li>
+      <li><strong>Camera / QR Scanning:</strong> Camera access is used locally on your device to read QR codes. Images or video frames are not uploaded to our servers.</li>
+      <li><strong>Offline Cache &amp; Local Storage:</strong> A Service Worker (<code>sw.js</code>) and local browser storage/cache store static assets and <code>results.json</code> for faster and offline access.</li>
+      <li><strong>Automated Results Sync:</strong> Lottery result data is fetched from public sources (such as <code>lotteryresults.lk</code>) via automated workflows and published as <code>results.json</code>. No personal user data is included.</li>
     </ul>
 
-    <h2>2. Terms &amp; Conditions</h2>
+    <h3>3. Third-Party Hosting &amp; Links</h3>
+    <p>Hosted on third-party infrastructure (such as GitHub Pages / Netlify), which may record standard technical request logs (IP address, browser type, timestamp). External links are governed by their own privacy policies.</p>
+
+    <h3>4. Children's Privacy</h3>
+    <p>This app does not knowingly collect personal information from children.</p>
+
+    <h3>5. Changes to This Policy</h3>
+    <p>We may update this Privacy Policy as features or compliance requirements change. The "Last updated" date reflects the latest revision.</p>
+
+    <h3>6. Contact</h3>
+    <p>For privacy questions or takedown requests, contact: <strong>epnkithsiri@gmail.com</strong></p>
+
+    <hr />
+
+    <h2>Terms &amp; Conditions</h2>
+    <h3>1. Acceptance of Terms</h3>
+    <p>By accessing or using SL Lottery QR Checker, you agree to these Terms &amp; Conditions.</p>
+
+    <h3>2. Informational Purpose Only (No Official Affiliation)</h3>
     <div class="note">
-      <strong>Disclaimer:</strong> Independent utility only. Not affiliated with NLB, DLB, or the Government of Sri Lanka.
+      <strong>Disclaimer:</strong> Independent utility only. Not officially affiliated with, endorsed by, or operated by NLB, DLB, or the Government of Sri Lanka.
     </div>
-    <ul>
-      <li>Automated syncing may experience delays or parsing errors.</li>
-      <li>Always verify winning tickets against official notices or authorized agents before claiming.</li>
-    </ul>
-    <p><strong>Contact:</strong> [your-email@example.com]</p>
+
+    <h3>3. Accuracy &amp; Verification Disclaimer</h3>
+    <p>Automated scraping, parsing, delays, or source changes can cause missing or inaccurate entries. Always verify winning tickets against official notices or authorized agents before claiming.</p>
+
+    <h3>4. Availability &amp; Updates</h3>
+    <p>We may modify, suspend, or discontinue sync schedules, caching behavior, or features without prior notice. Service Worker caching may temporarily display previously cached results.</p>
+
+    <h3>5. Acceptable Use</h3>
+    <p>Do not misuse the app, attempt unauthorized access, or rely solely on automated outputs for legal or financial disputes.</p>
+
+    <h3>6. Limitation of Liability</h3>
+    <p>To the maximum extent permitted by law, the developer is not liable for direct or indirect loss, missed claims, or damages arising from app reliance or downtime.</p>
+
+    <h3>7. Contact</h3>
+    <p>For support or inquiries, contact: <strong>epnkithsiri@gmail.com</strong></p>
   </section>
 
   <!-- TAMIL -->
   <section id="lang-ta">
-    <h1>தனியுரிமைக் கொள்கை &amp; விதிமுறைகள் (SL Lottery QR Checker)</h1>
-    <p><strong>கடைசியாக புதுப்பிக்கப்பட்டது:</strong> டிசம்பர் 20, 2026</p>
+    <h1>தனியுரிமைக் கொள்கை &amp; விதிமுறைகள் மற்றும் நிபந்தனைகள்</h1>
+    <p><strong>செயலி / சேவை:</strong> SL Lottery QR Checker (PWA)<br />
+    <strong>கடைசியாக புதுப்பிக்கப்பட்டது:</strong> டிசம்பர் 20, 2026</p>
 
-    <h2>1. தனியுரிமைக் கொள்கை</h2>
-    <p>இலங்கை லொத்தர் முடிவுகளை QR குறியீடு அல்லது எண் மூலம் சரிபார்க்க இந்த PWA உதவுகிறது.</p>
+    <h2>தனியுரிமைக் கொள்கை (Privacy Policy)</h2>
+    <h3>1. அறிமுகம்</h3>
+    <p>இலங்கை லொத்தர் முடிவுகளை QR குறியீடு அல்லது எண் மூலம் சரிபார்க்க உதவும் Progressive Web App (PWA) ஆகும். உங்கள் தனியுரிமையை மதித்து குறைந்தபட்ச தரவுகளையே பயன்படுத்துகிறோம்.</p>
+
+    <h3>2. சேகரிக்கப்படும் தகவல்கள் &amp; பயன்பாடு</h3>
     <ul>
-      <li><strong>கணக்கு தேவையில்லை:</strong> தனிப்பட்ட தகவல்கள் சேகரிக்கப்படுவதில்லை.</li>
-      <li><strong>கேமரா / QR:</strong> QR வாசிப்பு உங்கள் சாதனத்திலேயே நடைபெறும்; படங்கள் பதிவேற்றப்படுவதில்லை.</li>
-      <li><strong>Cache &amp; Sync:</strong> வேகமான பயன்பாட்டிற்கு <code>sw.js</code> மற்றும் <code>results.json</code> பயன்படுத்தப்படுகின்றன.</li>
+      <li><strong>கணக்கு தேவையில்லை:</strong> முடிவுகளைப் பார்க்க கணக்கு உருவாக்கவோ தனிப்பட்ட அடையாளத் தகவல்களை வழங்கவோ தேவையில்லை.</li>
+      <li><strong>கேமரா / QR வாசிப்பு:</strong> QR குறியீடுகளை வாசிக்க கேமரா உங்கள் சாதனத்திலேயே பயன்படுத்தப்படும்; படங்கள்/வீடியோக்கள் எங்கள் சேவையகங்களுக்கு அனுப்பப்படாது.</li>
+      <li><strong>Offline Cache &amp; Storage:</strong> வேகமான மற்றும் offline பயன்பாட்டிற்கு Service Worker (<code>sw.js</code>) மூலம் <code>results.json</code> மற்றும் கோப்புகள் சேமிக்கப்படும்.</li>
+      <li><strong>தானியங்கு ஒத்திசைவு:</strong> பொது ஆதாரங்களிலிருந்து (எ.கா. <code>lotteryresults.lk</code>) தானியங்கு workflows மூலம் முடிவுகள் பெறப்பட்டு <code>results.json</code> ஆக வெளியிடப்படும்; தனிப்பட்ட தரவு இல்லை.</li>
     </ul>
 
-    <h2>2. விதிமுறைகள் மற்றும் நிபந்தனைகள்</h2>
+    <h3>3. மூன்றாம் தரப்பு Hosting &amp; இணைப்புகள்</h3>
+    <p>GitHub Pages / Netlify போன்ற சேவைகளில் host செய்யப்படுவதால் வழக்கமான தொழில்நுட்ப logs (IP, உலாவி, நேரம்) பதிவாகலாம். வெளிப்புற இணைப்புகளுக்கு அவற்றின் தனியுரிமைக் கொள்கைகள் பொருந்தும்.</p>
+
+    <h3>4. சிறார் தனியுரிமை</h3>
+    <p>சிறார்களிடமிருந்து தெரிந்தே தனிப்பட்ட தகவல்கள் சேகரிக்கப்படுவதில்லை.</p>
+
+    <h3>5. கொள்கை மாற்றங்கள்</h3>
+    <p>வசதிகள் அல்லது சட்டத் தேவைகளுக்கு ஏற்ப இக்கொள்கை புதுப்பிக்கப்படலாம்.</p>
+
+    <h3>6. தொடர்புக்கு</h3>
+    <p>தனியுரிமை கேள்விகளுக்கு: <strong>epnkithsiri@gmail.com</strong></p>
+
+    <hr />
+
+    <h2>விதிமுறைகள் மற்றும் நிபந்தனைகள்</h2>
+    <h3>1. விதிமுறைகளை ஏற்பது</h3>
+    <p>இந்த செயலியைப் பயன்படுத்துவதன் மூலம் இவ்விதிமுறைகளை ஏற்கிறீர்கள்.</p>
+
+    <h3>2. தகவல் நோக்கம் மட்டுமே</h3>
     <div class="note">
-      <strong>பொறுப்புத் துறப்பு:</strong> இது ஒரு சுயாதீன செயலி; NLB அல்லது DLB உடன் அதிகாரப்பூர்வ தொடர்பு இல்லை.
+      <strong>பொறுப்புத் துறப்பு:</strong> இது ஒரு சுயாதீன செயலி; NLB, DLB அல்லது இலங்கை அரசுடன் அதிகாரப்பூர்வ தொடர்பு இல்லை.
     </div>
-    <ul>
-      <li>தானியங்கு ஒத்திசைவில் தாமதம் அல்லது பிழைகள் ஏற்படலாம்.</li>
-      <li>பரிசு கோருவதற்கு முன் அதிகாரப்பூர்வ அறிவிப்புகள் அல்லது முகவர்கள் மூலம் உறுதிப்படுத்தவும்.</li>
-    </ul>
-    <p><strong>தொடர்புக்கு:</strong> [your-email@example.com]</p>
+
+    <h3>3. துல்லியம் &amp; சரிபார்ப்பு</h3>
+    <p>தானியங்கு ஒத்திசைவில் தாமதம் அல்லது பிழைகள் ஏற்படலாம். பரிசு கோருவதற்கு முன் அதிகாரப்பூர்வ அறிவிப்புகள் அல்லது அங்கீகரிக்கப்பட்ட முகவர்கள் மூலம் உறுதிப்படுத்தவும்.</p>
+
+    <h3>4. கிடைக்கும் தன்மை &amp; புதுப்பிப்புகள்</h3>
+    <p>முன்னறிவிப்பின்றி அட்டவணைகள், cache அல்லது வசதிகள் மாற்றப்படலாம் அல்லது நிறுத்தப்படலாம்.</p>
+
+    <h3>5. ஏற்கத்தக்க பயன்பாடு</h3>
+    <p>தவறான பயன்பாடு, அங்கீகரிக்கப்படாத அணுகல் அல்லது சட்ட/நிதி தகராறுகளுக்கு தானியங்கு முடிவுகளை மட்டுமே நம்புவது தவிர்க்கப்பட வேண்டும்.</p>
+
+    <h3>6. பொறுப்பு வரம்பு</h3>
+    <p>சட்டம் அனுமதிக்கும் அதிகபட்ச அளவிற்கு, செயலி பயன்பாடு அல்லது செயலிழப்பால் ஏற்படும் இழப்புகளுக்கு உருவாக்குநர் பொறுப்பல்ல.</p>
+
+    <h3>7. தொடர்புக்கு</h3>
+    <p>ஆதரவு மற்றும் வினவல்களுக்கு: <strong>epnkithsiri@gmail.com</strong></p>
   </section>
 
   <script>
