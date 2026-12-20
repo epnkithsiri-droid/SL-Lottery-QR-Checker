@@ -266,6 +266,19 @@
       color: #1f2937;
       margin-bottom: 14px;
     }
+    .zodiac-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      margin: 8px 0 12px;
+      border-radius: 12px;
+      background: #f3e8ff;
+      border: 1px solid #c084fc;
+      color: #1e1b4b;
+      font-weight: 700;
+      font-size: 14px;
+    }
     .balls-row {
       display: flex;
       flex-wrap: wrap;
@@ -317,10 +330,6 @@
       background: #fbcfe8;
       border-color: #111827;
       color: #111827;
-    }
-    .num-ball.bonus-ball {
-      color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
     }
     .special-btn {
       background: #dc2626;
@@ -526,6 +535,11 @@
       background: #2a171d;
       border-color: #5c2633;
     }
+    body.dark-mode .zodiac-box {
+      background: #2e1065;
+      border-color: #a855f7;
+      color: #f3e8ff;
+    }
     body.dark-mode .info-box {
       background: #1e293b;
       color: #e2e8f0;
@@ -561,7 +575,7 @@
 
       <div class="search-row">
         <div class="input-wrap">
-          <input type="text" id="manualInput" placeholder="Draw Number (උදා: 3202, 5537, 584, 1206, 3376)" oninput="syncClearBtn()" />
+          <input type="text" id="manualInput" placeholder="Draw Number (උදා: 3207, 5542, 3381, 5093)" oninput="syncClearBtn()" />
           <button type="button" id="clearInputBtn" class="clear-input-btn" title="මකන්න" onclick="clearSearchInput()">✕</button>
         </div>
         <button class="btn-primary" onclick="manualSearch()">බලන්න</button>
@@ -609,15 +623,29 @@
 
     const THEME_KEY = "sl_lottery_theme_v1";
     const HISTORY_KEY = "sl_lottery_history_v1";
+    const RESULTS_CACHE_KEY = "sl_lottery_results_cache_v1";
     const APP_URL = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
     const EXCLUDED_LATEST_DATES = new Set(["2026-12-15"]);
 
     const NLB_NAMES = [
-      "ada kotipathi", "shanida", "sanida", "jaya sampatha", "sasiri", "super ball",
-      "govisetha", "mega power", "dhana nidhanaya", "handahana", "ada sampatha",
-      "nlb jaya", "ayubo", "waasi", "supiri dhana sampatha", "lagna wasana", "lagna wasanawa",
-      "kapruka", "suba-dawusak", "suba-dawasak", "suba dawasak", "mahajana sampatha"
+      "ada sampatha", "nlb jaya", "ayubo", "dhana nidhanaya",
+      "govisetha", "mega power", "mahajana sampatha", "handahana"
     ];
+
+    const SPECIAL_FALLBACKS = {
+      "5537": "4 8 0 1 5",
+      "3376": "4 3 8 1 9",
+      "5542": "8 8 4 3 1",
+      "3381": "2 2 8 4 4"
+    };
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function updateLiveClock() {
       const el = document.getElementById("liveClock");
@@ -698,12 +726,39 @@
       return `${y}-${m}-${d}`;
     }
 
+    function getLatestRecordDate() {
+      let latestDate = "";
+      let latestKey = "";
+      for (const item of lotteryResults) {
+        const k = normalizeDateKey(item.date);
+        if (k && k > latestKey) {
+          latestKey = k;
+          latestDate = item.date;
+        }
+      }
+      return latestDate;
+    }
+
     function updateLastSyncLabel(latestDateStr) {
       const el = document.getElementById("lastSyncText");
       if (!el) return;
       el.textContent = latestDateStr
         ? `අවසන් දත්ත දිනය: ${latestDateStr}`
         : "දත්ත සූදානම්";
+    }
+
+    function detectProvider(itemOrName = "") {
+      if (typeof itemOrName === "object" && itemOrName !== null && itemOrName.provider) {
+        const p = String(itemOrName.provider).toUpperCase();
+        if (p === "DLB" || p === "NLB") return p;
+      }
+      const name = typeof itemOrName === "object" && itemOrName !== null
+        ? itemOrName.name
+        : itemOrName;
+      const lower = String(name || "").toLowerCase();
+      if (lower.includes("dlb")) return "DLB";
+      if (lower.includes("nlb")) return "NLB";
+      return NLB_NAMES.some(n => lower.includes(n)) ? "NLB" : "DLB";
     }
 
     function renderLatestDraws() {
@@ -713,13 +768,12 @@
 
       const providerFiltered = lotteryResults.filter(item => {
         if (selectedProvider === "ALL") return true;
-        return detectProvider(item.name) === selectedProvider;
+        return detectProvider(item) === selectedProvider;
       });
 
       const nonExcluded = providerFiltered.filter(
         item => !EXCLUDED_LATEST_DATES.has(normalizeDateKey(item.date))
       );
-
       const pool = nonExcluded.length ? nonExcluded : providerFiltered;
 
       let latestKey = "";
@@ -749,15 +803,8 @@
 
       wrap.style.display = "block";
       list.innerHTML = picks
-        .map(item => `<span class="latest-chip" onclick="quickCheck('${item.draw}')">${item.name} (${item.draw})</span>`)
+        .map(item => `<span class="latest-chip" onclick="quickCheck('${escapeHtml(item.draw)}')">${escapeHtml(item.name)} (${escapeHtml(item.draw)})</span>`)
         .join("");
-    }
-
-    function detectProvider(name = "") {
-      const lower = String(name).toLowerCase();
-      if (lower.includes("dlb")) return "DLB";
-      if (lower.includes("nlb")) return "NLB";
-      return NLB_NAMES.some(n => lower.includes(n)) ? "NLB" : "OTHER";
     }
 
     function selectProvider(provider, btnEl) {
@@ -780,7 +827,7 @@
         return;
       }
       box.innerHTML = searchHistory
-        .map(item => `<span class="history-chip" onclick="quickCheck('${item.draw}')">${item.label} (${item.draw})</span>`)
+        .map(item => `<span class="history-chip" onclick="quickCheck('${escapeHtml(item.draw)}')">${escapeHtml(item.label)} (${escapeHtml(item.draw)})</span>`)
         .join("");
     }
 
@@ -838,26 +885,28 @@
 
     async function loadResultsData() {
       try {
-        const res = await fetch("results.json?v=" + Date.now());
+        const res = await fetch("results.json?v=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
-          lotteryResults = Array.isArray(data) ? data : [];
-          let latestDate = lotteryResults.length ? (lotteryResults[0].date || "") : "";
-          let latestKey = normalizeDateKey(latestDate);
-          for (const item of lotteryResults) {
-            const k = normalizeDateKey(item.date);
-            if (k && k > latestKey) {
-              latestKey = k;
-              latestDate = item.date;
-            }
+          if (Array.isArray(data)) {
+            lotteryResults = data;
+            try {
+              localStorage.setItem(RESULTS_CACHE_KEY, JSON.stringify(data));
+            } catch (_) {}
           }
-          updateLastSyncLabel(latestDate);
-          renderLatestDraws();
         }
       } catch (err) {
         console.error("results.json load error:", err);
-        updateLastSyncLabel("");
+        if (!lotteryResults.length) {
+          try {
+            const cached = JSON.parse(localStorage.getItem(RESULTS_CACHE_KEY) || "[]");
+            if (Array.isArray(cached)) lotteryResults = cached;
+          } catch (_) {}
+        }
       }
+      const latestDate = getLatestRecordDate();
+      updateLastSyncLabel(latestDate);
+      renderLatestDraws();
     }
 
     function getSinhalaDayName(dateStr) {
@@ -868,106 +917,35 @@
       const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
       if (isNaN(d.getTime())) return "";
       const days = [
-        "ඉරිදා",
-        "සඳුදා",
-        "අඟහරුවාදා",
-        "බදාදා",
-        "බ්‍රහස්පතින්දා",
-        "සිකුරාදා",
-        "සෙනසුරාදා"
+        "ඉරිදා", "සඳුදා", "අඟහරුවාදා", "බදාදා",
+        "බ්‍රහස්පතින්දා", "සිකුරාදා", "සෙනසුරාදා"
       ];
       return days[d.getDay()] || "";
     }
 
     function parseTicketDetails(rawText) {
       const text = String(rawText || "").trim();
-      const drawMatch = text.match(/\b(\d{2,5})\b/);
+      const drawMatch = text.match(/\b(\d{1,5})\b/);
       const drawNumber = drawMatch ? drawMatch[1] : text;
-      const nameMap = {
-        "3202": "Ada Kotipathi",
-        "5537": "Shanida",
-        "584": "Jaya Sampatha",
-        "1206": "Sasiri",
-        "3376": "Super Ball",
-        "4644": "Govisetha",
-        "2750": "Mega Power",
-        "2432": "Dhana Nidhanaya",
-        "1711": "Handahana",
-        "0977": "Ada Sampatha",
-        "0670": "NLB Jaya",
-        "0065": "Ayubo",
-        "77": "Waasi",
-        "1111": "Supiri Dhana Sampatha",
-        "1207": "Sasiri",
-        "5089": "Lagna Wasana",
-        "2553": "Kapruka",
-        "585": "Jaya Sampatha",
-        "3203": "Ada Kotipathi",
-        "519": "Suba-dawusak",
-        "671": "NLB Jaya",
-        "2751": "Mega Power",
-        "5538": "Shanida",
-        "3377": "Super Ball",
-        "979": "Ada Sampatha",
-        "67": "Ayubo",
-        "2434": "Dhana Nidhanaya",
-        "4646": "Govisetha",
-        "6404": "Mahajana Sampatha",
-        "2752": "Mega Power",
-        "672": "NLB Jaya",
-        "3204": "Ada Kotipathi",
-        "586": "Jaya Sampatha",
-        "2554": "Kapruka",
-        "1208": "Sasiri",
-        "1112": "Supir Dhana Sampatha",
-        "78": "Waasi",
-        "5090": "Lagna Wasanawa",
-        "1713": "Handahana",
-        "5539": "Sanida Wasanawa",
-        "3378": "Super Ball",
-        "520": "Suba-dawasak",
-        "79": "Waasi",
-        "1113": "Supiri Dhana Nidhanaya",
-        "1209": "Sasiri",
-        "2555": "Kapruka",
-        "587": "Jaya Sampatha",
-        "3205": "Ada Kotipathi",
-        "673": "NLB Jaya",
-        "2753": "Mega Power",
-        "6405": "Mahajana Sampatha",
-        "1714": "Handahana",
-        "5091": "Lagna Wasanawa",
-        "521": "Suba Dawasak",
-        "5540": "Sanida",
-        "3379": "Super Ball",
-        "674": "NLB Jaya",
-        "6406": "Mahajana Sampatha",
-        "69": "Ayubo",
-        "2436": "Dhana Nidhanaya",
-        "4648": "Govisetha",
-        "981": "Ada Sampatha",
-        "1114": "Supiri Dhana Sampatha",
-        "1210": "Sasiri",
-        "3206": "Ada Kotipathi",
-        "588": "Jaya Sampatha",
-        "80": "Waasi",
-        "2754": "Mega Power",
-        "5092": "Lagna Wasana",
-        "1715": "Handahana",
-        "522": "Suba-dawusak",
-        "5541": "Shanida",
-        "3380": "Super Ball"
-      };
-
-      const latestDate = lotteryResults.length
-        ? lotteryResults[0].date || ""
-        : "";
-
+      const found = lotteryResults.find(
+        item => String(item.draw || "").trim().replace(/^0+/, "") === String(drawNumber).replace(/^0+/, "")
+      );
       return {
         drawNumber,
-        lotteryName: nameMap[drawNumber] || "ලොතරැයි ප්‍රතිඵලය",
-        drawDate: latestDate
+        lotteryName: found ? found.name : "ලොතරැයි ප්‍රතිඵලය",
+        drawDate: found ? (found.date || "") : getLatestRecordDate()
       };
+    }
+
+    function resolveSpecialNumber(item = {}) {
+      const drawNum = String(item.draw || "").trim();
+      if (item.special_number && String(item.special_number).trim()) {
+        return String(item.special_number).trim();
+      }
+      if (Array.isArray(item.specialNumbers) && item.specialNumbers.length) {
+        return item.specialNumbers.map(n => String(n).trim()).filter(Boolean).join(" ");
+      }
+      return SPECIAL_FALLBACKS[drawNum] || "";
     }
 
     function renderWinningBalls(winningStr, specialVal, drawNum, meta = {}) {
@@ -979,18 +957,14 @@
       const hasSpecial = Boolean(specialVal && String(specialVal).trim());
 
       const safeMeta = meta || {};
-      const specialNums = Array.isArray(safeMeta.specialNumbers)
-        ? safeMeta.specialNumbers.map(n => String(n).trim()).filter(Boolean)
-        : [];
       const letterStyle = safeMeta.letterColor
-        ? ` style="background:${safeMeta.letterColor};border-color:${safeMeta.letterColor};"`
+        ? ` style="background:${escapeHtml(safeMeta.letterColor)};border-color:${escapeHtml(safeMeta.letterColor)};"`
         : "";
-      const specialColor = safeMeta.specialColor || "#dc2626";
 
       let html = `<div class="balls-row">`;
       const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
       if (letter) {
-        html += `<span class="letter-ball"${letterStyle}>${letter}</span>`;
+        html += `<span class="letter-ball"${letterStyle}>${escapeHtml(letter)}</span>`;
       }
 
       const firstTok = String(tokens[0] || "").trim();
@@ -1006,44 +980,27 @@
 
         if (/^[A-Za-z]+$/.test(cleanTok) || (isKapruka && isFirst)) {
           const boxClass = isKapruka && isFirst ? "special-char-box" : "letter-box";
-          html += `<span class="${boxClass}"${letterStyle}>${cleanTok.toUpperCase()}</span>`;
+          html += `<span class="${boxClass}"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
         } else if (isKapruka) {
           const extraClass = isLast ? "kapruka-last" : "kapruka-ball";
-          html += `<span class="num-ball ${extraClass}">${cleanTok}</span>`;
+          html += `<span class="num-ball ${extraClass}">${escapeHtml(cleanTok)}</span>`;
         } else {
-          const isSpecialNum = specialNums.includes(cleanTok);
-          const numStyle = isSpecialNum
-            ? ` style="background:${specialColor};border-color:${specialColor};color:#ffffff;"`
-            : "";
-          html += `<span class="num-ball ${isPurple ? "purple" : ""}"${numStyle}>${cleanTok}</span>`;
+          html += `<span class="num-ball ${isPurple ? "purple" : ""}">${escapeHtml(cleanTok)}</span>`;
         }
       });
-
-      if (specialNums.length) {
-        const existingSet = new Set(loopTokens.map(t => String(t).trim()));
-        specialNums.forEach(num => {
-          if (!num || existingSet.has(num)) return;
-          const bonusStyle = ` style="background:${specialColor};border-color:${specialColor};color:#ffffff;"`;
-          html += `<span class="num-ball bonus-ball"${bonusStyle}>${num}</span>`;
-        });
-      }
 
       if (hasSpecial) {
         html += `<button type="button" class="special-btn" onclick="toggleSpecialPanel()">SPECIAL<br>DRAW</button>`;
       }
       html += `</div>`;
-
       return html;
     }
 
     function renderSpecialNumberBox(specialStr, drawNum) {
       if (!specialStr || !String(specialStr).trim()) return "";
       const digits = String(specialStr).replace(/\s+/g, "").split("");
-      const labelText = (
-        String(drawNum) === "3376" ||
-        String(drawNum) === "3379" ||
-        String(drawNum) === "3380"
-      )
+      const is25k = ["3376", "3379", "3380", "3381"].includes(String(drawNum).trim());
+      const labelText = is25k
         ? "රු. 25,000/- සඳහා විශේෂ අංකය"
         : "රු. 50,000/- සඳහා විශේෂ අංකය";
 
@@ -1051,7 +1008,7 @@
         <div id="special-panel" class="special-box" style="display: none;">
           <div class="special-label">${labelText}</div>
           <div class="special-digits">
-            ${digits.map(d => `<span class="special-digit">${d}</span>`).join("")}
+            ${digits.map(d => `<span class="special-digit">${escapeHtml(d)}</span>`).join("")}
           </div>
         </div>
       `;
@@ -1069,7 +1026,7 @@
           <div class="promo-box ${extraClass}">
             <div class="promo-title">${label}</div>
             <div class="promo-digits">
-              ${tokens.map(t => `<span class="promo-digit">${t}</span>`).join("")}
+              ${tokens.map(t => `<span class="promo-digit">${escapeHtml(t)}</span>`).join("")}
             </div>
           </div>
         `;
@@ -1110,34 +1067,33 @@
     function getZodiacSvg(zodiacStr = "") {
       const s = String(zodiacStr).toLowerCase();
       if (s.includes("taurus") || s.includes("වෘෂභ")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M5 5c1.5 3 4 4 7 4s5.5-1 7-4"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M5 5c1.5 3 4 4 7 4s5.5-1 7-4"/></svg>`;
       }
       if (s.includes("libra") || s.includes("තුලා")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M5 19h14"/><path d="M5 9h14"/><path d="M5 9l-2 5h4l-2-5z"/><path d="M19 9l-2 5h4l-2-5z"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M5 19h14"/><path d="M5 9h14"/></svg>`;
       }
       if (s.includes("aries") || s.includes("මේෂ")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M12 9c0-3.5-2.5-5.5-5-5.5S3 5.5 3 8c0 2 1.5 3.5 3.5 3.5"/><path d="M12 9c0-3.5 2.5-5.5 5-5.5S21 5.5 21 8c0 2-1.5 3.5-3.5 3.5"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M12 9c0-3.5-2.5-5.5-5-5.5S3 5.5 3 8"/><path d="M12 9c0-3.5 2.5-5.5 5-5.5S21 5.5 21 8"/></svg>`;
       }
       if (s.includes("sagittarius") || s.includes("ධනු")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="12 5 19 5 19 12"></polyline><line x1="9" y1="11" x2="13" y2="15"></line></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="12 5 19 5 19 12"/></svg>`;
       }
       if (s.includes("virgo") || s.includes("කන්‍යා")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v11"/><path d="M4 9c0-2 1.5-3 3-3s3 1 3 3v8"/><path d="M10 9c0-2 1.5-3 3-3s3 1 3 3v9c0 2-1.5 3-3 3"/><path d="M16 11c1.5-1 4-1 5 2"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v11"/><path d="M10 9v9c0 2 1.5 3 3 3"/></svg>`;
       }
       if (s.includes("gemini") || s.includes("මිථුන")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4c4.5 2 9.5 2 14 0"/><path d="M5 20c4.5-2 9.5-2 14 0"/><path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4c4.5 2 9.5 2 14 0"/><path d="M5 20c4.5-2 9.5-2 14 0"/></svg>`;
       }
       if (s.includes("cancer") || s.includes("කටක")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 8h5a4 4 0 0 1 4 4"/><path d="M14 16H9a4 4 0 0 1-4-4"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="3"/><circle cx="17" cy="15" r="3"/></svg>`;
       }
       if (s.includes("scorpio") || s.includes("වෘශ්චික")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v11"/><path d="M4 9c0-2 1.5-3 3-3s3 1 3 3v8"/><path d="M10 9c0-2 1.5-3 3-3s3 1 3 3v8l3-2"/><path d="M17 14l3 2-1.5 3"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v11"/><path d="M10 9v8l3-2"/><path d="M17 14l3 2-1.5 3"/></svg>`;
       }
       if (s.includes("aquarius") || s.includes("කුම්භ")) {
-        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l4-3 4 3 4-3 4 3 2-1.5"/><path d="M3 16l4-3 4 3 4-3 4 3 2-1.5"/></svg>`;
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l4-3 4 3 4-3 4 3"/><path d="M3 16l4-3 4 3 4-3 4 3"/></svg>`;
       }
-
-      return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
+      return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>`;
     }
 
     async function checkLotteryResult(qrText) {
@@ -1150,36 +1106,33 @@
       }
 
       const details = parseTicketDetails(cleanQR);
+      const targetDraw = String(details.drawNumber).trim().replace(/^0+/, "");
       const matchedItem = lotteryResults.find(
-        item => String(item.draw || "").trim() === String(details.drawNumber).trim()
+        item => String(item.draw || "").trim().replace(/^0+/, "") === targetDraw
       );
 
       if (matchedItem) {
-        const provider = detectProvider(matchedItem.name);
+        const provider = detectProvider(matchedItem);
         if (selectedProvider !== "ALL" && provider !== selectedProvider) {
           resultDiv.innerHTML = `
-            <div class="ticket-card-title">${matchedItem.name}</div>
+            <div class="ticket-card-title">${escapeHtml(matchedItem.name)}</div>
             <div class="info-box" style="border-left-color:#d97706;">
-              දැනට <b>${selectedProvider}</b> filter එක තෝරා ඇත. මෙම ප්‍රතිඵලය බැලීමට <b>"සියල්ල"</b> හෝ <b>"${provider}"</b> ඔබන්න.
+              දැනට <b>${escapeHtml(selectedProvider)}</b> filter එක තෝරා ඇත. මෙම ප්‍රතිඵලය බැලීමට <b>"සියල්ල"</b> හෝ <b>"${escapeHtml(provider)}"</b> ඔබන්න.
             </div>
           `;
           return;
         }
 
         const dayName = getSinhalaDayName(matchedItem.date);
-        let specialVal = matchedItem.special_number || "";
-        if (!specialVal && String(matchedItem.draw) === "5537") {
-          specialVal = "4 8 0 1 5";
-        } else if (!specialVal && String(matchedItem.draw) === "3376") {
-          specialVal = "4 3 8 1 9";
-        }
+        const specialVal = resolveSpecialNumber(matchedItem);
+        const hasZodiac = Boolean(matchedItem.zodiac && String(matchedItem.zodiac).trim());
 
-        const zodiacHtml = matchedItem.zodiac
-          ? `<div class="zodiac-box" style="display:inline-flex;align-items:center;gap:10px;padding:8px 14px;margin:8px 0;border-radius:12px;background:#f3e8ff;border:1px solid #d8b4fe;font-weight:600;">${getZodiacSvg(matchedItem.zodiac)}<span>${matchedItem.zodiac}</span></div>`
+        const zodiacHtml = hasZodiac
+          ? `<div class="zodiac-box">${getZodiacSvg(matchedItem.zodiac)}<span>${escapeHtml(matchedItem.zodiac)}</span></div>`
           : "";
 
         const meta = {
-          letter: matchedItem.letter,
+          letter: hasZodiac ? "" : matchedItem.letter,
           letterColor: matchedItem.letterColor,
           specialNumbers: matchedItem.specialNumbers,
           specialColor: matchedItem.specialColor
@@ -1188,9 +1141,9 @@
         lastShareText = `${matchedItem.name} (Draw ${matchedItem.draw} | ${matchedItem.date}) - ${matchedItem.winning_numbers || ""}`;
 
         resultDiv.innerHTML = `
-          <div class="ticket-card-title">${matchedItem.name}</div>
-          <div class="ticket-meta">දිනුම් අදින අංකය - ${matchedItem.draw} | ${matchedItem.date}</div>
-          ${dayName ? `<div class="ticket-day">${dayName}</div>` : ""}
+          <div class="ticket-card-title">${escapeHtml(matchedItem.name)}</div>
+          <div class="ticket-meta">දිනුම් අදින අංකය - ${escapeHtml(matchedItem.draw)} | ${escapeHtml(matchedItem.date)}</div>
+          ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
           ${zodiacHtml}
           ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, meta)}
           ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
@@ -1200,16 +1153,16 @@
             <button type="button" class="btn-soft" onclick="copyResultText()">Copy</button>
           </div>
           <div class="card-footer-tag">තහවුරු කළ ප්‍රතිඵල</div>
-          <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
+          <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
         addToHistory(matchedItem.draw, matchedItem.name);
       } else {
         const dayName = getSinhalaDayName(details.drawDate);
         lastShareText = `${details.lotteryName} (Draw ${details.drawNumber}) - results.json හි තවම නැත.`;
         resultDiv.innerHTML = `
-          <div class="ticket-card-title">${details.lotteryName}</div>
-          <div class="ticket-meta">දිනුම් අදින අංකය - ${details.drawNumber}${details.drawDate ? ` | ${details.drawDate}` : ""}</div>
-          ${dayName ? `<div class="ticket-day">${dayName}</div>` : ""}
+          <div class="ticket-card-title">${escapeHtml(details.lotteryName)}</div>
+          <div class="ticket-meta">දිනුම් අදින අංකය - ${escapeHtml(details.drawNumber)}${details.drawDate ? ` | ${escapeHtml(details.drawDate)}` : ""}</div>
+          ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
           <div class="info-box" style="border-left-color:#d97706;">
             මෙම Draw Number එකට අදාළ ප්‍රතිඵල තවම <code>results.json</code> හි ඇතුළත් කර නැත.
           </div>
@@ -1217,7 +1170,7 @@
             <button type="button" class="btn-soft" onclick="shareResult()">ප්‍රතිඵලය Share කරන්න</button>
             <button type="button" class="btn-soft" onclick="copyResultText()">Copy</button>
           </div>
-          <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
+          <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
         addToHistory(details.drawNumber, details.lotteryName);
       }
