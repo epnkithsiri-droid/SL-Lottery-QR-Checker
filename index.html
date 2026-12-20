@@ -13,7 +13,7 @@
       font-family: "Noto Sans Sinhala", Arial, sans-serif;
       background: #eef2f7;
       margin: 0;
-      padding: 16px;
+      padding: 16px 16px 64px;
       color: #111827;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -51,12 +51,13 @@
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .meta-right {
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .badge-online {
       background: #dcfce7;
@@ -64,6 +65,7 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .badge-offline {
       background: #fef3c7;
@@ -71,6 +73,18 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
+      white-space: nowrap;
+    }
+    .stale-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
     .filter-chips {
       display: flex;
@@ -87,6 +101,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
     .chip.active {
       background: #1d4ed8;
@@ -96,7 +111,7 @@
     .search-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     input[type="text"] {
       flex: 1;
@@ -107,6 +122,7 @@
       outline: none;
       background: #ffffff;
       color: #111827;
+      min-width: 0;
     }
     input[type="text"]:focus {
       border-color: #1d4ed8;
@@ -122,12 +138,20 @@
     .btn-primary {
       background: #1d4ed8;
       color: #fff;
+      white-space: nowrap;
     }
     .btn-scan {
       width: 100%;
       background: #0f766e;
       color: #fff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .btn-install {
+      width: 100%;
+      background: #1e3a8a;
+      color: #fff;
+      margin-bottom: 8px;
+      display: none;
     }
     .btn-stop {
       width: 100%;
@@ -144,6 +168,32 @@
       border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
+    }
+    .latest-strip {
+      margin-top: 6px;
+    }
+    .latest-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+    .latest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .latest-chip {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
     .action-row {
       display: flex;
@@ -370,6 +420,27 @@
     .promo-box.promo-2 .promo-digit {
       background: #dc2626;
     }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* Dark Mode */
     body.dark-mode {
@@ -388,12 +459,14 @@
     body.dark-mode .ticket-day,
     body.dark-mode .history-title,
     body.dark-mode .card-footer-tag,
-    body.dark-mode .raw-qr {
+    body.dark-mode .raw-qr,
+    body.dark-mode .latest-label {
       color: #cbd5e1;
     }
     body.dark-mode .meta-bar,
     body.dark-mode .btn-soft,
-    body.dark-mode .chip {
+    body.dark-mode .chip,
+    body.dark-mode .latest-chip {
       background: #1e293b;
       color: #e2e8f0;
       border-color: #334155;
@@ -436,6 +509,10 @@
         </div>
       </div>
 
+      <div id="staleWarning" class="stale-banner">
+        දත්ත දින කිහිපයක් පැරණියි — නිල මූලාශ්‍ර සමඟ තහවුරු කරගන්න.
+      </div>
+
       <div class="filter-chips" id="providerChips">
         <button type="button" class="chip active" data-provider="ALL" onclick="selectProvider('ALL', this)">සියල්ල</button>
         <button type="button" class="chip" data-provider="NLB" onclick="selectProvider('NLB', this)">NLB</button>
@@ -448,8 +525,14 @@
       </div>
 
       <button class="btn-scan" id="startScanBtn" onclick="startScanner()">QR Code Scan කරන්න</button>
+      <button class="btn-install" id="installAppBtn" onclick="installPWA()">Home Screen එකට දාන්න (Install)</button>
       <button class="btn-stop" id="stopScanBtn" onclick="stopScanner()">Scanner නවතන්න</button>
       <div id="reader"></div>
+
+      <div class="latest-strip" id="latestDrawsWrap" style="display:none;">
+        <div class="latest-label">අලුත්ම Draw Numbers</div>
+        <div id="latestDrawsList" class="latest-list"></div>
+      </div>
     </div>
 
     <div id="result" class="card ticket-card">
@@ -469,6 +552,8 @@
     </div>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     let lotteryResults = [];
     let html5QrCode = null;
@@ -476,9 +561,12 @@
     let searchHistory = [];
     let selectedProvider = "ALL";
     let lastShareText = "";
+    let deferredInstallPrompt = null;
+    let toastTimer = null;
 
     const THEME_KEY = "sl_lottery_theme_v1";
     const HISTORY_KEY = "sl_lottery_history_v1";
+    const APP_URL = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
 
     const NLB_NAMES = [
       "ada kotipathi", "shanida", "sanida", "jaya sampatha", "sasiri", "super ball",
@@ -486,6 +574,15 @@
       "nlb jaya", "ayubo", "waasi", "supiri dhana sampatha", "lagna wasana", "lagna wasanawa",
       "kapruka", "suba-dawusak", "suba-dawasak", "suba dawasak", "mahajana sampatha"
     ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
 
     function applyTheme(mode) {
       const isDark = mode === "dark";
@@ -514,12 +611,66 @@
       }
     }
 
+    function checkStaleData(dateStr) {
+      const warn = document.getElementById("staleWarning");
+      if (!warn) return;
+      if (!dateStr) {
+        warn.style.display = "none";
+        return;
+      }
+      const clean = String(dateStr).trim().replace(/\./g, "-");
+      const parts = clean.split("-");
+      if (parts.length !== 3) {
+        warn.style.display = "none";
+        return;
+      }
+      const dataDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(dataDate.getTime())) {
+        warn.style.display = "none";
+        return;
+      }
+      const diffDays = (Date.now() - dataDate.getTime()) / (1000 * 60 * 60 * 24);
+      warn.style.display = diffDays > 3 ? "block" : "none";
+    }
+
     function updateLastSyncLabel(latestDateStr) {
       const el = document.getElementById("lastSyncText");
       if (!el) return;
       el.textContent = latestDateStr
         ? `අවසන් දත්ත දිනය: ${latestDateStr}`
         : "දත්ත සූදානම්";
+      checkStaleData(latestDateStr);
+    }
+
+    function renderLatestDraws() {
+      const wrap = document.getElementById("latestDrawsWrap");
+      const list = document.getElementById("latestDrawsList");
+      if (!wrap || !list) return;
+
+      const filtered = lotteryResults.filter(item => {
+        if (selectedProvider === "ALL") return true;
+        return detectProvider(item.name) === selectedProvider;
+      });
+
+      const seen = new Set();
+      const picks = [];
+      for (const item of filtered) {
+        const draw = String(item.draw || "").trim();
+        if (!draw || seen.has(draw)) continue;
+        seen.add(draw);
+        picks.push(item);
+        if (picks.length >= 4) break;
+      }
+
+      if (!picks.length) {
+        wrap.style.display = "none";
+        return;
+      }
+
+      wrap.style.display = "block";
+      list.innerHTML = picks
+        .map(item => `<span class="latest-chip" onclick="quickCheck('${item.draw}')">${item.name} (${item.draw})</span>`)
+        .join("");
     }
 
     function detectProvider(name = "") {
@@ -534,6 +685,7 @@
       document.querySelectorAll("#providerChips .chip").forEach(c => {
         c.classList.toggle("active", c === btnEl);
       });
+      renderLatestDraws();
       const currentVal = document.getElementById("manualInput").value.trim();
       if (currentVal) {
         checkLotteryResult(currentVal);
@@ -558,31 +710,51 @@
         localStorage.removeItem(HISTORY_KEY);
       } catch (_) {}
       renderHistory();
+      showToast("History මකා දැමුණා");
     }
+
+    function buildSharePayload() {
+      const resultDiv = document.getElementById("result");
+      const baseText = lastShareText || (resultDiv ? resultDiv.innerText.trim() : "ලොතරැයි ප්‍රතිඵල");
+      return `${baseText}\n\nQR Code Scan කරලා තත්පරෙන් ප්‍රතිඵල බලන්න:\n${APP_URL}`;
+    }
+
+    async function copyResultText() {
+      const fullText = buildSharePayload();
+      if (navigator.clipboard && fullText) {
+        try {
+          await navigator.clipboard.writeText(fullText);
+          showToast("ප්‍රතිඵලය copy වුණා!");
+          return;
+        } catch (_) {}
+      }
+      showToast("Copy කිරීමට නොහැකි විය");
+    }
+
     async function shareResult() {
-  const resultDiv = document.getElementById("result");
-  const appUrl = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
-  const baseText = lastShareText || (resultDiv ? resultDiv.innerText.trim() : "ලොතරැයි ප්‍රතිඵල");
-  const fullText = `${baseText}\n\nQR Code Scan කරලා තත්පරෙන් ප්‍රතිඵල බලන්න:\n${appUrl}`;
+      const fullText = buildSharePayload();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
+            text: fullText
+          });
+          return;
+        } catch (_) {}
+      }
+      await copyResultText();
+    }
 
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
-        text: fullText
-      });
-      return;
-    } catch (_) {}
-  }
-
-  if (navigator.clipboard && fullText) {
-    try {
-      await navigator.clipboard.writeText(fullText);
-      alert("ප්‍රතිඵලය සහ App Link එක copy වුණා!");
-    } catch (_) {}
-  }
-}
-
+    async function installPWA() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "none";
+    }
 
     async function loadResultsData() {
       try {
@@ -592,6 +764,7 @@
           lotteryResults = Array.isArray(data) ? data : [];
           const latestDate = lotteryResults.length ? (lotteryResults[0].date || "") : "";
           updateLastSyncLabel(latestDate);
+          renderLatestDraws();
         }
       } catch (err) {
         console.error("results.json load error:", err);
@@ -674,11 +847,11 @@
         "673": "NLB Jaya",
         "2753": "Mega Power",
         "6405": "Mahajana Sampatha",
-        "1714":"Handahana",
-        "5091":"Lagna Wasanawa",
-        "521":"Suba Dawasak",
-        "5540":"Sanida",
-        "3379":"Super Ball",
+        "1714": "Handahana",
+        "5091": "Lagna Wasanawa",
+        "521": "Suba Dawasak",
+        "5540": "Sanida",
+        "3379": "Super Ball",
         "674": "NLB Jaya",
         "6406": "Mahajana Sampatha",
         "69": "Ayubo",
@@ -689,8 +862,8 @@
         "1210": "Sasiri",
         "3206": "Ada Kotipathi",
         "588": "Jaya Sampatha",
-        "80":"Waasi",
-        "2754":"Mega Power",
+        "80": "Waasi",
+        "2754": "Mega Power",
         "5092": "Lagna Wasana",
         "1715": "Handahana",
         "522": "Suba-dawusak",
@@ -934,6 +1107,7 @@
           ${renderPromotionalBoxes(matchedItem)}
           <div class="action-row">
             <button type="button" class="btn-soft" onclick="shareResult()">ප්‍රතිඵලය Share කරන්න</button>
+            <button type="button" class="btn-soft" onclick="copyResultText()">Copy</button>
           </div>
           <div class="card-footer-tag">තහවුරු කළ ප්‍රතිඵල</div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
@@ -951,6 +1125,7 @@
           </div>
           <div class="action-row">
             <button type="button" class="btn-soft" onclick="shareResult()">ප්‍රතිඵලය Share කරන්න</button>
+            <button type="button" class="btn-soft" onclick="copyResultText()">Copy</button>
           </div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${cleanQR}</div>
         `;
@@ -961,7 +1136,7 @@
     function manualSearch() {
       const val = document.getElementById("manualInput").value.trim();
       if (!val) {
-        alert("කරුණාකර Draw Number එකක් ඇතුළත් කරන්න.");
+        showToast("කරුණාකර Draw Number එකක් ඇතුළත් කරන්න.");
         return;
       }
       checkLotteryResult(val);
@@ -990,7 +1165,8 @@
         isScanning = false;
         document.getElementById("startScanBtn").style.display = "block";
         document.getElementById("stopScanBtn").style.display = "none";
-        alert("Camera open කිරීමට නොහැකි විය: " + err);
+        showToast("Camera open කිරීමට නොහැකි විය.");
+        console.error(err);
       }
     }
 
@@ -1013,6 +1189,13 @@
       });
     }
 
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "block";
+    });
+
     window.addEventListener("online", updateNetworkBadge);
     window.addEventListener("offline", updateNetworkBadge);
 
@@ -1027,6 +1210,16 @@
         }
       } catch (_) {}
       updateNetworkBadge();
+
+      const input = document.getElementById("manualInput");
+      if (input) {
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            manualSearch();
+          }
+        });
+      }
     });
 
     loadResultsData();
