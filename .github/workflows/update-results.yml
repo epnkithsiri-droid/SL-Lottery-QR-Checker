@@ -1,0 +1,39 @@
+name: Daily Lottery Results Sync
+
+on:
+  schedule:
+    - cron: "30 16 * * *" # ලංකාවේ වේලාවෙන් රාත්‍රී 10.00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-results:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch and validate lottery results
+        run: node scripts/sync-results.mjs
+
+      - name: Bump sw.js cache version if results changed
+        run: node scripts/bump-sw.mjs
+
+      - name: Create Pull Request for manual verification
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore: daily lottery results update"
+          branch: auto/results-update
+          title: "Daily Lottery Results Update"
+          body: |
+            අලුත් lottery results සූදානම්.
+            Merge කිරීමට පෙර draw numbers, ලග්න, promotional සහ special draw අංක පරීක්ෂා කරන්න.
+          delete-branch: true
