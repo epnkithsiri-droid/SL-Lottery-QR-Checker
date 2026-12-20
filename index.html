@@ -28,6 +28,21 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
       margin-bottom: 14px;
     }
+    .clock-wrap {
+      text-align: center;
+    }
+    .live-clock {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #e0e7ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin: 0 auto 10px;
+      letter-spacing: 0.3px;
+    }
     h2 {
       margin: 0 0 6px;
       font-size: 20px;
@@ -75,17 +90,6 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .stale-banner {
-      display: none;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #f59e0b;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
     .filter-chips {
       display: flex;
       gap: 8px;
@@ -102,6 +106,7 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .chip.active {
       background: #1d4ed8;
@@ -112,10 +117,18 @@
       display: flex;
       gap: 8px;
       margin-bottom: 10px;
+      align-items: center;
+    }
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      min-width: 0;
     }
     input[type="text"] {
-      flex: 1;
-      padding: 11px 12px;
+      width: 100%;
+      padding: 11px 36px 11px 12px;
       font-size: 15px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
@@ -127,6 +140,20 @@
     input[type="text"]:focus {
       border-color: #1d4ed8;
     }
+    .clear-input-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      color: #64748b;
+      padding: 4px 6px;
+      font-size: 14px;
+      line-height: 1;
+      border-radius: 6px;
+      display: none;
+    }
+    .clear-input-btn.show {
+      display: inline-flex;
+    }
     button {
       border: none;
       border-radius: 10px;
@@ -134,6 +161,10 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    button:active {
+      transform: scale(0.98);
     }
     .btn-primary {
       background: #1d4ed8;
@@ -171,7 +202,7 @@
       white-space: nowrap;
     }
     .latest-strip {
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .latest-label {
       font-size: 12px;
@@ -188,12 +219,15 @@
       background: #f1f5f9;
       color: #0f172a;
       border: 1px solid #cbd5e1;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+    .latest-chip:hover {
+      border-color: #1d4ed8;
     }
     .action-row {
       display: flex;
@@ -451,6 +485,10 @@
       background: #111827;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
+    body.dark-mode .live-clock {
+      background: #1e293b;
+      color: #93c5fd;
+    }
     body.dark-mode h2 {
       color: #93c5fd;
     }
@@ -481,6 +519,9 @@
       color: #f8fafc;
       border-color: #334155;
     }
+    body.dark-mode .clear-input-btn {
+      color: #94a3b8;
+    }
     body.dark-mode .ticket-card {
       background: #2a171d;
       border-color: #5c2633;
@@ -498,6 +539,9 @@
 <body>
   <div class="app-wrap">
     <div class="card">
+      <div class="clock-wrap">
+        <span id="liveClock" class="live-clock">--:--:--</span>
+      </div>
       <h2>ලොතරැයි ප්‍රතිඵල පරීක්ෂක</h2>
       <div class="subtitle">Draw Number ඇතුළත් කරන්න හෝ QR Code Scan කරන්න</div>
 
@@ -509,10 +553,6 @@
         </div>
       </div>
 
-      <div id="staleWarning" class="stale-banner">
-        දත්ත දින කිහිපයක් පැරණියි — නිල මූලාශ්‍ර සමඟ තහවුරු කරගන්න.
-      </div>
-
       <div class="filter-chips" id="providerChips">
         <button type="button" class="chip active" data-provider="ALL" onclick="selectProvider('ALL', this)">සියල්ල</button>
         <button type="button" class="chip" data-provider="NLB" onclick="selectProvider('NLB', this)">NLB</button>
@@ -520,7 +560,10 @@
       </div>
 
       <div class="search-row">
-        <input type="text" id="manualInput" placeholder="Draw Number (උදා: 3202, 5537, 584, 1206, 3376)" />
+        <div class="input-wrap">
+          <input type="text" id="manualInput" placeholder="Draw Number (උදා: 3202, 5537, 584, 1206, 3376)" oninput="syncClearBtn()" />
+          <button type="button" id="clearInputBtn" class="clear-input-btn" title="මකන්න" onclick="clearSearchInput()">✕</button>
+        </div>
         <button class="btn-primary" onclick="manualSearch()">බලන්න</button>
       </div>
 
@@ -567,6 +610,7 @@
     const THEME_KEY = "sl_lottery_theme_v1";
     const HISTORY_KEY = "sl_lottery_history_v1";
     const APP_URL = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
+    const EXCLUDED_LATEST_DATES = new Set(["2026-12-15"]);
 
     const NLB_NAMES = [
       "ada kotipathi", "shanida", "sanida", "jaya sampatha", "sasiri", "super ball",
@@ -575,6 +619,23 @@
       "kapruka", "suba-dawusak", "suba-dawasak", "suba dawasak", "mahajana sampatha"
     ];
 
+    function updateLiveClock() {
+      const el = document.getElementById("liveClock");
+      if (!el) return;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("en-GB", {
+        timeZone: "Asia/Colombo",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      const dateStr = now.toLocaleDateString("en-CA", {
+        timeZone: "Asia/Colombo"
+      });
+      el.textContent = `🕒 ${dateStr} | ${timeStr}`;
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       if (!el) return;
@@ -582,6 +643,21 @@
       el.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function syncClearBtn() {
+      const input = document.getElementById("manualInput");
+      const btn = document.getElementById("clearInputBtn");
+      if (!input || !btn) return;
+      btn.classList.toggle("show", Boolean(input.value.trim()));
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById("manualInput");
+      if (!input) return;
+      input.value = "";
+      syncClearBtn();
+      input.focus();
     }
 
     function applyTheme(mode) {
@@ -611,26 +687,15 @@
       }
     }
 
-    function checkStaleData(dateStr) {
-      const warn = document.getElementById("staleWarning");
-      if (!warn) return;
-      if (!dateStr) {
-        warn.style.display = "none";
-        return;
-      }
+    function normalizeDateKey(dateStr) {
+      if (!dateStr) return "";
       const clean = String(dateStr).trim().replace(/\./g, "-");
       const parts = clean.split("-");
-      if (parts.length !== 3) {
-        warn.style.display = "none";
-        return;
-      }
-      const dataDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      if (isNaN(dataDate.getTime())) {
-        warn.style.display = "none";
-        return;
-      }
-      const diffDays = (Date.now() - dataDate.getTime()) / (1000 * 60 * 60 * 24);
-      warn.style.display = diffDays > 3 ? "block" : "none";
+      if (parts.length !== 3) return clean;
+      const y = parts[0].padStart(4, "0");
+      const m = parts[1].padStart(2, "0");
+      const d = parts[2].padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
     function updateLastSyncLabel(latestDateStr) {
@@ -639,7 +704,6 @@
       el.textContent = latestDateStr
         ? `අවසන් දත්ත දිනය: ${latestDateStr}`
         : "දත්ත සූදානම්";
-      checkStaleData(latestDateStr);
     }
 
     function renderLatestDraws() {
@@ -647,14 +711,30 @@
       const list = document.getElementById("latestDrawsList");
       if (!wrap || !list) return;
 
-      const filtered = lotteryResults.filter(item => {
+      const providerFiltered = lotteryResults.filter(item => {
         if (selectedProvider === "ALL") return true;
         return detectProvider(item.name) === selectedProvider;
       });
 
+      const nonExcluded = providerFiltered.filter(
+        item => !EXCLUDED_LATEST_DATES.has(normalizeDateKey(item.date))
+      );
+
+      const pool = nonExcluded.length ? nonExcluded : providerFiltered;
+
+      let latestKey = "";
+      for (const item of pool) {
+        const k = normalizeDateKey(item.date);
+        if (k && k > latestKey) latestKey = k;
+      }
+
+      const latestPool = latestKey
+        ? pool.filter(item => normalizeDateKey(item.date) === latestKey)
+        : pool;
+
       const seen = new Set();
       const picks = [];
-      for (const item of filtered) {
+      for (const item of latestPool) {
         const draw = String(item.draw || "").trim();
         if (!draw || seen.has(draw)) continue;
         seen.add(draw);
@@ -762,7 +842,15 @@
         if (res.ok) {
           const data = await res.json();
           lotteryResults = Array.isArray(data) ? data : [];
-          const latestDate = lotteryResults.length ? (lotteryResults[0].date || "") : "";
+          let latestDate = lotteryResults.length ? (lotteryResults[0].date || "") : "";
+          let latestKey = normalizeDateKey(latestDate);
+          for (const item of lotteryResults) {
+            const k = normalizeDateKey(item.date);
+            if (k && k > latestKey) {
+              latestKey = k;
+              latestDate = item.date;
+            }
+          }
           updateLastSyncLabel(latestDate);
           renderLatestDraws();
         }
@@ -1013,7 +1101,9 @@
     }
 
     function quickCheck(drawNum) {
-      document.getElementById("manualInput").value = drawNum;
+      const input = document.getElementById("manualInput");
+      input.value = drawNum;
+      syncClearBtn();
       checkLotteryResult(drawNum);
     }
 
@@ -1210,6 +1300,9 @@
         }
       } catch (_) {}
       updateNetworkBadge();
+      syncClearBtn();
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
 
       const input = document.getElementById("manualInput");
       if (input) {
