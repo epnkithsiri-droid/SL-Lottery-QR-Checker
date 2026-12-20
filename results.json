@@ -248,7 +248,9 @@
     "date": "2026-12-17",
     "winning_numbers": "K 6 8 28 40",
     "letterColor": "#2563eb",
-    "specialNumbers": ["6"],
+    "specialNumbers": [
+      "6"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -288,7 +290,9 @@
     "date": "2026-12-17",
     "winning_numbers": "M 09 46 53 55 19",
     "letterColor": "#111827",
-    "specialNumbers": ["19"],
+    "specialNumbers": [
+      "19"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -318,7 +322,9 @@
     "date": "2026-12-17",
     "winning_numbers": "N 56 58 06",
     "letterColor": "#111827",
-    "specialNumbers": ["06"],
+    "specialNumbers": [
+      "06"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -385,7 +391,9 @@
     "date": "2026-12-18",
     "letter": "G",
     "winning_numbers": "36 81",
-    "specialNumbers": ["07"],
+    "specialNumbers": [
+      "07"
+    ],
     "letterColor": "#111827",
     "specialColor": "#dc2626"
   },
@@ -417,7 +425,9 @@
     "date": "2026-12-18",
     "letter": "D",
     "winning_numbers": "17 38 50 62",
-    "specialNumbers": ["34"],
+    "specialNumbers": [
+      "34"
+    ],
     "letterColor": "#111827",
     "specialColor": "#fb7185"
   },
@@ -461,7 +471,9 @@
     "date": "2026-12-18",
     "letter": "Z",
     "winning_numbers": "01 20 28 31",
-    "specialNumbers": ["04"],
+    "specialNumbers": [
+      "04"
+    ],
     "letterColor": "#2563eb",
     "specialColor": "#dc2626"
   },
@@ -476,7 +488,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Handahana",
     "provider": "NLB",
     "draw": "1714",
@@ -511,7 +523,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Shanida",
     "provider": "DLB",
     "draw": "5540",
@@ -533,7 +545,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "NLB Jaya",
     "provider": "NLB",
     "draw": "674",
@@ -642,7 +654,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Mega Power",
     "provider": "NLB",
     "draw": "2754",
@@ -650,7 +662,9 @@
     "letter": "Z",
     "winning_numbers": "12 52 61 75 77",
     "letterColor": "#2563eb",
-    "specialNumbers": ["12"],
+    "specialNumbers": [
+      "12"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -661,10 +675,12 @@
     "letter": "E",
     "winning_numbers": "37 54",
     "letterColor": "#111827",
-    "specialNumbers": ["11"],
+    "specialNumbers": [
+      "11"
+    ],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Lagna Wasana",
     "provider": "DLB",
     "draw": "5092",
@@ -699,7 +715,7 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
+  {
     "name": "Shanida",
     "provider": "DLB",
     "draw": "5541",
@@ -719,6 +735,17 @@
     "letter": "E",
     "winning_numbers": "01 04 08 42",
     "special_number": "5 6 8 7 4",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Kapruka",
+    "provider": "DLB",
+    "draw": "2556",
+    "date": "2026-12-19",
+    "letter": "G",
+    "winning_numbers": "27 42 63 74",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
