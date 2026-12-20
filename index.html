@@ -559,23 +559,30 @@
       } catch (_) {}
       renderHistory();
     }
-
     async function shareResult() {
-      const resultDiv = document.getElementById("result");
-      const text = lastShareText || (resultDiv ? resultDiv.innerText.trim() : "SL Lottery QR Checker");
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "ලොතරැයි ප්‍රතිඵල", text });
-          return;
-        } catch (_) {}
-      }
-      if (navigator.clipboard && text) {
-        try {
-          await navigator.clipboard.writeText(text);
-          alert("ප්‍රතිඵලය copy වුණා!");
-        } catch (_) {}
-      }
-    }
+  const resultDiv = document.getElementById("result");
+  const appUrl = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
+  const baseText = lastShareText || (resultDiv ? resultDiv.innerText.trim() : "ලොතරැයි ප්‍රතිඵල");
+  const fullText = `${baseText}\n\nQR Code Scan කරලා තත්පරෙන් ප්‍රතිඵල බලන්න:\n${appUrl}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
+        text: fullText
+      });
+      return;
+    } catch (_) {}
+  }
+
+  if (navigator.clipboard && fullText) {
+    try {
+      await navigator.clipboard.writeText(fullText);
+      alert("ප්‍රතිඵලය සහ App Link එක copy වුණා!");
+    } catch (_) {}
+  }
+}
+
 
     async function loadResultsData() {
       try {
