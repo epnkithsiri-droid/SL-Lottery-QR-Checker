@@ -432,9 +432,12 @@
         "3206": "Ada Kotipathi",
         "588": "Jaya Sampatha",
         "80":"Waasi",
-        "2754":"Mega Power"
+        "2754":"Mega Power",
+        "5092": "Lagna Wasana",
+        "1715": "Handahana",
+        "522": "Suba-dawusak"
 
-      };
+  };
 
       const latestDate = lotteryResults.length
         ? lotteryResults[0].date || ""
@@ -601,6 +604,13 @@
       if (s.includes("cancer") || s.includes("කටක")) {
         return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 8h5a4 4 0 0 1 4 4"/><path d="M14 16H9a4 4 0 0 1-4-4"/></svg>`;
       }
+            if (s.includes("scorpio") || s.includes("වෘශ්චික")) {
+        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v11"/><path d="M4 9c0-2 1.5-3 3-3s3 1 3 3v8"/><path d="M10 9c0-2 1.5-3 3-3s3 1 3 3v8l3-2"/><path d="M17 14l3 2-1.5 3"/></svg>`;
+      }
+      if (s.includes("aquarius") || s.includes("කුම්භ")) {
+        return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l4-3 4 3 4-3 4 3 2-1.5"/><path d="M3 16l4-3 4 3 4-3 4 3 2-1.5"/></svg>`;
+      }
+
       return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`;
     }
 
