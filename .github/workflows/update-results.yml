@@ -9,17 +9,20 @@ permissions:
   contents: write
   pull-requests: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 jobs:
   sync-results:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Fetch and validate lottery results
         run: node scripts/sync-results.mjs
@@ -28,7 +31,7 @@ jobs:
         run: node scripts/bump-sw.mjs
 
       - name: Create Pull Request for manual verification
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v7
         with:
           commit-message: "chore: daily lottery results update"
           branch: auto/results-update
