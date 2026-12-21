@@ -987,7 +987,7 @@
     const isLast = idx === loopTokens.length - 1;
     const cleanTok = String(tok).trim();
     const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
-    const isSpecialMatch =!isSuperBall &&(specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
+    const isSpecialMatch = !isSuperBall && (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
 
  if (/^[A-Za-z]+$/.test(cleanTok)) {
       html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
