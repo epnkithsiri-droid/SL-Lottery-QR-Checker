@@ -3,6 +3,7 @@ name: Daily Lottery Results Sync
 on:
   schedule:
     - cron: "30 16 * * *" # ලංකාවේ වේලාවෙන් රාත්‍රී 10.00 (UTC 16:30)
+    - cron: "45 17 * * *" # ලංකාවේ වේලාවෙන් රාත්‍රී 11.15 (UTC 17:45 - backup/late NLB & DLB)
   workflow_dispatch:
 
 concurrency:
@@ -30,7 +31,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: "24"
-          cache: "npm"
 
       - name: Fetch and normalize lottery results
         run: node scripts/sync-results.mjs
