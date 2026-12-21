@@ -953,14 +953,14 @@
   if (!raw) return "";
   const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
   const isPurple = String(drawNum) === "1206";
-  const isKapruka =
-    String(meta.name || "").toLowerCase().includes("kapruka") ||
-    ["2552", "2553", "2554", "2555", "2556", "2557"].includes(String(drawNum).trim());
-  const hasSpecial = Boolean(specialVal && String(specialVal).trim());
 
   const safeMeta = meta || {};
+  const isKapruka =
+    String(safeMeta.name || "").toLowerCase().includes("kapruka") ||
+    ["2552", "2553", "2554", "2555", "2556", "2557"].includes(String(drawNum).trim());
+
   const specialNums = Array.isArray(safeMeta.specialNumbers)
-    ? safeMeta.specialNumbers.map(n => String(n).trim()).filter(Boolean)
+    ? safeMeta.specialNumbers.map(n => String(n).trim().padStart(2, "0")).filter(Boolean)
     : [];
   const specialColor = safeMeta.specialColor || "#e11d48";
   const letterStyle = safeMeta.letterColor
@@ -980,31 +980,29 @@
       : tokens;
 
   loopTokens.forEach((tok, idx) => {
-    const isFirst = idx === 0;
     const isLast = idx === loopTokens.length - 1;
     const cleanTok = String(tok).trim();
-    const isSpecialMatch = specialNums.includes(cleanTok);
+    const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
+    const isSpecialMatch = specialNums.includes(paddedTok) || specialNums.includes(cleanTok);
 
-    if (/^[A-Za-z]+$/.test(cleanTok) || (isKapruka && isFirst)) {
-      const boxClass = isKapruka && isFirst ? "special-char-box" : "letter-box";
-      html += `<span class="${boxClass}"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
-    } else if (isKapruka) {
-      const extraClass = isLast ? "kapruka-last" : "kapruka-ball";
-      const kaprukaStyle = isSpecialMatch
-        ? ` style="background:#fda4af;border-color:#111827;color:#111827;"`
-        : "";
-      html += `<span class="num-ball ${extraClass}"${kaprukaStyle}>${escapeHtml(cleanTok)}</span>`;
+    if (/^[A-Za-z]+$/.test(cleanTok)) {
+      html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
+    } else if (isKapruka && isLast) {
+      html += `<span class="num-ball kapruka-last" style="background:#fda4af;border-color:#111827;color:#111827;">${escapeHtml(paddedTok)}</span>`;
+    } else if (isSpecialMatch && !isKapruka) {
+      html += `<span class="num-ball" style="background:${escapeHtml(specialColor)};border-color:#9f1239;color:#ffffff;box-shadow:0 0 0 3px rgba(225,29,72,0.22);">${escapeHtml(cleanTok)}</span>`;
     } else {
-      const specialStyle = isSpecialMatch
-        ? ` style="background:${escapeHtml(specialColor)};border-color:#9f1239;color:#ffffff;box-shadow:0 0 0 3px rgba(225,29,72,0.22);"`
-        : "";
-      html += `<span class="num-ball ${isPurple ? "purple" : ""}"${specialStyle}>${escapeHtml(cleanTok)}</span>`;
+      html += `<span class="num-ball ${isPurple ? "purple" : ""}">${escapeHtml(cleanTok)}</span>`;
     }
   });
 
-  if (hasSpecial) {
+  // 5-digit Special Draw (Lucky/2nd Chance) ඇති විට පමණක් button එක පෙන්වන්න
+  const cleanSpecialVal = String(specialVal || "").trim();
+  const isFiveDigitSpecial = /^\d(?:\s*\d){4}$/.test(cleanSpecialVal);
+  if (isFiveDigitSpecial) {
     html += `<button type="button" class="special-btn" onclick="toggleSpecialPanel()">SPECIAL<br>DRAW</button>`;
   }
+
   html += `</div>`;
   return html;
 }
