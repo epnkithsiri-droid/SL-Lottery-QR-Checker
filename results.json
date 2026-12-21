@@ -1070,7 +1070,7 @@
     "winning_numbers": "24 28 29 51",
     "special_number": "",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": [8],
     "specialColor": "#dc2626"
   },
   {
@@ -1148,7 +1148,7 @@
     "winning_numbers": "29 58 04",
     "special_number": "",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": [4],
     "specialColor": "#dc2626"
   },
   {
