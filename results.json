@@ -1039,9 +1039,7 @@
     "winning_numbers": "37 54",
     "special_number": "11",
     "letterColor": "#111827",
-    "specialNumbers": [
-      "11"
-    ],
+    "specialNumbers": ["11"],
     "specialColor": "#dc2626"
   },
   {
@@ -1131,9 +1129,9 @@
     "letter": "G",
     "zodiac": "",
     "winning_numbers": "27 42 63 74",
-    "special_number": "",
+    "special_number": "37",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["37"],
     "specialColor": "#dc2626"
   },
   {
