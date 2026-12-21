@@ -1,4 +1,4 @@
-const CACHE_NAME = "lottery-checker-v30";
+const CACHE_NAME = "lottery-checker-v31";
 const ASSETS = [
   "./",
   "./index.html",
