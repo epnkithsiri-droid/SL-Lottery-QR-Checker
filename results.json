@@ -1294,7 +1294,7 @@
     "provider": "NLB",
     "draw": "1716",
     "date": "2026-12-20",
-    "zodiac": "Aries / මේෂ",
+    "zodiac": "Taurus / වෘෂභ",
     "winning_numbers": "14 23 50 54",
     "letterColor": "#111827",
     "specialNumbers": [],
@@ -1349,10 +1349,12 @@
     "provider": "NLB",
     "draw": "523",
     "date": "2026-12-20",
-    "zodiac": "Aries / මේෂ",
+    "zodiac": "Leo / සිංහ",
     "winning_numbers": "04 33 41",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": "#dc2626"
+    "specialColor": "#dc2626",
+    "promotional_1":"0956",
+    "promotional_2":"956"
   }
 ]
