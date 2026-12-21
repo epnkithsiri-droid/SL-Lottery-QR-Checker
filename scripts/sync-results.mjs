@@ -12,7 +12,7 @@ if (!Array.isArray(existing)) {
 }
 
 const HEADERS = {
-  "User-Agent": "Mozilla/5.0 (compatible; SL-Lottery-Sync/1.1)",
+  "User-Agent": "Mozilla/5.0 (compatible; SL-Lottery-Sync/1.2)",
   "Accept": "text/html,application/xhtml+xml,application/json",
 };
 
@@ -105,11 +105,14 @@ function appendStepSummary(report, parsedDraws = [], addedCount = 0) {
 
   if (parsedDraws.length > 0) {
     lines.push("#### Parsed Draws Preview", "");
-    lines.push("| Provider | Name | Draw | Date | Zodiac / Letter | Special |");
+    lines.push("| Provider | Name | Draw | Date | Zodiac / Letter | Special Numbers |");
     lines.push("| --- | --- | --- | --- | --- | --- |");
     for (const d of parsedDraws) {
       const badge = d.zodiac || d.letter || "-";
-      const special = d.special_number || (Array.isArray(d.specialNumbers) ? d.specialNumbers.join(" ") : "") || "-";
+      const special =
+        (Array.isArray(d.specialNumbers) && d.specialNumbers.length ? d.specialNumbers.join(", ") : "") ||
+        d.special_number ||
+        "-";
       lines.push(
         `| ${d.provider || "-"} | ${d.name} | ${d.draw} | ${d.date} | ${badge} | ${special} |`
       );
@@ -182,10 +185,7 @@ function extractZodiac(html, text) {
     }
   }
   for (const [en, si] of ZODIAC_PAIRS) {
-    if (new RegExp(`\\b${en}\\b`, "i").test(text)) {
-      return `${en} / ${si}`;
-    }
-    if (text.includes(si)) {
+    if (new RegExp(`\\b${en}\\b`, "i").test(text) || text.includes(si)) {
       return `${en} / ${si}`;
     }
   }
@@ -193,7 +193,6 @@ function extractZodiac(html, text) {
 }
 
 function extractSpecialNumbers(html, text) {
-  // Lucky Chance / 2nd Chance / Special Draw 5-digit pattern
   const ctxMatch =
     text.match(/(?:Special\s*Draw|Lucky\s*Chance|2nd\s*Chance|විශේෂ\s*අංකය)[\s\S]{0,120}?(\d(?:\s+\d){4}|\b\d{5}\b)/i) ||
     html.match(/(?:special[-_]?draw|lucky[-_]?chance|second[-_]?chance)[\s\S]{0,200}?(\d(?:\s+\d){4}|\b\d{5}\b)/i);
@@ -211,6 +210,51 @@ function extractSpecialNumbers(html, text) {
     special_number: digits.join(" "),
     specialNumbers: digits,
   };
+}
+
+function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") {
+  const lowerName = String(name).toLowerCase();
+  const cleanWin = String(winningNumbers || "").replace(/-/g, " ").trim();
+  const parts = cleanWin ? cleanWin.split(/\s+/).filter(Boolean) : [];
+
+  // 1. HTML ඇතුළේ special/bonus/colored ball element එකක් සෙවීම
+  const tagRegex =
+    /<(?:span|div|li|button)([^>]*)>(\s*\d{1,2}\s*)<\/(?:span|div|li|button)>/gi;
+
+  let matchedBall = "";
+  let m;
+  while ((m = tagRegex.exec(html)) !== null) {
+    const attrs = m[1] || "";
+    const val = String(m[2] || "").trim();
+    if (!/^\d{1,2}$/.test(val)) continue;
+
+    const looksSpecial =
+      /(?:bonus|special|power|extra|last|pink|rose|red|highlight)/i.test(attrs) ||
+      /(?:#fda4af|#fbcfe8|#fb7185|#dc2626|#e11d48|#9f1239|rgb\(225,\s*29,\s*72\)|rgb\(220,\s*38,\s*38\))/i.test(attrs);
+
+    if (looksSpecial) {
+      matchedBall = val.padStart(2, "0");
+    }
+  }
+
+  if (matchedBall) {
+    return matchedBall;
+  }
+
+  // 2. Fallback: Kapruka (4 main + 1 special = 5) / Waasi (2 main + 1 special = 3)
+  const numericParts = parts.filter(p => /^\d{1,2}$/.test(p));
+  if (lowerName.includes("kapruka") && numericParts.length >= 5) {
+    return numericParts[numericParts.length - 1];
+  }
+  if (
+    lowerName.includes("waasi") &&
+    numericParts.length >= 3 &&
+    !["76", "77"].includes(normalizeDrawKey(draw))
+  ) {
+    return numericParts[numericParts.length - 1];
+  }
+
+  return "";
 }
 
 function parseDrawPage(html, link) {
@@ -252,7 +296,21 @@ function parseDrawPage(html, link) {
   }
 
   const zodiac = extractZodiac(html, text);
-  const { special_number, specialNumbers } = extractSpecialNumbers(html, text);
+  const { special_number, specialNumbers: baseSpecialNumbers } = extractSpecialNumbers(html, text);
+  const trailingBall = extractTrailingSpecialBall(html, winning_numbers, name, link.draw);
+
+  const specialNumbers = [...baseSpecialNumbers];
+  if (trailingBall) {
+    const normalizedTrailing = trailingBall.replace(/^0+/, "") || "0";
+    const alreadyExists = specialNumbers.some(
+      n => (String(n).trim().replace(/^0+/, "") || "0") === normalizedTrailing
+    );
+    if (!alreadyExists) {
+      specialNumbers.push(trailingBall);
+    }
+  }
+
+  const isKapruka = name.toLowerCase().includes("kapruka");
 
   return {
     name,
@@ -265,7 +323,7 @@ function parseDrawPage(html, link) {
     ...(special_number ? { special_number } : {}),
     letterColor: "#111827",
     specialNumbers,
-    specialColor: "#dc2626",
+    specialColor: isKapruka ? "#fb7185" : "#dc2626",
   };
 }
 
@@ -381,7 +439,9 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
 
   const special_number =
     String(incomingItem.special_number || "").trim() ||
-    (specialNumbers.length ? specialNumbers.join(" ") : String(prev.special_number || "").trim());
+    (specialNumbers.length && !name.toLowerCase().includes("kapruka") && !name.toLowerCase().includes("waasi")
+      ? specialNumbers.join(" ")
+      : String(prev.special_number || "").trim());
 
   const merged = {
     name,
@@ -394,7 +454,10 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     ...(special_number ? { special_number } : {}),
     letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
     specialNumbers,
-    specialColor: incomingItem.specialColor || prev.specialColor || "#dc2626",
+    specialColor:
+      incomingItem.specialColor ||
+      prev.specialColor ||
+      (name.toLowerCase().includes("kapruka") ? "#fb7185" : "#dc2626"),
   };
 
   if (prev.promotional_1 || incomingItem.promotional_1) {
@@ -420,7 +483,15 @@ if (!DRY_RUN) {
   for (const item of incoming) {
     validateEntry(item);
     const key = makeRecordKey(item);
-    if (prevByKey.has(key)) continue;
+    const prev = prevByKey.get(key);
+
+    if (prev) {
+      const merged = mergeNormalizedRecord(item, prev);
+      const idx = existing.indexOf(prev);
+      if (idx !== -1) existing[idx] = merged;
+      prevByKey.set(key, merged);
+      continue;
+    }
 
     const merged = mergeNormalizedRecord(item, null);
     existing.push(merged);
