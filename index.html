@@ -962,6 +962,10 @@
   const specialNums = Array.isArray(safeMeta.specialNumbers)
     ? safeMeta.specialNumbers.map(n => String(n).trim().padStart(2, "0")).filter(Boolean)
     : [];
+      const isSuperBall =
+  String(safeMeta.provider || "").toUpperCase() === "DLB" &&
+  String(safeMeta.name || "").toLowerCase().includes("super ball");
+
   const specialColor = safeMeta.specialColor || "#e11d48";
   const letterStyle = safeMeta.letterColor
     ? ` style="background:${escapeHtml(safeMeta.letterColor)};border-color:${escapeHtml(safeMeta.letterColor)};"`
@@ -983,9 +987,9 @@
     const isLast = idx === loopTokens.length - 1;
     const cleanTok = String(tok).trim();
     const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
-    const isSpecialMatch = specialNums.includes(paddedTok) || specialNums.includes(cleanTok);
+    const isSpecialMatch =!isSuperBall &&(specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
 
-    if (/^[A-Za-z]+$/.test(cleanTok)) {
+ if (/^[A-Za-z]+$/.test(cleanTok)) {
       html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
     } else if (isKapruka && isLast) {
       html += `<span class="num-ball kapruka-last" style="background:#fda4af;border-color:#111827;color:#111827;">${escapeHtml(paddedTok)}</span>`;
