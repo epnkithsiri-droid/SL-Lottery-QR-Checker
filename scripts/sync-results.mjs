@@ -2,9 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 
 const RESULTS_PATH = path.resolve("results.json");
-const SOURCE_URL = "https://lotteryresults.lk/";
-const DRY_RUN = false; // PR review හරහා verify කරන නිසා false තියන්න
-const MAX_DRAW_PAGES = 15; // එක run එකකදී check කරන උපරිම අලුත් draw pages ගණන
+const SOURCE_URLS = [
+  "https://lotteryresults.lk/dlb-lottery-results/",
+  "https://lotteryresults.lk/nlb-lottery-results/",
+  "https://lotteryresults.lk/",
+];
+const DRY_RUN = false;
+const MAX_DRAW_PAGES = 40;
 
 const existing = JSON.parse(fs.readFileSync(RESULTS_PATH, "utf8"));
 if (!Array.isArray(existing)) {
@@ -12,7 +16,7 @@ if (!Array.isArray(existing)) {
 }
 
 const HEADERS = {
-  "User-Agent": "Mozilla/5.0 (compatible; SL-Lottery-Sync/1.2)",
+  "User-Agent": "Mozilla/5.0 (compatible; SL-Lottery-Sync/1.3)",
   "Accept": "text/html,application/xhtml+xml,application/json",
 };
 
@@ -86,19 +90,22 @@ function appendStepSummary(report, parsedDraws = [], addedCount = 0) {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryPath) return;
 
+  const dlbParsed = parsedDraws.filter(d => d.provider === "DLB").length;
+  const nlbParsed = parsedDraws.filter(d => d.provider === "NLB").length;
+
   const lines = [
     "### Lottery Source Fetch Status",
     "",
     "| Field | Value |",
     "| --- | --- |",
-    `| Source | ${report.source} |`,
+    `| Sources | ${SOURCE_URLS.join(", ")} |`,
     `| OK | ${report.ok} |`,
     `| Status | ${report.status} |`,
     `| Elapsed (ms) | ${report.elapsedMs} |`,
     `| Bytes | ${report.bytes ?? 0} |`,
     `| Dry Run | ${DRY_RUN} |`,
-    `| Unique Draw Links Found | ${report.linksFound ?? 0} |`,
-    `| Parsed Draws | ${parsedDraws.length} |`,
+    `| Unique Draw Links Found | ${report.linksFound ?? 0} (DLB: ${report.dlbLinks ?? 0}, NLB: ${report.nlbLinks ?? 0}) |`,
+    `| Parsed Draws | ${parsedDraws.length} (DLB: ${dlbParsed}, NLB: ${nlbParsed}) |`,
     `| Added Entries | ${addedCount} |`,
     "",
   ];
@@ -148,9 +155,9 @@ function toIsoDate(rawDate) {
   return `${y}-${m}-${d}`;
 }
 
-function extractUniqueDrawLinks(html) {
+function extractUniqueDrawLinks(html, defaultProvider = "") {
   const linkRegex =
-    /https?:\/\/lotteryresults\.lk\/results\/([a-z0-9-]+)\/draw-(\d+)\//gi;
+    /(?:https?:\/\/lotteryresults\.lk)?\/results\/([a-z0-9-]+)\/draw-(\d+)\/?/gi;
   const map = new Map();
 
   let m;
@@ -162,6 +169,7 @@ function extractUniqueDrawLinks(html) {
       map.set(key, {
         slug,
         draw,
+        providerHint: KNOWN_PROVIDERS[slug]?.provider || defaultProvider,
         url: `https://lotteryresults.lk/results/${slug}/draw-${draw}/`,
       });
     }
@@ -179,8 +187,7 @@ function titleFromSlug(slug) {
 function extractZodiac(html, text) {
   const combined = `${html} ${text}`;
   for (const [en, si] of ZODIAC_PAIRS) {
-    const pairRe = new RegExp(`${en}\\s*\\/\\s*${si}`, "i");
-    if (pairRe.test(combined)) {
+    if (new RegExp(`${en}\\s*\\/\\s*${si}`, "i").test(combined)) {
       return `${en} / ${si}`;
     }
   }
@@ -217,7 +224,6 @@ function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") 
   const cleanWin = String(winningNumbers || "").replace(/-/g, " ").trim();
   const parts = cleanWin ? cleanWin.split(/\s+/).filter(Boolean) : [];
 
-  // 1. HTML ඇතුළේ special/bonus/colored ball element එකක් සෙවීම
   const tagRegex =
     /<(?:span|div|li|button)([^>]*)>(\s*\d{1,2}\s*)<\/(?:span|div|li|button)>/gi;
 
@@ -241,7 +247,6 @@ function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") 
     return matchedBall;
   }
 
-  // 2. Fallback: Kapruka (4 main + 1 special = 5) / Waasi (2 main + 1 special = 3)
   const numericParts = parts.filter(p => /^\d{1,2}$/.test(p));
   if (lowerName.includes("kapruka") && numericParts.length >= 5) {
     return numericParts[numericParts.length - 1];
@@ -262,10 +267,10 @@ function parseDrawPage(html, link) {
   const meta = KNOWN_PROVIDERS[link.slug] || {};
   const name = canonicalName(meta.name || titleFromSlug(link.slug));
 
-  let provider = meta.provider || "";
+  let provider = meta.provider || link.providerHint || "";
   if (!provider) {
-    if (/\bDLB\b/i.test(text)) provider = "DLB";
-    else if (/\bNLB\b/i.test(text)) provider = "NLB";
+    if (/\bNLB\b/i.test(text)) provider = "NLB";
+    else if (/\bDLB\b/i.test(text)) provider = "DLB";
   }
 
   const dateMatch =
@@ -301,16 +306,17 @@ function parseDrawPage(html, link) {
 
   const specialNumbers = [...baseSpecialNumbers];
   if (trailingBall) {
-    const normalizedTrailing = trailingBall.replace(/^0+/, "") || "0";
-    const alreadyExists = specialNumbers.some(
-      n => (String(n).trim().replace(/^0+/, "") || "0") === normalizedTrailing
+    const normTrailing = trailingBall.replace(/^0+/, "") || "0";
+    const exists = specialNumbers.some(
+      n => (String(n).trim().replace(/^0+/, "") || "0") === normTrailing
     );
-    if (!alreadyExists) {
+    if (!exists) {
       specialNumbers.push(trailingBall);
     }
   }
 
   const isKapruka = name.toLowerCase().includes("kapruka");
+  const isWaasi = name.toLowerCase().includes("waasi");
 
   return {
     name,
@@ -320,7 +326,7 @@ function parseDrawPage(html, link) {
     ...(zodiac ? { zodiac } : {}),
     ...(!zodiac && letter ? { letter } : {}),
     winning_numbers,
-    ...(special_number ? { special_number } : {}),
+    ...(special_number && !isKapruka && !isWaasi ? { special_number } : {}),
     letterColor: "#111827",
     specialNumbers,
     specialColor: isKapruka ? "#fb7185" : "#dc2626",
@@ -330,75 +336,111 @@ function parseDrawPage(html, link) {
 async function fetchLatestDraws() {
   const startedAt = Date.now();
 
-  try {
-    const res = await fetch(SOURCE_URL, {
-      headers: HEADERS,
-      signal: AbortSignal.timeout(15000),
-    });
+  const results = await Promise.allSettled(
+    SOURCE_URLS.map(async (url) => {
+      const res = await fetch(url, {
+        headers: HEADERS,
+        signal: AbortSignal.timeout(15000),
+      });
+      const html = await res.text();
+      return { url, ok: res.ok, status: res.status, html };
+    })
+  );
 
-    const elapsedMs = Date.now() - startedAt;
-    const html = await res.text();
-    const looksBlocked =
-      res.status === 403 ||
-      res.status === 429 ||
+  const dlbLinks = [];
+  const nlbLinks = [];
+  const otherLinks = [];
+  const seen = new Set();
+
+  let totalBytes = 0;
+  let anyOk = false;
+  let primaryStatus = 0;
+  const sourceStatuses = {};
+
+  for (const r of results) {
+    if (r.status !== "fulfilled") continue;
+    const { url, ok, status, html } = r.value;
+    sourceStatuses[url] = status;
+    if (!primaryStatus) primaryStatus = status;
+
+    const blocked =
+      status === 403 ||
+      status === 429 ||
       /cf-browser-verification|captcha|just a moment/i.test(html);
 
-    const links = res.ok && !looksBlocked ? extractUniqueDrawLinks(html) : [];
-    const report = {
-      source: SOURCE_URL,
-      ok: res.ok && !looksBlocked && links.length > 0,
-      status: res.status,
-      elapsedMs,
-      bytes: Buffer.byteLength(html, "utf8"),
-      linksFound: links.length,
-    };
+    if (ok && !blocked) {
+      anyOk = true;
+      totalBytes += Buffer.byteLength(html, "utf8");
 
-    console.log("FETCH_STATUS:", JSON.stringify(report));
+      const hint = url.includes("nlb") ? "NLB" : url.includes("dlb") ? "DLB" : "";
+      for (const link of extractUniqueDrawLinks(html, hint)) {
+        const key = `${link.slug}|${normalizeDrawKey(link.draw)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
 
-    if (!report.ok) {
-      return { report, draws: [] };
-    }
-
-    const existingKeys = new Set(existing.map(item => makeRecordKey(item)));
-
-    const draws = [];
-    for (const link of links.slice(0, MAX_DRAW_PAGES)) {
-      const meta = KNOWN_PROVIDERS[link.slug] || {};
-      const guessName = canonicalName(meta.name || titleFromSlug(link.slug));
-      const guessKey = `${guessName.toLowerCase()}|${normalizeDrawKey(link.draw)}`;
-      if (existingKeys.has(guessKey)) continue;
-
-      try {
-        const dRes = await fetch(link.url, {
-          headers: HEADERS,
-          signal: AbortSignal.timeout(15000),
-        });
-        if (!dRes.ok) continue;
-        const dHtml = await dRes.text();
-        const entry = parseDrawPage(dHtml, link);
-        if (entry) {
-          draws.push(entry);
-          console.log("PARSED_DRAW:", JSON.stringify(entry));
-        } else {
-          console.log("SKIPPED_DRAW:", JSON.stringify({ url: link.url, reason: "incomplete_parse" }));
-        }
-      } catch (err) {
-        console.warn("DRAW_FETCH_ERROR:", link.url, err?.message || String(err));
+        if (link.providerHint === "NLB") nlbLinks.push(link);
+        else if (link.providerHint === "DLB") dlbLinks.push(link);
+        else otherLinks.push(link);
       }
     }
+  }
 
-    return { report, draws };
-  } catch (err) {
-    const report = {
-      source: SOURCE_URL,
-      ok: false,
-      status: 0,
-      elapsedMs: Date.now() - startedAt,
-      error: err?.message || String(err),
-    };
-    console.error("FETCH_STATUS:", JSON.stringify(report));
+  // DLB සහ NLB දෙකෙන්ම balanced විදියට links ගැනීම
+  const balancedLinks = [];
+  const maxLen = Math.max(dlbLinks.length, nlbLinks.length, otherLinks.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (i < dlbLinks.length) balancedLinks.push(dlbLinks[i]);
+    if (i < nlbLinks.length) balancedLinks.push(nlbLinks[i]);
+    if (i < otherLinks.length) balancedLinks.push(otherLinks[i]);
+  }
+
+  const report = {
+    source: SOURCE_URLS.join(" | "),
+    ok: anyOk && balancedLinks.length > 0,
+    status: primaryStatus || 0,
+    sourceStatuses,
+    elapsedMs: Date.now() - startedAt,
+    bytes: totalBytes,
+    linksFound: balancedLinks.length,
+    dlbLinks: dlbLinks.length,
+    nlbLinks: nlbLinks.length,
+  };
+
+  console.log("FETCH_STATUS:", JSON.stringify(report));
+
+  if (!report.ok) {
     return { report, draws: [] };
   }
+
+  const existingKeys = new Set(existing.map(item => makeRecordKey(item)));
+  const draws = [];
+
+  for (const link of balancedLinks.slice(0, MAX_DRAW_PAGES)) {
+    const meta = KNOWN_PROVIDERS[link.slug] || {};
+    const guessName = canonicalName(meta.name || titleFromSlug(link.slug));
+    const guessKey = `${guessName.toLowerCase()}|${normalizeDrawKey(link.draw)}`;
+    if (existingKeys.has(guessKey)) continue;
+
+    try {
+      const dRes = await fetch(link.url, {
+        headers: HEADERS,
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!dRes.ok) continue;
+      const dHtml = await dRes.text();
+      const entry = parseDrawPage(dHtml, link);
+      if (entry) {
+        draws.push(entry);
+        console.log("PARSED_DRAW:", JSON.stringify(entry));
+      } else {
+        console.log("SKIPPED_DRAW:", JSON.stringify({ url: link.url, reason: "incomplete_parse" }));
+      }
+    } catch (err) {
+      console.warn("DRAW_FETCH_ERROR:", link.url, err?.message || String(err));
+    }
+  }
+
+  return { report, draws };
 }
 
 function validateEntry(entry) {
@@ -437,11 +479,11 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     ? prevSpecialArr
     : fallbackArr;
 
-  const special_number =
-    String(incomingItem.special_number || "").trim() ||
-    (specialNumbers.length && !name.toLowerCase().includes("kapruka") && !name.toLowerCase().includes("waasi")
-      ? specialNumbers.join(" ")
-      : String(prev.special_number || "").trim());
+  const isSpecialBallOnly = name.toLowerCase().includes("kapruka") || name.toLowerCase().includes("waasi");
+  const special_number = isSpecialBallOnly
+    ? ""
+    : String(incomingItem.special_number || "").trim() ||
+      (specialNumbers.length ? specialNumbers.join(" ") : String(prev.special_number || "").trim());
 
   const merged = {
     name,
