@@ -1068,9 +1068,9 @@
     "letter": "D",
     "zodiac": "",
     "winning_numbers": "24 28 29 51",
-    "special_number": "",
+    "special_number": "8",
     "letterColor": "#111827",
-    "specialNumbers": [8],
+    "specialNumbers": [],
     "specialColor": "#dc2626"
   },
   {
@@ -1146,9 +1146,9 @@
     "letter": "K",
     "zodiac": "",
     "winning_numbers": "29 58 04",
-    "special_number": "",
+    "special_number": "4",
     "letterColor": "#111827",
-    "specialNumbers": [4],
+    "specialNumbers": [],
     "specialColor": "#dc2626"
   },
   {
