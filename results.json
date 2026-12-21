@@ -22,7 +22,13 @@
     "winning_numbers": "13 23 25 75",
     "special_number": "4 8 0 1 5",
     "letterColor": "#111827",
-    "specialNumbers": ["4", "8", "0", "1", "5"],
+    "specialNumbers": [
+      "4",
+      "8",
+      "0",
+      "1",
+      "5"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -61,7 +67,13 @@
     "winning_numbers": "26 51 76 78",
     "special_number": "4 3 8 1 9",
     "letterColor": "#111827",
-    "specialNumbers": ["4", "3", "8", "1", "9"],
+    "specialNumbers": [
+      "4",
+      "3",
+      "8",
+      "1",
+      "9"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -336,7 +348,13 @@
     "winning_numbers": "04 25 78 79",
     "special_number": "6 4 4 2 2",
     "letterColor": "#111827",
-    "specialNumbers": ["6", "4", "4", "2", "2"],
+    "specialNumbers": [
+      "6",
+      "4",
+      "4",
+      "2",
+      "2"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -349,7 +367,13 @@
     "winning_numbers": "26 33 46 61",
     "special_number": "4 2 8 3 3",
     "letterColor": "#111827",
-    "specialNumbers": ["4", "2", "8", "3", "3"],
+    "specialNumbers": [
+      "4",
+      "2",
+      "8",
+      "3",
+      "3"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -453,7 +477,9 @@
     "winning_numbers": "6 8 28 40",
     "special_number": "6",
     "letterColor": "#2563eb",
-    "specialNumbers": ["6"],
+    "specialNumbers": [
+      "6"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -505,7 +531,9 @@
     "winning_numbers": "09 46 53 55 19",
     "special_number": "19",
     "letterColor": "#111827",
-    "specialNumbers": ["19"],
+    "specialNumbers": [
+      "19"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -544,7 +572,9 @@
     "winning_numbers": "56 58 06",
     "special_number": "06",
     "letterColor": "#111827",
-    "specialNumbers": ["06"],
+    "specialNumbers": [
+      "06"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -583,7 +613,13 @@
     "winning_numbers": "18 31 41 69",
     "special_number": "7 5 6 0 6",
     "letterColor": "#111827",
-    "specialNumbers": ["7", "5", "6", "0", "6"],
+    "specialNumbers": [
+      "7",
+      "5",
+      "6",
+      "0",
+      "6"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -596,7 +632,13 @@
     "winning_numbers": "06 16 68 76",
     "special_number": "1 8 7 4 0",
     "letterColor": "#111827",
-    "specialNumbers": ["1", "8", "7", "4", "0"],
+    "specialNumbers": [
+      "1",
+      "8",
+      "7",
+      "4",
+      "0"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -624,7 +666,9 @@
     "winning_numbers": "36 81",
     "special_number": "07",
     "letterColor": "#111827",
-    "specialNumbers": ["07"],
+    "specialNumbers": [
+      "07"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -663,7 +707,9 @@
     "winning_numbers": "17 38 50 62",
     "special_number": "34",
     "letterColor": "#111827",
-    "specialNumbers": ["34"],
+    "specialNumbers": [
+      "34"
+    ],
     "specialColor": "#fb7185"
   },
   {
@@ -715,7 +761,9 @@
     "winning_numbers": "01 20 28 31",
     "special_number": "04",
     "letterColor": "#2563eb",
-    "specialNumbers": ["04"],
+    "specialNumbers": [
+      "04"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -782,7 +830,13 @@
     "winning_numbers": "06 08 45 57",
     "special_number": "5 1 5 8 6",
     "letterColor": "#111827",
-    "specialNumbers": ["5", "1", "5", "8", "6"],
+    "specialNumbers": [
+      "5",
+      "1",
+      "5",
+      "8",
+      "6"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -795,7 +849,13 @@
     "winning_numbers": "46 50 57 68",
     "special_number": "7 9 9 8 6",
     "letterColor": "#111827",
-    "specialNumbers": ["7", "9", "9", "8", "6"],
+    "specialNumbers": [
+      "7",
+      "9",
+      "9",
+      "8",
+      "6"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -938,7 +998,9 @@
     "winning_numbers": "12 52 61 75 77",
     "special_number": "12",
     "letterColor": "#2563eb",
-    "specialNumbers": ["12"],
+    "specialNumbers": [
+      "12"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -951,7 +1013,9 @@
     "winning_numbers": "37 54",
     "special_number": "11",
     "letterColor": "#111827",
-    "specialNumbers": ["11"],
+    "specialNumbers": [
+      "11"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -1005,7 +1069,13 @@
     "winning_numbers": "24 33 54 55",
     "special_number": "1 1 5 1 2",
     "letterColor": "#111827",
-    "specialNumbers": ["1", "1", "5", "1", "2"],
+    "specialNumbers": [
+      "1",
+      "1",
+      "5",
+      "1",
+      "2"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -1018,7 +1088,13 @@
     "winning_numbers": "01 04 08 42",
     "special_number": "5 6 8 7 4",
     "letterColor": "#111827",
-    "specialNumbers": ["5", "6", "8", "7", "4"],
+    "specialNumbers": [
+      "5",
+      "6",
+      "8",
+      "7",
+      "4"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -1070,7 +1146,9 @@
     "winning_numbers": "24 28 29 51 08",
     "special_number": "",
     "letterColor": "#111827",
-    "specialNumbers": ["08"],
+    "specialNumbers": [
+      "08"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -1109,7 +1187,13 @@
     "winning_numbers": "02 34 42 62",
     "special_number": "8 8 4 3 1",
     "letterColor": "#111827",
-    "specialNumbers": ["8", "8", "4", "3", "1"],
+    "specialNumbers": [
+      "8",
+      "8",
+      "4",
+      "3",
+      "1"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -1122,7 +1206,13 @@
     "winning_numbers": "30 46 47 75",
     "special_number": "2 2 8 4 4",
     "letterColor": "#111827",
-    "specialNumbers": ["2", "2", "8", "4", "4"],
+    "specialNumbers": [
+      "2",
+      "2",
+      "8",
+      "4",
+      "4"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -1148,7 +1238,9 @@
     "winning_numbers": "29 58 04",
     "special_number": "",
     "letterColor": "#111827",
-    "specialNumbers": ["4"],
+    "specialNumbers": [
+      "4"
+    ],
     "specialColor": "#dc2626"
   },
   {
@@ -1160,6 +1252,105 @@
     "zodiac": "",
     "winning_numbers": "4 0 1 4 0 4",
     "special_number": "",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ayubo",
+    "provider": "NLB",
+    "draw": "70",
+    "date": "2026-12-20",
+    "letter": "F",
+    "winning_numbers": "2 5 9 4",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Dhana Nidhanaya",
+    "provider": "NLB",
+    "draw": "2437",
+    "date": "2026-12-20",
+    "letter": "G",
+    "winning_numbers": "05 08 11 73",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Govisetha",
+    "provider": "NLB",
+    "draw": "4649",
+    "date": "2026-12-20",
+    "letter": "R",
+    "winning_numbers": "34 39 45 73",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Handahana",
+    "provider": "NLB",
+    "draw": "1716",
+    "date": "2026-12-20",
+    "zodiac": "Aries / මේෂ",
+    "winning_numbers": "14 23 50 54",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Lucky 7",
+    "provider": "NLB",
+    "draw": "6407",
+    "date": "2026-12-20",
+    "letter": "M",
+    "winning_numbers": "7 1 4 1 4 0",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Mahajana Sampatha",
+    "provider": "NLB",
+    "draw": "6407",
+    "date": "2026-12-20",
+    "letter": "M",
+    "winning_numbers": "7 1 4 1 4 0",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Mega Power",
+    "provider": "NLB",
+    "draw": "2755",
+    "date": "2026-12-20",
+    "letter": "O",
+    "winning_numbers": "26 21 29 37 76",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "NLB Jaya",
+    "provider": "NLB",
+    "draw": "675",
+    "date": "2026-12-20",
+    "letter": "B",
+    "winning_numbers": "6 6 8 2",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Suba Dawasak",
+    "provider": "NLB",
+    "draw": "523",
+    "date": "2026-12-20",
+    "zodiac": "Aries / මේෂ",
+    "winning_numbers": "04 33 41",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": "#dc2626"
