@@ -1586,15 +1586,18 @@
     ],
     "specialColor": "#dc2626"
   },
-  {
-    "name": "Suba Dawasak",
-    "provider": "NLB",
-    "draw": "524",
-    "date": "2026-12-21",
-    "zodiac": "Aries / මේෂ",
-    "winning_numbers": "06 07 08",
-    "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  }
+{
+  "name": "Suba Dawasak",
+  "provider": "NLB",
+  "draw": "524",
+  "date": "2026-12-21",
+  "zodiac": "Aries / මේෂ",
+  "winning_numbers": "06 07 08",
+  "promotionalNumbers": ["6 6 6 6",
+    "6 6 6"],
+  "letterColor": "#111827",
+  "specialNumbers": [],
+  "specialColor": "#dc2626"
+}
+
 ]
