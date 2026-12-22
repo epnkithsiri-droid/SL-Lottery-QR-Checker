@@ -1548,7 +1548,7 @@
     "letter": "K",
     "winning_numbers": "07 30 39 54 61",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["7"],
     "specialColor": "#dc2626"
   },
   {
