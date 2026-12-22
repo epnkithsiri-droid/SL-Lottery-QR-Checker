@@ -355,8 +355,9 @@ function parseDrawPage(html, link) {
   const { special_number, specialNumbers: baseSpecialNumbers } = extractSpecialNumbers(html, text);
   const trailingBall = extractTrailingSpecialBall(html, winning_numbers, name, link.draw);
   const promotionalNumbers = extractPromotionalNumbers(html, text, name);
+const isAdaSampatha = name.toLowerCase().includes("ada sampatha");
+const specialNumbers = isAdaSampatha ? [] : [...baseSpecialNumbers];
 
-  const specialNumbers = [...baseSpecialNumbers];
   if (trailingBall) {
     const normTrailing = trailingBall.replace(/^0+/, "") || "0";
     const exists = specialNumbers.some(
@@ -378,7 +379,7 @@ function parseDrawPage(html, link) {
     ...(zodiac ? { zodiac } : {}),
     ...(!zodiac && letter ? { letter } : {}),
     winning_numbers,
-    ...(special_number && !isKapruka && !isWaasi ? { special_number } : {}),
+    ...(special_number && !isKapruka && !isWaasi && !isAdaSampatha? { special_number } : {}),
     letterColor: "#111827",
     specialNumbers,
     ...(promotionalNumbers.length ? { promotionalNumbers } : {}),
