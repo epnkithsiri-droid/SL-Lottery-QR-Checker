@@ -244,6 +244,21 @@ function extractSpecialNumbers(html, text) {
     specialNumbers: digits,
   };
 }
+    function extractPromotionalNumbers(html, text, name = "") {
+  if (!String(name).toLowerCase().includes("suba")) return [];
+
+  const promo1 =
+    text.match(/Promotional\s*No\.?\s*1[:\s-]*((?:\d\s*){3,6})/i)?.[1]
+      ?.replace(/\s+/g, " ")
+      .trim() || "";
+
+  const promo2 =
+    text.match(/Promotional\s*No\.?\s*2[:\s-]*((?:\d\s*){2,5})/i)?.[1]
+      ?.replace(/\s+/g, " ")
+      .trim() || "";
+
+  return [promo1, promo2].filter(Boolean);
+}
 
 function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") {
   const lowerName = String(name).toLowerCase();
@@ -333,6 +348,7 @@ function parseDrawPage(html, link) {
   const zodiac = extractZodiac(html, text, name, link.draw);
   const { special_number, specialNumbers: baseSpecialNumbers } = extractSpecialNumbers(html, text);
   const trailingBall = extractTrailingSpecialBall(html, winning_numbers, name, link.draw);
+const promotionalNumbers = extractPromotionalNumbers(html, text, name);
 
   const specialNumbers = [...baseSpecialNumbers];
   if (trailingBall) {
@@ -359,8 +375,9 @@ function parseDrawPage(html, link) {
     ...(special_number && !isKapruka && !isWaasi ? { special_number } : {}),
     letterColor: "#111827",
     specialNumbers,
-    specialColor: isKapruka ? "#fb7185" : "#dc2626",
-  };
+      ...(promotionalNumbers.length ? { promotionalNumbers } : {}),
+      specialColor: isKapruka ? "#fb7185" : ...
+         };
 }
 
 async function fetchLatestDraws() {
