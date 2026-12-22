@@ -16,7 +16,7 @@ if (!Array.isArray(existing)) {
 }
 
 const HEADERS = {
-  "User-Agent": "Mozilla/5.0 (compatible; SL-Lottery-Sync/1.3)",
+  "User-Agent": "Mozilla/5.0 (compatible; SL-Lottery-Sync/1.4)",
   "Accept": "text/html,application/xhtml+xml,application/json",
 };
 
@@ -86,7 +86,22 @@ function makeRecordKey(item) {
   return `${name}|${draw}`;
 }
 
-function appendStepSummary(report, parsedDraws = [], addedCount = 0) {
+function isFiveDigitSpecialPattern(val) {
+  const s = String(val || "").trim();
+  return /^\d(?:\s*\d){4}$/.test(s);
+}
+
+function normalizeFiveDigitArray(val) {
+  if (Array.isArray(val)) {
+    const cleaned = val.map(v => String(v).trim()).filter(v => /^\d$/.test(v));
+    return cleaned.length === 5 ? cleaned : [];
+  }
+  const s = String(val || "").trim();
+  if (!isFiveDigitSpecialPattern(s)) return [];
+  return s.includes(" ") ? s.split(/\s+/) : s.split("");
+}
+
+function appendStepSummary(report, parsedDraws = [], addedCount = 0, updatedCount = 0) {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryPath) return;
 
@@ -107,6 +122,7 @@ function appendStepSummary(report, parsedDraws = [], addedCount = 0) {
     `| Unique Draw Links Found | ${report.linksFound ?? 0} (DLB: ${report.dlbLinks ?? 0}, NLB: ${report.nlbLinks ?? 0}) |`,
     `| Parsed Draws | ${parsedDraws.length} (DLB: ${dlbParsed}, NLB: ${nlbParsed}) |`,
     `| Added Entries | ${addedCount} |`,
+    `| Updated Entries | ${updatedCount} |`,
     "",
   ];
 
@@ -184,34 +200,44 @@ function titleFromSlug(slug) {
     .join(" ");
 }
 
-function extractZodiac(html, text) {
-  const combined = `${html} ${text}`;
+function extractZodiac(html, text, name = "", draw = "") {
+  const lowerName = String(name).toLowerCase();
+  if (!lowerName.includes("lagna") && !lowerName.includes("wasana")) {
+    return "";
+  }
+
+  // Draw 5094 ආසන්නයේ ඇති zodiac block එකට මුලින්ම ප්‍රමුඛත්වය
+  const scopedMatch =
+    text.match(new RegExp(`Draw\\s+${draw}[\\s\\S]{0,350}`, "i"))?.[0] || text;
+
   for (const [en, si] of ZODIAC_PAIRS) {
-    if (new RegExp(`${en}\\s*\\/\\s*${si}`, "i").test(combined)) {
+    if (new RegExp(`\\b${en}\\s*\\/\\s*${si}`, "i").test(scopedMatch)) {
       return `${en} / ${si}`;
     }
-  }
   for (const [en, si] of ZODIAC_PAIRS) {
-    if (new RegExp(`\\b${en}\\b`, "i").test(text) || text.includes(si)) {
+    if (new RegExp(`\\b${en}\\b`, "i").test(scopedMatch) || scopedMatch.includes(si)) {
       return `${en} / ${si}`;
     }
-  }
+  for (const [en, si] of ZODIAC_PAIRS) {
+    if (new RegExp(`\\b${en}\\b`, "i").test(html)) {
+      return `${en} / ${si}`;
+    }
   return "";
 }
 
 function extractSpecialNumbers(html, text) {
   const ctxMatch =
-    text.match(/(?:Special\s*Draw|Lucky\s*Chance|2nd\s*Chance|විශේෂ\s*අංකය)[\s\S]{0,120}?(\d(?:\s+\d){4}|\b\d{5}\b)/i) ||
-    html.match(/(?:special[-_]?draw|lucky[-_]?chance|second[-_]?chance)[\s\S]{0,200}?(\d(?:\s+\d){4}|\b\d{5}\b)/i);
+    text.match(/(?:Special\s*Draw|Lucky\s*Chance|2nd\s*Chance|විශේෂ\s*අංකය|25,000|50,000)[\s\S]{0,160}?(\d(?:\s+\d){4}|\b\d{5}\b)/i) ||
+    html.match(/(?:special[-_]?draw|lucky[-_]?chance|second[-_]?chance)[\s\S]{0,240}?(\d(?:\s+\d){4}|\b\d{5}\b)/i);
 
   if (!ctxMatch) {
     return { special_number: "", specialNumbers: [] };
   }
 
-  const raw = ctxMatch[1].trim();
-  const digits = raw.includes(" ")
-    ? raw.split(/\s+/).filter(Boolean)
-    : raw.split("");
+  const digits = normalizeFiveDigitArray(ctxMatch[1]);
+  if (digits.length !== 5) {
+    return { special_number: "", specialNumbers: [] };
+  }
 
   return {
     special_number: digits.join(" "),
@@ -300,7 +326,7 @@ function parseDrawPage(html, link) {
     return null;
   }
 
-  const zodiac = extractZodiac(html, text);
+  const zodiac = extractZodiac(html, text, name, link.draw);
   const { special_number, specialNumbers: baseSpecialNumbers } = extractSpecialNumbers(html, text);
   const trailingBall = extractTrailingSpecialBall(html, winning_numbers, name, link.draw);
 
@@ -385,7 +411,6 @@ async function fetchLatestDraws() {
     }
   }
 
-  // DLB සහ NLB දෙකෙන්ම balanced විදියට links ගැනීම
   const balancedLinks = [];
   const maxLen = Math.max(dlbLinks.length, nlbLinks.length, otherLinks.length);
   for (let i = 0; i < maxLen; i++) {
@@ -412,14 +437,24 @@ async function fetchLatestDraws() {
     return { report, draws: [] };
   }
 
-  const existingKeys = new Set(existing.map(item => makeRecordKey(item)));
+  const existingByKey = new Map(existing.map(item => [makeRecordKey(item), item]));
   const draws = [];
 
   for (const link of balancedLinks.slice(0, MAX_DRAW_PAGES)) {
     const meta = KNOWN_PROVIDERS[link.slug] || {};
     const guessName = canonicalName(meta.name || titleFromSlug(link.slug));
     const guessKey = `${guessName.toLowerCase()}|${normalizeDrawKey(link.draw)}`;
-    if (existingKeys.has(guessKey)) continue;
+    const prev = existingByKey.get(guessKey);
+
+    // දැනටමත් සම්පූර්ණ දත්ත තිබේ නම් skip කරයි; special/zodiac හිස් නම් re-check කරයි
+    const needsRefresh =
+      !prev ||
+      ((guessName === "Super Ball" || guessName === "Shanida") &&
+        normalizeFiveDigitArray(prev.specialNumbers).length !== 5 &&
+        !isFiveDigitSpecialPattern(prev.special_number)) ||
+      (guessName === "Lagna Wasana" && !String(prev.zodiac || "").trim());
+
+    if (!needsRefresh) continue;
 
     try {
       const dRes = await fetch(link.url, {
@@ -461,29 +496,52 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
   const draw = String(incomingItem.draw || prev.draw || "").trim();
   const date = incomingItem.date || prev.date;
 
-  const zodiac = String(incomingItem.zodiac || prev.zodiac || "").trim();
+  const isLagna = name.toLowerCase().includes("lagna") || name.toLowerCase().includes("wasana");
+  const zodiac = isLagna
+    ? String(incomingItem.zodiac || prev.zodiac || "").trim()
+    : "";
   const letter = zodiac ? "" : String(incomingItem.letter || prev.letter || "").trim();
 
-  const incomingSpecialArr = Array.isArray(incomingItem.specialNumbers)
-    ? incomingItem.specialNumbers.map(n => String(n).trim()).filter(Boolean)
-    : [];
-  const prevSpecialArr = Array.isArray(prev.specialNumbers)
-    ? prev.specialNumbers.map(n => String(n).trim()).filter(Boolean)
-    : [];
-  const fromStr = incomingItem.special_number || prev.special_number || "";
-  const fallbackArr = String(fromStr).trim() ? String(fromStr).trim().split(/\s+/) : [];
+  const isKapruka = name.toLowerCase().includes("kapruka");
+  const isWaasi = name.toLowerCase().includes("waasi");
+  const isSpecialBallOnly = isKapruka || isWaasi;
 
-  const specialNumbers = incomingSpecialArr.length
-    ? incomingSpecialArr
-    : prevSpecialArr.length
-    ? prevSpecialArr
-    : fallbackArr;
+  const incomingFive = normalizeFiveDigitArray(
+    incomingItem.specialNumbers?.length ? incomingItem.specialNumbers : incomingItem.special_number
+  );
+  const prevFive = normalizeFiveDigitArray(
+    prev.specialNumbers?.length ? prev.specialNumbers : prev.special_number
+  );
 
-  const isSpecialBallOnly = name.toLowerCase().includes("kapruka") || name.toLowerCase().includes("waasi");
-  const special_number = isSpecialBallOnly
-    ? ""
-    : String(incomingItem.special_number || "").trim() ||
-      (specialNumbers.length ? specialNumbers.join(" ") : String(prev.special_number || "").trim());
+  let specialNumbers = [];
+  let special_number = "";
+
+  if (isSpecialBallOnly) {
+    const incomingBall = Array.isArray(incomingItem.specialNumbers) && incomingItem.specialNumbers.length
+      ? incomingItem.specialNumbers
+      : [];
+    const prevBall = Array.isArray(prev.specialNumbers) && prev.specialNumbers.length
+      ? prev.specialNumbers
+      : [];
+    specialNumbers = incomingBall.length ? incomingBall : prevBall;
+  } else {
+    // 5-digit special draw අංක හිස්ව ආවොත් පරණ වලංගු අංකය preserve කරයි
+    const activeFive = incomingFive.length === 5 ? incomingFive : prevFive;
+    if (activeFive.length === 5) {
+      specialNumbers = activeFive;
+      special_number = activeFive.join(" ");
+    } else {
+      const fallbackArr = Array.isArray(incomingItem.specialNumbers) && incomingItem.specialNumbers.length
+        ? incomingItem.specialNumbers
+        : Array.isArray(prev.specialNumbers)
+        ? prev.specialNumbers
+        : [];
+      specialNumbers = fallbackArr.map(n => String(n).trim()).filter(Boolean);
+      special_number =
+        String(incomingItem.special_number || prev.special_number || "").trim() ||
+        specialNumbers.join(" ");
+    }
+  }
 
   const merged = {
     name,
@@ -499,7 +557,7 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     specialColor:
       incomingItem.specialColor ||
       prev.specialColor ||
-      (name.toLowerCase().includes("kapruka") ? "#fb7185" : "#dc2626"),
+      (isKapruka ? "#fb7185" : "#dc2626"),
   };
 
   if (prev.promotional_1 || incomingItem.promotional_1) {
@@ -520,6 +578,7 @@ for (const item of existing) {
 }
 
 let addedCount = 0;
+let updatedCount = 0;
 
 if (!DRY_RUN) {
   for (const item of incoming) {
@@ -529,9 +588,11 @@ if (!DRY_RUN) {
 
     if (prev) {
       const merged = mergeNormalizedRecord(item, prev);
+      const changed = JSON.stringify(merged) !== JSON.stringify(prev);
       const idx = existing.indexOf(prev);
       if (idx !== -1) existing[idx] = merged;
       prevByKey.set(key, merged);
+      if (changed) updatedCount += 1;
       continue;
     }
 
@@ -542,11 +603,11 @@ if (!DRY_RUN) {
   }
 }
 
-appendStepSummary(report, incoming, addedCount);
+appendStepSummary(report, incoming, addedCount, updatedCount);
 
-if (addedCount > 0) {
+if (addedCount > 0 || updatedCount > 0) {
   fs.writeFileSync(RESULTS_PATH, JSON.stringify(existing, null, 2) + "\n", "utf8");
-  console.log(`Added ${addedCount} new draw entries.`);
+  console.log(`Added ${addedCount} new draw entries, updated ${updatedCount} existing entries.`);
 } else {
-  console.log("No new draw entries to add.");
+  console.log("No new draw entries to add or update.");
 }
