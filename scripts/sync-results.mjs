@@ -284,7 +284,11 @@ function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") 
   ) {
     return numericParts[numericParts.length - 1];
   }
-
+  
+  if (lowerName.includes("mega power") && numericParts.length >= 2) {
+    return numericParts[0].padStart(2, "0");
+  }
+  
   return "";
 }
 
