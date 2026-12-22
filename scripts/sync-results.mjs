@@ -214,14 +214,17 @@ function extractZodiac(html, text, name = "", draw = "") {
     if (new RegExp(`\\b${en}\\s*\\/\\s*${si}`, "i").test(scopedMatch)) {
       return `${en} / ${si}`;
     }
+  }
   for (const [en, si] of ZODIAC_PAIRS) {
     if (new RegExp(`\\b${en}\\b`, "i").test(scopedMatch) || scopedMatch.includes(si)) {
       return `${en} / ${si}`;
     }
+  }
   for (const [en, si] of ZODIAC_PAIRS) {
     if (new RegExp(`\\b${en}\\b`, "i").test(html)) {
       return `${en} / ${si}`;
     }
+  }
   return "";
 }
 
@@ -244,7 +247,8 @@ function extractSpecialNumbers(html, text) {
     specialNumbers: digits,
   };
 }
-    function extractPromotionalNumbers(html, text, name = "") {
+
+function extractPromotionalNumbers(html, text, name = "") {
   if (!String(name).toLowerCase().includes("suba")) return [];
 
   const promo1 =
@@ -299,11 +303,11 @@ function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") 
   ) {
     return numericParts[numericParts.length - 1];
   }
-  
+
   if (lowerName.includes("mega power") && numericParts.length >= 2) {
     return numericParts[0].padStart(2, "0");
   }
-  
+
   return "";
 }
 
@@ -348,7 +352,7 @@ function parseDrawPage(html, link) {
   const zodiac = extractZodiac(html, text, name, link.draw);
   const { special_number, specialNumbers: baseSpecialNumbers } = extractSpecialNumbers(html, text);
   const trailingBall = extractTrailingSpecialBall(html, winning_numbers, name, link.draw);
-const promotionalNumbers = extractPromotionalNumbers(html, text, name);
+  const promotionalNumbers = extractPromotionalNumbers(html, text, name);
 
   const specialNumbers = [...baseSpecialNumbers];
   if (trailingBall) {
@@ -375,9 +379,9 @@ const promotionalNumbers = extractPromotionalNumbers(html, text, name);
     ...(special_number && !isKapruka && !isWaasi ? { special_number } : {}),
     letterColor: "#111827",
     specialNumbers,
-      ...(promotionalNumbers.length ? { promotionalNumbers } : {}),
-      specialColor: isKapruka ? "#fb7185" : null,
-         };
+    ...(promotionalNumbers.length ? { promotionalNumbers } : {}),
+    specialColor: isKapruka ? "#fb7185" : null,
+  };
 }
 
 async function fetchLatestDraws() {
@@ -590,49 +594,49 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
 
   return merged;
 }
+
 async function syncMain() {
-const { report, draws: incoming } = await fetchLatestDraws();
+  const { report, draws: incoming } = await fetchLatestDraws();
 
-const prevByKey = new Map();
-for (const item of existing) {
-  prevByKey.set(makeRecordKey(item), item);
-}
-
-let addedCount = 0;
-let updatedCount = 0;
-
-if (!DRY_RUN) {
-  for (const item of incoming) {
-    validateEntry(item);
-    const key = makeRecordKey(item);
-    const prev = prevByKey.get(key);
-
-    if (prev) {
-      const merged = mergeNormalizedRecord(item, prev);
-      const changed = JSON.stringify(merged) !== JSON.stringify(prev);
-      const idx = existing.indexOf(prev);
-      if (idx !== -1) existing[idx] = merged;
-      prevByKey.set(key, merged);
-      if (changed) updatedCount += 1;
-      continue;
-    }
-
-    const merged = mergeNormalizedRecord(item, null);
-    existing.push(merged);
-    prevByKey.set(key, merged);
-    addedCount += 1;
+  const prevByKey = new Map();
+  for (const item of existing) {
+    prevByKey.set(makeRecordKey(item), item);
   }
-}
 
-appendStepSummary(report, incoming, addedCount, updatedCount);
+  let addedCount = 0;
+  let updatedCount = 0;
 
-if (addedCount > 0 || updatedCount > 0) {
-  fs.writeFileSync(RESULTS_PATH, JSON.stringify(existing, null, 2) + "\n", "utf8");
-  console.log(`Added ${addedCount} new draw entries, updated ${updatedCount} existing entries.`);
-} else {
-  console.log("No new draw entries to add or update.");
-}
-  
+  if (!DRY_RUN) {
+    for (const item of incoming) {
+      validateEntry(item);
+      const key = makeRecordKey(item);
+      const prev = prevByKey.get(key);
+
+      if (prev) {
+        const merged = mergeNormalizedRecord(item, prev);
+        const changed = JSON.stringify(merged) !== JSON.stringify(prev);
+        const idx = existing.indexOf(prev);
+        if (idx !== -1) existing[idx] = merged;
+        prevByKey.set(key, merged);
+        if (changed) updatedCount += 1;
+        continue;
+      }
+
+      const merged = mergeNormalizedRecord(item, null);
+      existing.push(merged);
+      prevByKey.set(key, merged);
+      addedCount += 1;
+    }
+  }
+
+  appendStepSummary(report, incoming, addedCount, updatedCount);
+
+  if (addedCount > 0 || updatedCount > 0) {
+    fs.writeFileSync(RESULTS_PATH, JSON.stringify(existing, null, 2) + "\n", "utf8");
+    console.log(`Added ${addedCount} new draw entries, updated ${updatedCount} existing entries.`);
+  } else {
+    console.log("No new draw entries to add or update.");
+  }
 }
 
 syncMain();
