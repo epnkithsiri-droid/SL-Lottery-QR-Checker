@@ -590,7 +590,7 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
 
   return merged;
 }
-
+async function syncMain() {
 const { report, draws: incoming } = await fetchLatestDraws();
 
 const prevByKey = new Map();
@@ -632,3 +632,7 @@ if (addedCount > 0 || updatedCount > 0) {
 } else {
   console.log("No new draw entries to add or update.");
 }
+  
+}
+
+syncMain();
