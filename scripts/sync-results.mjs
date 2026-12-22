@@ -376,7 +376,7 @@ const promotionalNumbers = extractPromotionalNumbers(html, text, name);
     letterColor: "#111827",
     specialNumbers,
       ...(promotionalNumbers.length ? { promotionalNumbers } : {}),
-      specialColor: isKapruka ? "#fb7185" : ...
+      specialColor: isKapruka ? "#fb7185" : null,
          };
 }
 
