@@ -548,6 +548,28 @@
       background: #1e3a8a;
       color: #dbeafe;
     }
+    /* Special Letter Box (e.g., N in Waasi) - Light Mode */
+.letter-box,
+.special-letter,
+.letter-badge {
+  background: #fef3c7 !important;
+  color: #78350f !important;
+  border: 1.5px solid #d97706 !important;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
+}
+
+/* Dark Mode override (matches body.dark-mode) */
+body.dark-mode .letter-box,
+body.dark-mode .special-letter,
+body.dark-mode .letter-badge,
+body.dark .letter-box,
+body.dark .special-letter,
+body.dark .letter-badge {
+  background: linear-gradient(135deg, #78350f, #451a03) !important;
+  color: #fef3c7 !important;
+  border: 1.5px solid #f59e0b !important;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.25);
+}
   </style>
 </head>
 <body>
