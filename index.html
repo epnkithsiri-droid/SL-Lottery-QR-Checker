@@ -570,6 +570,17 @@ body.dark .letter-badge {
   border: 1.5px solid #f59e0b !important;
   box-shadow: 0 2px 10px rgba(245, 158, 11, 0.25);
 }
+    .letter-ball {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+body.dark-mode .letter-ball {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #111827;
+}
   </style>
 </head>
 <body>
@@ -989,9 +1000,17 @@ body.dark .letter-badge {
   String(safeMeta.name || "").toLowerCase().includes("super ball");
 
   const specialColor = safeMeta.specialColor || "#e11d48";
-  const letterStyle = safeMeta.letterColor
-    ? ` style="background:${escapeHtml(safeMeta.letterColor)};border-color:${escapeHtml(safeMeta.letterColor)};"`
-    : "";
+  const rawLetterColor = String(safeMeta.letterColor || "").trim().toLowerCase();
+const isDarkMode = document.body.classList.contains("dark-mode");
+const effectiveLetterColor =
+  !rawLetterColor || rawLetterColor === "#111827" || rawLetterColor === "#000000"
+    ? (isDarkMode ? "#f59e0b" : "#b45309")
+    : safeMeta.letterColor;
+
+const letterStyle = effectiveLetterColor
+  ? ` style="background:${escapeHtml(effectiveLetterColor)};border-color:${escapeHtml(effectiveLetterColor)};color:#fff;"`
+  : "";
+
 
   let html = `<div class="balls-row">`;
   const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
