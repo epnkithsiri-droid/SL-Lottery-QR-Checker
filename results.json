@@ -1434,11 +1434,9 @@
     "draw": "2558",
     "date": "2026-12-21",
     "letter": "S",
-    "winning_numbers": "09 32 51 53",
+    "winning_numbers": "09 32 51 53 11",
     "letterColor": "#111827",
-    "specialNumbers": [
-      "11"
-    ],
+    "specialNumbers": ["11"],
     "specialColor": "#fb7185"
   },
   {
