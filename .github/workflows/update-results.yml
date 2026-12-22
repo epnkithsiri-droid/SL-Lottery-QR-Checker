@@ -31,9 +31,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: "24"
-          
-      - name: Check syntax
-        run: node --check scripts/sync-results.mjs
 
       - name: Fetch and normalize lottery results
         run: node scripts/sync-results.mjs
