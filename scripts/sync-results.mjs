@@ -53,6 +53,8 @@ const NAME_ALIASES = {
   "lagna wasanawa": "Lagna Wasana",
   "sanida": "Shanida",
   "sanida wasanawa": "Shanida",
+  "suba dawasak": "Suba-dawusak",
+  "suba dawusak": "Suba-dawusak",
 };
 
 const ZODIAC_PAIRS = [
@@ -208,7 +210,6 @@ function extractZodiac(html, text, name = "", draw = "") {
     return "";
   }
 
-  // Draw 5094 ආසන්නයේ ඇති zodiac block එකට මුලින්ම ප්‍රමුඛත්වය
   const scopedMatch =
     text.match(new RegExp(`Draw\\s+${draw}[\\s\\S]{0,350}`, "i"))?.[0] || text;
 
@@ -355,8 +356,8 @@ function parseDrawPage(html, link) {
   const { special_number, specialNumbers: baseSpecialNumbers } = extractSpecialNumbers(html, text);
   const trailingBall = extractTrailingSpecialBall(html, winning_numbers, name, link.draw);
   const promotionalNumbers = extractPromotionalNumbers(html, text, name);
-const isAdaSampatha = name.toLowerCase().includes("ada sampatha");
-const specialNumbers = isAdaSampatha ? [] : [...baseSpecialNumbers];
+  const isAdaSampatha = name.toLowerCase().includes("ada sampatha");
+  const specialNumbers = isAdaSampatha ? [] : [...baseSpecialNumbers];
 
   if (trailingBall) {
     const normTrailing = trailingBall.replace(/^0+/, "") || "0";
@@ -379,7 +380,7 @@ const specialNumbers = isAdaSampatha ? [] : [...baseSpecialNumbers];
     ...(zodiac ? { zodiac } : {}),
     ...(!zodiac && letter ? { letter } : {}),
     winning_numbers,
-    ...(special_number && !isKapruka && !isWaasi && !isAdaSampatha? { special_number } : {}),
+    ...(special_number && !isKapruka && !isWaasi && !isAdaSampatha ? { special_number } : {}),
     letterColor: "#111827",
     specialNumbers,
     ...(promotionalNumbers.length ? { promotionalNumbers } : {}),
@@ -474,7 +475,6 @@ async function fetchLatestDraws() {
     const guessKey = `${guessName.toLowerCase()}|${normalizeDrawKey(link.draw)}`;
     const prev = existingByKey.get(guessKey);
 
-    // දැනටමත් සම්පූර්ණ දත්ත තිබේ නම් skip කරයි; special/zodiac හිස් නම් re-check කරයි
     const needsRefresh =
       !prev ||
       ((guessName === "Super Ball" || guessName === "Shanida") &&
@@ -532,6 +532,7 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
 
   const isKapruka = name.toLowerCase().includes("kapruka");
   const isWaasi = name.toLowerCase().includes("waasi");
+  const isAdaSampatha = name.toLowerCase().includes("ada sampatha");
   const isSpecialBallOnly = isKapruka || isWaasi;
 
   const incomingFive = normalizeFiveDigitArray(
@@ -544,7 +545,10 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
   let specialNumbers = [];
   let special_number = "";
 
-  if (isSpecialBallOnly) {
+  if (isAdaSampatha) {
+    specialNumbers = [];
+    special_number = "";
+  } else if (isSpecialBallOnly) {
     const incomingBall = Array.isArray(incomingItem.specialNumbers) && incomingItem.specialNumbers.length
       ? incomingItem.specialNumbers
       : [];
@@ -553,7 +557,6 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
       : [];
     specialNumbers = incomingBall.length ? incomingBall : prevBall;
   } else {
-    // 5-digit special draw අංක හිස්ව ආවොත් පරණ වලංගු අංකය preserve කරයි
     const activeFive = incomingFive.length === 5 ? incomingFive : prevFive;
     if (activeFive.length === 5) {
       specialNumbers = activeFive;
@@ -571,7 +574,17 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     }
   }
 
-  const merged = {
+  const promoList =
+    Array.isArray(incomingItem.promotionalNumbers) && incomingItem.promotionalNumbers.length
+      ? incomingItem.promotionalNumbers
+      : Array.isArray(prev.promotionalNumbers) && prev.promotionalNumbers.length
+      ? prev.promotionalNumbers
+      : [
+          incomingItem.promotional_1 || prev.promotional_1 || "",
+          incomingItem.promotional_2 || prev.promotional_2 || "",
+        ].filter(Boolean);
+
+  return {
     name,
     provider,
     draw,
@@ -582,20 +595,12 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     ...(special_number ? { special_number } : {}),
     letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
     specialNumbers,
+    ...(promoList.length ? { promotionalNumbers: promoList } : {}),
     specialColor:
       incomingItem.specialColor ||
       prev.specialColor ||
       (isKapruka ? "#fb7185" : "#dc2626"),
   };
-
-  if (prev.promotional_1 || incomingItem.promotional_1) {
-    merged.promotional_1 = incomingItem.promotional_1 || prev.promotional_1;
-  }
-  if (prev.promotional_2 || incomingItem.promotional_2) {
-    merged.promotional_2 = incomingItem.promotional_2 || prev.promotional_2;
-  }
-
-  return merged;
 }
 
 async function syncMain() {
