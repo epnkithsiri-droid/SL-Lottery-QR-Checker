@@ -1717,17 +1717,19 @@
     "specialColor": "#dc2626"
   },
   {
-    "name": "Shanida",
-    "provider": "DLB",
-    "draw": "5544",
-    "date": "2026-12-22",
-    "letter": "M",
-    "winning_numbers": "31 38 69 75",
-    "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
-  {
+  "name": "Shanida",
+  "provider": "DLB",
+  "draw": "5544",
+  "date": "2026-12-22",
+  "letter": "M",
+  "winning_numbers": "31 38 69 75",
+  "letterColor": "#111827",
+  "specialColor": "#dc2626",
+  "special_number": "9 7 8 1 9",
+  "specialNumbers": ["9", "7", "8", "1", "9"],
+  "specialLabel": "LUCKY CHANCE"
+},
+ {
     "name": "Mahajana Sampatha",
     "provider": "NLB",
     "draw": "6409",
