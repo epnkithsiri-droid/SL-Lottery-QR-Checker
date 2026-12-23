@@ -2,8 +2,8 @@ name: Daily Lottery Results Sync
 
 on:
   schedule:
-    - cron: "30 16 * * *" # ලංකාවේ වේලාවෙන් රාත්‍රී 10.00 (UTC 16:30)
-    - cron: "45 17 * * *" # ලංකාවේ වේලාවෙන් රාත්‍රී 11.15 (UTC 17:45 - backup/late NLB & DLB)
+    - cron: "30 16 * * *"
+    - cron: "45 17 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -14,33 +14,37 @@ permissions:
   contents: write
   pull-requests: write
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-
 jobs:
   sync-results:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: "22"
 
       - name: Fetch and normalize lottery results
-        run: node scripts/sync-results.mjs
+        run: |
+          if [ -f "scripts/sync-results.mjs" ]; then
+            node scripts/sync-results.mjs
+          elif [ -f "sync-results.mjs" ]; then
+            node sync-results.mjs
+          else
+            echo "ERROR: sync-results.mjs not found"
+            exit 1
+          fi
 
       - name: Validate results.json schema and integrity
         run: |
           node -e '
             const fs = require("fs");
-            const raw = fs.readFileSync("results.json", "utf8");
-            const data = JSON.parse(raw);
+            const data = JSON.parse(fs.readFileSync("results.json", "utf8"));
             if (!Array.isArray(data) || data.length === 0) {
               throw new Error("results.json must be a non-empty array");
             }
@@ -74,7 +78,33 @@ jobs:
 
       - name: Bump sw.js cache version if results changed
         if: steps.check_changes.outputs.changed == 'true'
-        run: node scripts/bump-sw.mjs
+        run: |
+          if [ -f "scripts/bump-sw.mjs" ]; then
+            node scripts/bump-sw.mjs
+          elif [ -f "bump-sw.mjs" ]; then
+            node bump-sw.mjs
+          else
+            node -e '
+              const fs = require("fs");
+              const swPath = "sw.js";
+              if (!fs.existsSync(swPath)) {
+                console.log("sw.js not found, skipping bump.");
+                process.exit(0);
+              }
+              let src = fs.readFileSync(swPath, "utf8");
+              const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 12);
+              const next = src.replace(
+                /(CACHE_NAME\s*=\s*["\x27][^"\x27]*?)(?:-[0-9]{8,14})?(["\x27])/,
+                `$1-${stamp}$2`
+              );
+              if (next !== src) {
+                fs.writeFileSync(swPath, next, "utf8");
+                console.log("Bumped CACHE_NAME in sw.js to include", stamp);
+              } else {
+                console.log("CACHE_NAME pattern not matched in sw.js; skipped.");
+              }
+            '
+          fi
 
       - name: Write job summary
         run: |
@@ -86,7 +116,7 @@ jobs:
 
       - name: Create Pull Request for manual verification
         if: steps.check_changes.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@v7
         with:
           commit-message: "chore: daily lottery results update"
           branch: auto/results-update
@@ -95,7 +125,7 @@ jobs:
             අලුත් lottery results සූදානම්.
             Merge කිරීමට පෙර පහත දේවල් පරීක්ෂා කරන්න:
             - Draw numbers සහ dates
-            - Lagna Wasana ලග්න රූපය + නම (`zodiac`)
-            - Promotional අංක (`promotional_1`, `promotional_2`)
-            - Special draw button & numbers (`specialNumbers` / `special_number`)
+            - Lagna Wasana ලග්න රූපය + නම (zodiac)
+            - Promotional අංක (promotionalNumbers)
+            - Special draw button & numbers (specialNumbers / special_number)
           delete-branch: true
