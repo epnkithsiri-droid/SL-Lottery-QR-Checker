@@ -1341,7 +1341,7 @@
       }
     });
   </script>
- <!-- ===== Main Menu / Dropdown Popover ===== -->
+<!-- ===== Main Menu / Dropdown Popover ===== -->
 <style>
   /* Top-Left Menu Button */
   #slMenuFab {
@@ -1351,19 +1351,22 @@
     width: 46px;
     height: 46px;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: #0f172a;
-    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #0f172a !important;
+    color: #ffffff !important;
     font-size: 20px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     cursor: pointer;
     z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
   #slMenuFab:active { transform: scale(0.94); }
+  #slMenuFab.is-open {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45), 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
 
   /* Subtle click-outside backdrop */
   #slMenuOverlay {
@@ -1382,14 +1385,14 @@
     top: 70px;
     width: min(390px, calc(100vw - 32px));
     max-height: calc(100vh - 92px);
-    background: #ffffff;
-    color: #1e293b;
+    background: #ffffff !important;
+    color: #0f172a !important;
     border: 1px solid #cbd5e1;
     border-radius: 16px;
     display: none;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.32);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     transform-origin: top left;
     opacity: 0;
@@ -1403,52 +1406,132 @@
     transform: translateY(0) scale(1);
   }
 
+  /* Dark Mode Sync for Menu Sheet */
+  .sl-menu-sheet.sl-dark {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-menu-header,
+  .sl-menu-sheet.sl-dark .sl-tabs {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-menu-header h3,
+  .sl-menu-sheet.sl-dark .sl-setting-title,
+  .sl-menu-sheet.sl-dark .sl-toggle-label {
+    color: #f8fafc !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-tab-btn {
+    color: #94a3b8 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-tab-btn.active {
+    color: #ffffff !important;
+    background: #0f172a !important;
+    border-bottom-color: #38bdf8 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-tab-body,
+  .sl-menu-sheet.sl-dark .sl-tab-pane {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-tab-pane p,
+  .sl-menu-sheet.sl-dark .sl-setting-sub {
+    color: #94a3b8 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-setting-row {
+    border-color: #1e293b !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-action-btn {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #475569 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-action-btn.primary {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-link-card {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+  }
+  .sl-menu-sheet.sl-dark .sl-close-btn {
+    background: #334155 !important;
+    color: #f8fafc !important;
+  }
+
   .sl-menu-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     padding: 12px 16px;
     border-bottom: 1px solid #e2e8f0;
-    background: #f8fafc;
+    background: #f8fafc !important;
+  }
+  .sl-menu-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .sl-menu-header h3 {
     margin: 0;
     font-size: 0.98rem;
     font-weight: 700;
+    color: #0f172a !important;
   }
+  .sl-offline-badge {
+    display: none;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #fef2f2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca;
+  }
+  .sl-offline-badge.show { display: inline-block; }
+
   .sl-close-btn {
     border: none;
-    background: #e2e8f0;
-    color: #334155;
-    width: 28px;
-    height: 28px;
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
   /* Tabs */
   .sl-tabs {
     display: flex;
     border-bottom: 1px solid #e2e8f0;
-    background: #f8fafc;
+    background: #f8fafc !important;
   }
   .sl-tab-btn {
     flex: 1;
     padding: 10px 6px;
     border: none;
-    background: transparent;
+    background: transparent !important;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #64748b;
+    color: #475569 !important;
     border-bottom: 2px solid transparent;
     cursor: pointer;
   }
   .sl-tab-btn.active {
-    color: #0f172a;
+    color: #0f172a !important;
     border-bottom-color: #0f172a;
-    background: #ffffff;
+    background: #ffffff !important;
   }
 
   /* Tab Content */
@@ -1457,9 +1540,12 @@
     overflow-y: auto;
     font-size: 0.88rem;
     line-height: 1.5;
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
-  .sl-tab-pane { display: none; }
+  .sl-tab-pane { display: none; color: #0f172a !important; }
   .sl-tab-pane.active { display: block; }
+  .sl-tab-pane p { color: #1e293b !important; }
 
   .sl-setting-row {
     display: flex;
@@ -1467,26 +1553,27 @@
     justify-content: space-between;
     gap: 12px;
     padding: 11px 0;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
   }
   .sl-setting-row:last-child { border-bottom: none; }
-  .sl-setting-title { font-weight: 600; font-size: 0.88rem; }
-  .sl-setting-sub { font-size: 0.76rem; color: #64748b; }
+  .sl-setting-title { font-weight: 600; font-size: 0.88rem; color: #0f172a !important; }
+  .sl-setting-sub { font-size: 0.76rem; color: #475569 !important; }
+  .sl-toggle-label { color: #0f172a !important; font-weight: 600; font-size: 0.85rem; }
 
   .sl-action-btn {
     padding: 7px 13px;
     border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
+    border: 1px solid #94a3b8;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
   }
   .sl-action-btn.primary {
-    background: #0f172a;
-    color: #ffffff;
+    background: #0f172a !important;
+    color: #ffffff !important;
     border-color: #0f172a;
     width: 100%;
     padding: 10px;
@@ -1498,37 +1585,53 @@
     padding: 11px 13px;
     margin-bottom: 10px;
     border-radius: 10px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #0f172a;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1;
+    color: #0f172a !important;
     text-decoration: none;
     font-weight: 600;
+  }
+  .sl-meta-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-size: 0.8rem;
+    margin-top: 10px;
+  }
+  .sl-menu-sheet.sl-dark .sl-meta-card {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
   }
   .sl-disclaimer-box {
     padding: 11px;
     border-radius: 10px;
-    background: #fefce8;
-    border: 1px solid #fde047;
-    color: #854d0e;
+    background: #fefce8 !important;
+    border: 1px solid #eab308;
+    color: #713f12 !important;
     font-size: 0.8rem;
     margin-top: 10px;
   }
   .sl-toast {
     font-size: 0.78rem;
-    color: #15803d;
+    color: #15803d !important;
     margin-top: 6px;
     display: none;
+    font-weight: 600;
   }
 </style>
 
 <!-- Menu Button (Top Left) -->
-<button id="slMenuFab" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+<button id="slMenuFab" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-pressed="false">☰</button>
 
 <!-- Dropdown Wrapper -->
 <div id="slMenuOverlay" role="dialog" aria-modal="false" aria-label="App Menu">
-  <div class="sl-menu-sheet">
+  <div class="sl-menu-sheet" id="slMenuSheet">
     <div class="sl-menu-header">
-      <h3>SL Lottery QR Checker</h3>
+      <div class="sl-menu-title-wrap">
+        <h3>SL Lottery QR Checker</h3>
+        <span id="slOfflineBadge" class="sl-offline-badge">Offline</span>
+      </div>
       <button id="slMenuClose" class="sl-close-btn" type="button" aria-label="Close">×</button>
     </div>
 
@@ -1554,7 +1657,7 @@
             <div class="sl-setting-title">Vibration / Sound</div>
             <div class="sl-setting-sub">QR scan වුණාම දැනුම්දීම</div>
           </div>
-          <label>
+          <label class="sl-toggle-label">
             <input type="checkbox" id="slVibrateToggle" checked> On
           </label>
         </div>
@@ -1578,6 +1681,9 @@
         <p style="margin-top:0;">
           <strong>SL Lottery QR Checker</strong> (v1.0.0) යනු ශ්‍රී ලංකාවේ ලොතරැයි දිනුම් ප්‍රතිඵල (DLB / NLB) QR කේතය හෝ අංක මගින් පහසුවෙන් පරීක්ෂා කළ හැකි PWA යෙදුමකි.
         </p>
+        <div class="sl-meta-card" id="slSyncMeta">
+          Sync Status: Checking results.json...
+        </div>
         <div class="sl-disclaimer-box">
           <strong>වගකීමෙන් බැහැරවීම (Disclaimer):</strong> මෙය නිල රජයේ (DLB / NLB) යෙදුමක් නොවේ. ජයග්‍රාහී ටිකට්පත් සෑම විටම නිල මූලාශ්‍ර සමඟ නැවත තහවුරු කරගන්න.
         </div>
@@ -1594,7 +1700,7 @@
         <a class="sl-link-card" href="./legal.html">
           📄 Privacy Policy &amp; Terms (සිංහල / EN / தமிழ்)
         </a>
-        <p style="font-size: 0.8rem; color: #64748b; margin-top: 8px;">
+        <p style="font-size: 0.8rem; color: #475569; margin-top: 8px;">
           • Camera access භාවිතා කරන්නේ QR කේත scan කිරීමට පමණි.<br>
           • ඔබගේ පුද්ගලික තොරතුරු හෝ ඡායාරූප කිසිවක් server එකකට upload නොකරයි.
         </p>
@@ -1607,29 +1713,64 @@
   (function () {
     const fab = document.getElementById('slMenuFab');
     const overlay = document.getElementById('slMenuOverlay');
+    const sheet = document.getElementById('slMenuSheet');
     const closeBtn = document.getElementById('slMenuClose');
+    const offlineBadge = document.getElementById('slOfflineBadge');
+    const syncMeta = document.getElementById('slSyncMeta');
     const tabBtns = overlay.querySelectorAll('.sl-tab-btn');
     const tabPanes = overlay.querySelectorAll('.sl-tab-pane');
+    let pushedMenuState = false;
 
-    function setMenuOpen(isOpen) {
+    function syncTheme() {
+      const isDark =
+        document.body.classList.contains('dark-mode') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.getAttribute('data-theme') === 'dark';
+      sheet.classList.toggle('sl-dark', isDark);
+    }
+
+    function setMenuOpen(isOpen, fromPopstate) {
+      syncTheme();
       overlay.classList.toggle('open', isOpen);
+      fab.classList.toggle('is-open', isOpen);
       fab.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      fab.textContent = isOpen ? '✕' : '☰';
+      fab.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+      fab.textContent = '☰';
+
+      if (isOpen && !pushedMenuState) {
+        try {
+          history.pushState({ slMenuOpen: true }, '', location.href);
+          pushedMenuState = true;
+        } catch (e) {}
+      } else if (!isOpen && pushedMenuState) {
+        pushedMenuState = false;
+        if (!fromPopstate && history.state && history.state.slMenuOpen) {
+          try { history.back(); } catch (e) {}
+        }
+      }
     }
 
     fab.addEventListener('click', (e) => {
       e.stopPropagation();
-      setMenuOpen(!overlay.classList.contains('open'));
+      setMenuOpen(!overlay.classList.contains('open'), false);
     });
 
-    closeBtn.addEventListener('click', () => setMenuOpen(false));
+    closeBtn.addEventListener('click', () => setMenuOpen(false, false));
 
     overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) setMenuOpen(false);
+      if (e.target === overlay) setMenuOpen(false, false);
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape' && overlay.classList.contains('open')) {
+        setMenuOpen(false, false);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      if (overlay.classList.contains('open')) {
+        setMenuOpen(false, true);
+      }
     });
 
     tabBtns.forEach((btn) => {
@@ -1648,6 +1789,7 @@
       } else {
         document.body.classList.toggle('dark-mode');
       }
+      setTimeout(syncTheme, 60);
     });
 
     const vibToggle = document.getElementById('slVibrateToggle');
@@ -1655,6 +1797,53 @@
     vibToggle.addEventListener('change', () => {
       localStorage.setItem('sl_vibrate', vibToggle.checked ? 'on' : 'off');
     });
+
+    window.slNotifyScan = function () {
+      if (localStorage.getItem('sl_vibrate') === 'off') return;
+      try {
+        if (navigator.vibrate) navigator.vibrate(80);
+      } catch (e) {}
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 120);
+      } catch (e) {}
+    };
+
+    function updateOnlineStatus() {
+      offlineBadge.classList.toggle('show', !navigator.onLine);
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    fetch('./results.json?t=' + Date.now(), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) {
+          syncMeta.textContent = 'Sync Status: Cached / Unavailable';
+          return;
+        }
+        const draws = Array.isArray(data)
+          ? data.length
+          : Array.isArray(data.results)
+            ? data.results.length
+            : Object.keys(data).length;
+        const updated = data.updated_at || data.last_updated || data.date || 'Synced';
+        syncMeta.textContent = 'Sync Status: ' + updated + (draws ? ' • Records: ' + draws : '');
+      })
+      .catch(() => {
+        syncMeta.textContent = 'Sync Status: Offline / Local Cache';
+      });
 
     document.getElementById('slClearCacheBtn').addEventListener('click', async () => {
       const msg = document.getElementById('slCacheMsg');
@@ -1681,9 +1870,10 @@
         alert('App link copied!');
       }
     });
+
+    syncTheme();
   })();
 </script>
 <!-- ===== End Main Menu Modal ===== -->
-
 </body>
 </html>
