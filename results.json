@@ -1882,19 +1882,17 @@
     "specialColor": "#dc2626"
   },
   {
-    "name": "Kapruka",
-    "provider": "DLB",
-    "draw": "2560",
-    "date": "2026-12-23",
-    "letter": "S",
-    "winning_numbers": "16 27 44 65",
-    "letterColor": "#111827",
-    "specialNumbers": [
-      "01"
-    ],
-    "specialColor": "#fb7185"
-  },
-  {
+  "name": "Kapruka",
+  "provider": "DLB",
+  "draw": "2560",
+  "date": "2026-12-23",
+  "letter": "S",
+  "winning_numbers": "16 27 44 65",
+  "letterColor": "#111827",
+  "specialNumbers": ["01"],
+  "specialColor": "#dc2626"
+},
+{
     "name": "Dhana Nidhanaya",
     "provider": "NLB",
     "draw": "2440",
