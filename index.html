@@ -1341,5 +1341,321 @@
       }
     });
   </script>
+  <!-- ===== Main Menu / Settings & About Modal ===== -->
+<style>
+  /* Floating Menu Button (Top Left) */
+  #slMenuFab {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: none;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  #slMenuFab:active { transform: scale(0.92); }
+
+  /* Overlay & Modal */
+  #slMenuOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 9999;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  #slMenuOverlay.open { display: flex; }
+
+  .sl-menu-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .sl-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sl-menu-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .sl-close-btn {
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  /* Tabs */
+  .sl-tabs {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .sl-tab-btn {
+    flex: 1;
+    padding: 11px 6px;
+    border: none;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .sl-tab-btn.active {
+    color: #0f172a;
+    border-bottom-color: #0f172a;
+    background: #ffffff;
+  }
+
+  /* Tab Content */
+  .sl-tab-body {
+    padding: 16px 18px 24px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .sl-tab-pane { display: none; }
+  .sl-tab-pane.active { display: block; }
+
+  .sl-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .sl-setting-row:last-child { border-bottom: none; }
+  .sl-setting-title { font-weight: 600; font-size: 0.9rem; }
+  .sl-setting-sub { font-size: 0.78rem; color: #64748b; }
+
+  .sl-action-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sl-action-btn.primary {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+  .sl-link-card {
+    display: block;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .sl-disclaimer-box {
+    padding: 12px;
+    border-radius: 10px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+  .sl-toast {
+    font-size: 0.8rem;
+    color: #15803d;
+    margin-top: 6px;
+    display: none;
+  }
+</style>
+
+<!-- Floating Action Button (Top Left) -->
+<button id="slMenuFab" type="button" aria-label="Open Menu">☰</button>
+
+<!-- Bottom Sheet Menu -->
+<div id="slMenuOverlay" role="dialog" aria-modal="true" aria-label="App Menu">
+  <div class="sl-menu-sheet">
+    <div class="sl-menu-header">
+      <h3>SL Lottery QR Checker</h3>
+      <button id="slMenuClose" class="sl-close-btn" type="button" aria-label="Close">×</button>
+    </div>
+
+    <div class="sl-tabs">
+      <button class="sl-tab-btn active" type="button" data-tab="sl-tab-settings">⚙️ Settings</button>
+      <button class="sl-tab-btn" type="button" data-tab="sl-tab-about">ℹ️ About</button>
+      <button class="sl-tab-btn" type="button" data-tab="sl-tab-legal">🔒 Legal</button>
+    </div>
+
+    <div class="sl-tab-body">
+      <!-- Tab 1: Settings -->
+      <div id="sl-tab-settings" class="sl-tab-pane active">
+        <div class="sl-setting-row">
+          <div>
+            <div class="sl-setting-title">Dark / Light Mode</div>
+            <div class="sl-setting-sub">තේමාව මාරු කරන්න</div>
+          </div>
+          <button id="slMenuThemeBtn" class="sl-action-btn" type="button">Toggle</button>
+        </div>
+
+        <div class="sl-setting-row">
+          <div>
+            <div class="sl-setting-title">Vibration / Sound</div>
+            <div class="sl-setting-sub">QR scan වුණාම දැනුම්දීම</div>
+          </div>
+          <label>
+            <input type="checkbox" id="slVibrateToggle" checked> On
+          </label>
+        </div>
+
+        <div class="sl-setting-row">
+          <div>
+            <div class="sl-setting-title">Clear Cache &amp; Sync</div>
+            <div class="sl-setting-sub">අලුත්ම ප්‍රතිඵල නැවත load කරන්න</div>
+          </div>
+          <button id="slClearCacheBtn" class="sl-action-btn" type="button">Sync</button>
+        </div>
+        <div id="slCacheMsg" class="sl-toast">✓ Cache cleared! Reloading...</div>
+
+        <button id="slShareAppBtn" class="sl-action-btn primary" type="button">
+          📤 Share App (යෙදුම බෙදාගන්න)
+        </button>
+      </div>
+
+      <!-- Tab 2: About -->
+      <div id="sl-tab-about" class="sl-tab-pane">
+        <p style="margin-top:0;">
+          <strong>SL Lottery QR Checker</strong> (v1.0.0) යනු ශ්‍රී ලංකාවේ ලොතරැයි දිනුම් ප්‍රතිඵල (DLB / NLB) QR කේතය හෝ අංක මගින් පහසුවෙන් පරීක්ෂා කළ හැකි PWA යෙදුමකි.
+        </p>
+        <div class="sl-disclaimer-box">
+          <strong>වගකීමෙන් බැහැරවීම (Disclaimer):</strong> මෙය නිල රජයේ (DLB / NLB) යෙදුමක් නොවේ. ජයග්‍රාහී ටිකට්පත් සෑම විටම නිල මූලාශ්‍ර සමඟ නැවත තහවුරු කරගන්න.
+        </div>
+        <div style="margin-top: 14px;">
+          <div class="sl-setting-title" style="margin-bottom: 6px;">Contact / Feedback</div>
+          <a class="sl-link-card" href="mailto:epnkithsiri@gmail.com">
+            ✉️ Contact Developer (Email)
+          </a>
+        </div>
+      </div>
+
+      <!-- Tab 3: Legal -->
+      <div id="sl-tab-legal" class="sl-tab-pane">
+        <a class="sl-link-card" href="./legal.html">
+          📄 Privacy Policy &amp; Terms (සිංහල / EN / தமிழ்)
+        </a>
+        <p style="font-size: 0.82rem; color: #64748b; margin-top: 8px;">
+          • Camera access භාවිතා කරන්නේ QR කේත scan කිරීමට පමණි.<br>
+          • ඔබගේ පුද්ගලික තොරතුරු හෝ ඡායාරූප කිසිවක් server එකකට upload නොකරයි.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const fab = document.getElementById('slMenuFab');
+    const overlay = document.getElementById('slMenuOverlay');
+    const closeBtn = document.getElementById('slMenuClose');
+    const tabBtns = overlay.querySelectorAll('.sl-tab-btn');
+    const tabPanes = overlay.querySelectorAll('.sl-tab-pane');
+
+    fab.addEventListener('click', () => overlay.classList.add('open'));
+    closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('open');
+    });
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        tabPanes.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Theme toggle (clicks existing themeToggleBtn if present)
+    document.getElementById('slMenuThemeBtn').addEventListener('click', () => {
+      const existingBtn = document.getElementById('themeToggleBtn');
+      if (existingBtn) {
+        existingBtn.click();
+      } else {
+        document.body.classList.toggle('dark-mode');
+      }
+    });
+
+    // Save vibration preference
+    const vibToggle = document.getElementById('slVibrateToggle');
+    vibToggle.checked = localStorage.getItem('sl_vibrate') !== 'off';
+    vibToggle.addEventListener('change', () => {
+      localStorage.setItem('sl_vibrate', vibToggle.checked ? 'on' : 'off');
+    });
+
+    // Clear cache & reload
+    document.getElementById('slClearCacheBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('slCacheMsg');
+      msg.style.display = 'block';
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch (e) {}
+      setTimeout(() => location.reload(true), 700);
+    });
+
+    // Share App
+    document.getElementById('slShareAppBtn').addEventListener('click', async () => {
+      const shareData = {
+        title: 'SL Lottery QR Checker',
+        text: 'ලංකාවේ ලොතරැයි ප්‍රතිඵල QR කේතයෙන් පහසුවෙන් බලාගන්න!',
+        url: 'https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/'
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (e) {}
+      } else {
+        navigator.clipboard.writeText(shareData.url);
+        alert('App link copied!');
+      }
+    });
+  })();
+</script>
+<!-- ===== End Main Menu Modal ===== -->
 </body>
 </html>
