@@ -1971,16 +1971,16 @@
     "specialColor": "#dc2626"
   },
   {
-    "name": "Super Ball",
-    "provider": "DLB",
-    "draw": "3384",
-    "date": "2026-12-23",
-    "letter": "V",
-    "winning_numbers": "10 20 39 59",
-    "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
+  "name": "Super Ball",
+  "provider": "DLB",
+  "draw": "3384",
+  "date": "2026-12-23",
+  "letter": "V",
+  "winning_numbers": "10 20 39 59",
+  "letterColor": "#111827",
+  "specialNumbers": ["15413"],
+  "specialColor": "#dc2626"
+},
   {
     "name": "Mega Power",
     "provider": "NLB",
