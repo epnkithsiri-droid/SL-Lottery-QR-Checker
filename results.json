@@ -2006,23 +2006,16 @@
     "specialColor": "#dc2626"
   },
   {
-    "name": "NLB Jaya",
-    "provider": "NLB",
-    "draw": "678",
-    "date": "2026-12-23",
-    "letter": "W",
-    "winning_numbers": "2 5 2 5",
-    "special_number": "1 6 7 1 9",
-    "letterColor": "#111827",
-    "specialNumbers": [
-      "1",
-      "6",
-      "7",
-      "1",
-      "9"
-    ],
-    "specialColor": "#dc2626"
-  },
+  "name": "NLB Jaya",
+  "provider": "NLB",
+  "draw": "678",
+  "date": "2026-12-23",
+  "letter": "W",
+  "winning_numbers": "2 5 2 5",
+  "letterColor": "#111827",
+  "specialNumbers": [],
+  "specialColor": "#dc2626"
+},
   {
     "name": "Waasi",
     "provider": "DLB",
