@@ -1746,9 +1746,11 @@
     "letter": "S",
     "winning_numbers": "32 50 55 68",
     "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
+    "specialColor": "#dc2626",
+    "special_number": "4 8 7 4 5",
+"specialNumbers": ["4", "8", "7", "4", "5"],
+"specialLabel": "SPECIAL 2ND CHANCE"
+},
   {
     "name": "Mega Power",
     "provider": "NLB",
