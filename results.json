@@ -1938,27 +1938,28 @@
     "specialColor": "#dc2626"
   },
   {
-    "name": "Handahana",
-    "provider": "NLB",
-    "draw": "1719",
-    "date": "2026-12-23",
-    "winning_numbers": "13 25 26 28",
-    "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
-  {
-    "name": "Shanida",
-    "provider": "DLB",
-    "draw": "5545",
-    "date": "2026-12-23",
-    "letter": "H",
-    "winning_numbers": "15 28 47 61",
-    "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
-  {
+  "name": "Handahana",
+  "provider": "NLB",
+  "draw": "1719",
+  "date": "2026-12-23",
+  "letter": "Aries / මෙිෂ",
+  "winning_numbers": "13 25 26 28",
+  "letterColor": "#111827",
+  "specialNumbers": [],
+  "specialColor": "#dc2626"
+},
+{
+  "name": "Shanida",
+  "provider": "DLB",
+  "draw": "5545",
+  "date": "2026-12-23",
+  "letter": "H",
+  "winning_numbers": "15 28 47 61",
+  "letterColor": "#111827",
+  "specialNumbers": ["62390"],
+  "specialColor": "#dc2626"
+},
+{
     "name": "Mahajana Sampatha",
     "provider": "NLB",
     "draw": "6410",
