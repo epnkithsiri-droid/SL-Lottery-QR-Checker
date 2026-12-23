@@ -1705,17 +1705,18 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-  {
-    "name": "Handahana",
-    "provider": "NLB",
-    "draw": "1718",
-    "date": "2026-12-22",
-    "winning_numbers": "17 19 38 45",
-    "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
-  {
+    {
+  "name": "Handahana",
+  "provider": "NLB",
+  "draw": "1718",
+  "date": "2026-12-22",
+  "zodiac": "Virgo / කන්‍යා",
+  "winning_numbers": "17 19 38 45",
+  "letterColor": "#111827",
+  "specialNumbers": [],
+  "specialColor": "#dc2626"
+},
+   {
   "name": "Shanida",
   "provider": "DLB",
   "draw": "5544",
