@@ -548,48 +548,41 @@
       background: #1e3a8a;
       color: #dbeafe;
     }
-    /* Special Letter Box (e.g., N in Waasi) - Light Mode */
-.letter-box,
-.special-letter,
-.letter-badge {
-  background: #fef3c7 !important;
-  color: #78350f !important;
-  border: 1.5px solid #d97706 !important;
-  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
-}
-
-/* Dark Mode override (matches body.dark-mode) */
-body.dark-mode .letter-box,
-body.dark-mode .special-letter,
-body.dark-mode .letter-badge,
-body.dark .letter-box,
-body.dark .special-letter,
-body.dark .letter-badge {
-  background: linear-gradient(135deg, #78350f, #451a03) !important;
-  color: #fef3c7 !important;
-  border: 1.5px solid #f59e0b !important;
-  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.25);
-}
+    .letter-box,
+    .special-letter,
+    .letter-badge {
+      background: #fef3c7 !important;
+      color: #78350f !important;
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
+    }
+    body.dark-mode .letter-box,
+    body.dark-mode .special-letter,
+    body.dark-mode .letter-badge {
+      background: linear-gradient(135deg, #78350f, #451a03) !important;
+      color: #fef3c7 !important;
+      border: 1.5px solid #f59e0b !important;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.25);
+    }
     .letter-ball {
-  background: #b45309;
-  border-color: #b45309;
-  color: #ffffff;
-}
-
-body.dark-mode .letter-ball {
-  background: #f59e0b;
-  border-color: #f59e0b;
-  color: #111827;
-}
+      background: #b45309;
+      border-color: #b45309;
+      color: #ffffff;
+    }
+    body.dark-mode .letter-ball {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #111827;
+    }
   </style>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QCGX2KJ686');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QCGX2KJ686');
+  </script>
 </head>
 <body>
   <div class="app-wrap">
@@ -990,75 +983,73 @@ body.dark-mode .letter-ball {
     }
 
     function renderWinningBalls(winningStr, specialVal, drawNum, meta = {}) {
-  const raw = String(winningStr || "").trim();
-  if (!raw) return "";
-  const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
-  const isPurple = String(drawNum) === "1206";
+      const raw = String(winningStr || "").trim();
+      if (!raw) return "";
+      const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
+      const isPurple = String(drawNum) === "1206";
 
-  const safeMeta = meta || {};
-  const isKapruka =
-    String(safeMeta.name || "").toLowerCase().includes("kapruka") ||
-    ["2552", "2553", "2554", "2555", "2556", "2557"].includes(String(drawNum).trim());
+      const safeMeta = meta || {};
+      const isKapruka =
+        String(safeMeta.name || "").toLowerCase().includes("kapruka") ||
+        ["2552", "2553", "2554", "2555", "2556", "2557"].includes(String(drawNum).trim());
 
-  const specialNums = Array.isArray(safeMeta.specialNumbers)
-    ? safeMeta.specialNumbers.map(n => String(n).trim().padStart(2, "0")).filter(Boolean)
-    : [];
+      const specialNums = Array.isArray(safeMeta.specialNumbers)
+        ? safeMeta.specialNumbers.map(n => String(n).trim().padStart(2, "0")).filter(Boolean)
+        : [];
       const isSuperBall =
-  String(safeMeta.provider || "").toUpperCase() === "DLB" &&
-  String(safeMeta.name || "").toLowerCase().includes("super ball");
+        String(safeMeta.provider || "").toUpperCase() === "DLB" &&
+        String(safeMeta.name || "").toLowerCase().includes("super ball");
 
-  const specialColor = safeMeta.specialColor || "#e11d48";
-  const rawLetterColor = String(safeMeta.letterColor || "").trim().toLowerCase();
-const isDarkMode = document.body.classList.contains("dark-mode");
-const effectiveLetterColor =
-  !rawLetterColor || rawLetterColor === "#111827" || rawLetterColor === "#000000"
-    ? (isDarkMode ? "#f59e0b" : "#b45309")
-    : safeMeta.letterColor;
+      const specialColor = safeMeta.specialColor || "#e11d48";
+      const rawLetterColor = String(safeMeta.letterColor || "").trim().toLowerCase();
+      const isDarkMode = document.body.classList.contains("dark-mode");
+      const effectiveLetterColor =
+        !rawLetterColor || rawLetterColor === "#111827" || rawLetterColor === "#000000"
+          ? (isDarkMode ? "#f59e0b" : "#b45309")
+          : safeMeta.letterColor;
 
-const letterStyle = effectiveLetterColor
-  ? ` style="background:${escapeHtml(effectiveLetterColor)};border-color:${escapeHtml(effectiveLetterColor)};color:#fff;"`
-  : "";
+      const letterStyle = effectiveLetterColor
+        ? ` style="background:${escapeHtml(effectiveLetterColor)};border-color:${escapeHtml(effectiveLetterColor)};color:#fff;"`
+        : "";
 
+      let html = `<div class="balls-row">`;
+      const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
+      if (letter) {
+        html += `<span class="letter-ball"${letterStyle}>${escapeHtml(letter)}</span>`;
+      }
 
-  let html = `<div class="balls-row">`;
-  const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
-  if (letter) {
-    html += `<span class="letter-ball"${letterStyle}>${escapeHtml(letter)}</span>`;
-  }
+      const firstTok = String(tokens[0] || "").trim();
+      const loopTokens =
+        letter && /^[A-Za-z]+$/.test(firstTok) && firstTok.toUpperCase() === letter.toUpperCase()
+          ? tokens.slice(1)
+          : tokens;
 
-  const firstTok = String(tokens[0] || "").trim();
-  const loopTokens =
-    letter && /^[A-Za-z]+$/.test(firstTok) && firstTok.toUpperCase() === letter.toUpperCase()
-      ? tokens.slice(1)
-      : tokens;
+      loopTokens.forEach((tok, idx) => {
+        const isLast = idx === loopTokens.length - 1;
+        const cleanTok = String(tok).trim();
+        const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
+        const isSpecialMatch = !isSuperBall && (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
 
-  loopTokens.forEach((tok, idx) => {
-    const isLast = idx === loopTokens.length - 1;
-    const cleanTok = String(tok).trim();
-    const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
-    const isSpecialMatch = !isSuperBall && (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
+        if (/^[A-Za-z]+$/.test(cleanTok)) {
+          html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
+        } else if (isKapruka && isLast) {
+          html += `<span class="num-ball kapruka-last" style="background:#fda4af;border-color:#111827;color:#111827;">${escapeHtml(paddedTok)}</span>`;
+        } else if (isSpecialMatch && !isKapruka) {
+          html += `<span class="num-ball" style="background:${escapeHtml(specialColor)};border-color:#9f1239;color:#ffffff;box-shadow:0 0 0 3px rgba(225,29,72,0.22);">${escapeHtml(cleanTok)}</span>`;
+        } else {
+          html += `<span class="num-ball ${isPurple ? "purple" : ""}">${escapeHtml(cleanTok)}</span>`;
+        }
+      });
 
- if (/^[A-Za-z]+$/.test(cleanTok)) {
-      html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
-    } else if (isKapruka && isLast) {
-      html += `<span class="num-ball kapruka-last" style="background:#fda4af;border-color:#111827;color:#111827;">${escapeHtml(paddedTok)}</span>`;
-    } else if (isSpecialMatch && !isKapruka) {
-      html += `<span class="num-ball" style="background:${escapeHtml(specialColor)};border-color:#9f1239;color:#ffffff;box-shadow:0 0 0 3px rgba(225,29,72,0.22);">${escapeHtml(cleanTok)}</span>`;
-    } else {
-      html += `<span class="num-ball ${isPurple ? "purple" : ""}">${escapeHtml(cleanTok)}</span>`;
+      const cleanSpecialVal = String(specialVal || "").trim();
+      const isFiveDigitSpecial = /^\d(?:\s*\d){4}$/.test(cleanSpecialVal);
+      if (isFiveDigitSpecial) {
+        html += `<button type="button" class="special-btn" onclick="toggleSpecialPanel()">SPECIAL<br>DRAW</button>`;
+      }
+
+      html += `</div>`;
+      return html;
     }
-  });
-
-  // 5-digit Special Draw (Lucky/2nd Chance) ඇති විට පමණක් button එක පෙන්වන්න
-  const cleanSpecialVal = String(specialVal || "").trim();
-  const isFiveDigitSpecial = /^\d(?:\s*\d){4}$/.test(cleanSpecialVal);
-  if (isFiveDigitSpecial) {
-    html += `<button type="button" class="special-btn" onclick="toggleSpecialPanel()">SPECIAL<br>DRAW</button>`;
-  }
-
-  html += `</div>`;
-  return html;
-}
 
     function renderSpecialNumberBox(specialStr, drawNum) {
       if (!specialStr || !String(specialStr).trim()) return "";
@@ -1079,38 +1070,38 @@ const letterStyle = effectiveLetterColor
     }
 
     function renderPromotionalBoxes(item) {
-  const list = Array.isArray(item?.promotionalNumbers)
-    ? item.promotionalNumbers
-    : [];
+      const list = Array.isArray(item?.promotionalNumbers)
+        ? item.promotionalNumbers
+        : [];
 
-  const p1 = String(list[0] || item?.promotional_no_1 || item?.promo1 || "").trim();
-  const p2 = String(list[1] || item?.promotional_no_2 || item?.promo2 || "").trim();
-  if (!p1 && !p2) return "";
+      const p1 = String(list[0] || item?.promotional_no_1 || item?.promo1 || "").trim();
+      const p2 = String(list[1] || item?.promotional_no_2 || item?.promo2 || "").trim();
+      if (!p1 && !p2) return "";
 
-  const makeBox = (label, val, extraClass = "") => {
-    if (!val) return "";
-    const tokens = String(val).trim().split(/\s+/).filter(Boolean);
-    return `
-      <div class="promo-box ${extraClass}">
-        <div class="promo-title">${label}</div>
-        <div class="promo-digits">
-          ${tokens.map((t) => `<span class="promo-digit">${t}</span>`).join("")}
-        </div>
-      </div>
-    `;
-  };
+      const makeBox = (label, val, extraClass = "") => {
+        if (!val) return "";
+        const tokens = String(val).trim().split(/\s+/).filter(Boolean);
+        return `
+          <div class="promo-box ${extraClass}">
+            <div class="promo-title">${escapeHtml(label)}</div>
+            <div class="promo-digits">
+              ${tokens.map((t) => `<span class="promo-digit">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      };
 
-  return (
-    makeBox("Promotional No. 1", p1, "promo-1") +
-    makeBox("Promotional No. 2", p2, "promo-2")
-  );
-}
-
+      return (
+        makeBox("Promotional No. 1", p1, "promo-1") +
+        makeBox("Promotional No. 2", p2, "promo-2")
+      );
+    }
 
     function toggleSpecialPanel() {
       const panel = document.getElementById("special-panel");
       if (!panel) return;
-      panel.style.display = panel.style.display === "none" ? "block" : "none";
+      const isHidden = !panel.style.display || panel.style.display === "none";
+      panel.style.display = isHidden ? "block" : "none";
     }
 
     function addToHistory(drawNum, label) {
@@ -1201,17 +1192,20 @@ const letterStyle = effectiveLetterColor
           : "";
 
         const meta = {
+          name: matchedItem.name,
+          provider: provider,
           letter: hasZodiac ? "" : matchedItem.letter,
           letterColor: matchedItem.letterColor,
           specialNumbers: matchedItem.specialNumbers,
-          specialColor: matchedItem.specialColor
+          specialColor: matchedItem.specialColor,
+          specialLabel: matchedItem.specialLabel
         };
 
         lastShareText = `${matchedItem.name} (Draw ${matchedItem.draw} | ${matchedItem.date}) - ${matchedItem.winning_numbers || ""}`;
 
         resultDiv.innerHTML = `
           <div class="ticket-card-title">${escapeHtml(matchedItem.name)}</div>
-          <div class="ticket-meta">දිනුම් අදින අංකය - ${escapeHtml(matchedItem.draw)} | ${escapeHtml(matchedItem.date)}</div>
+          <div class="ticket-meta">Draw No: <b>${escapeHtml(matchedItem.draw)}</b> | Date: <b>${escapeHtml(matchedItem.date || "-")}</b></div>
           ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
           ${zodiacHtml}
           ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, meta)}
@@ -1221,19 +1215,15 @@ const letterStyle = effectiveLetterColor
             <button type="button" class="btn-soft" onclick="shareResult()">ප්‍රතිඵලය Share කරන්න</button>
             <button type="button" class="btn-soft" onclick="copyResultText()">Copy</button>
           </div>
-          <div class="card-footer-tag">තහවුරු කළ ප්‍රතිඵල</div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
         addToHistory(matchedItem.draw, matchedItem.name);
       } else {
-        const dayName = getSinhalaDayName(details.drawDate);
-        lastShareText = `${details.lotteryName} (Draw ${details.drawNumber}) - results.json හි තවම නැත.`;
+        lastShareText = `Draw ${details.drawNumber} - ප්‍රතිඵල හමු නොවීය`;
         resultDiv.innerHTML = `
           <div class="ticket-card-title">${escapeHtml(details.lotteryName)}</div>
-          <div class="ticket-meta">දිනුම් අදින අංකය - ${escapeHtml(details.drawNumber)}${details.drawDate ? ` | ${escapeHtml(details.drawDate)}` : ""}</div>
-          ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
-          <div class="info-box" style="border-left-color:#d97706;">
-            මෙම Draw Number එකට අදාළ ප්‍රතිඵල තවම <code>results.json</code> හි ඇතුළත් කර නැත.
+          <div class="info-box" style="border-left-color:#dc2626;">
+            <b>Draw ${escapeHtml(details.drawNumber)}</b> සඳහා ප්‍රතිඵල <code>results.json</code> තුළ හමු නොවීය.
           </div>
           <div class="action-row">
             <button type="button" class="btn-soft" onclick="shareResult()">ප්‍රතිඵලය Share කරන්න</button>
@@ -1241,7 +1231,6 @@ const letterStyle = effectiveLetterColor
           </div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
-        addToHistory(details.drawNumber, details.lotteryName);
       }
     }
 
@@ -1343,15 +1332,14 @@ const letterStyle = effectiveLetterColor
     <a href="./legal.html">Privacy Policy &amp; Terms (සිංහල / EN / தமிழ்)</a>
   </footer>
   <script>
-  window.addEventListener('appinstalled', () => {
-    if (typeof gtag === 'function') {
-      gtag('event', 'pwa_installed', {
-        app_name: 'SL-Lottery-QR-Checker',
-        method: 'browser_install'
-      });
-    }
-  });
-</script>
-
+    window.addEventListener('appinstalled', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'pwa_installed', {
+          app_name: 'SL-Lottery-QR-Checker',
+          method: 'browser_install'
+        });
+      }
+    });
+  </script>
 </body>
 </html>
