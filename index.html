@@ -1467,8 +1467,7 @@ const promoBoxes = [...resultDiv.querySelectorAll(".promo-box, [class*='promo']"
       .filter((el) => el.children.length === 0)
       .map((el) => el.textContent.trim())
       .filter((t) => /^\d+$/.test(t));
-    const uniqueDigits = [...new Set(digits)];
-    return uniqueDigits.length ? { label, digits: uniqueDigits } : null;
+   return digits.length ? { label, digits } : null;
   })
   .filter(Boolean);
 
