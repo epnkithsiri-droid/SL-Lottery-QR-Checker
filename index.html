@@ -1003,6 +1003,60 @@ for (const b of balls) {
     ctx.fillText(data.specialNumbers.join("  "), 540, 895);
   }
 
+      // Promotional number boxes (Suba-dawusak etc.)
+const rawPromos = Array.isArray(data.promos) ? data.promos : [];
+const seenLabels = new Set();
+const promos = rawPromos.filter((p) => {
+  if (!p || !Array.isArray(p.digits) || p.digits.length === 0) return false;
+  const key = String(p.label || "").trim().toLowerCase();
+  if (key && seenLabels.has(key)) return false;
+  if (key) seenLabels.add(key);
+  return true;
+}).slice(0, 2);
+
+let promoY = 590;
+
+for (let i = 0; i < promos.length; i++) {
+  const p = promos[i];
+  const boxX = 140;
+  const boxW = 800;
+  const boxH = 175;
+
+  ctx.save();
+  ctx.fillStyle = i === 0 ? "#f8fafc" : "#fef2f2";
+  ctx.beginPath();
+  ctx.roundRect(boxX, promoY, boxW, boxH, 24);
+  ctx.fill();
+
+  ctx.fillStyle = i === 0 ? "#0284c7" : "#dc2626";
+  ctx.font = "bold 30px sans-serif";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillText(p.label || `Promotional No. ${i + 1}`, boxX + 36, promoY + 22);
+
+  const dSize = 72;
+  const dGap = 18;
+  const totalDigitsW = p.digits.length * dSize + Math.max(0, p.digits.length - 1) * dGap;
+  let dx = 1080 / 2 - totalDigitsW / 2;
+  const dy = promoY + 74;
+
+  for (const d of p.digits) {
+    ctx.fillStyle = i === 0 ? "#0284c7" : "#dc2626";
+    ctx.beginPath();
+    ctx.roundRect(dx, dy, dSize, dSize, 14);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 38px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(d), dx + dSize / 2, dy + dSize / 2 + 2);
+    dx += dSize + dGap;
+  }
+  ctx.restore();
+
+  promoY += boxH + 28;
+}
   // Footer URL
   ctx.fillStyle = "#9ca3af";
   ctx.font = "28px sans-serif";
