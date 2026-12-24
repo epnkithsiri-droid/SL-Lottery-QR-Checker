@@ -1325,6 +1325,14 @@ async function shareResult() {
           </div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
+        window.currentResult = {
+  name: matchedItem.name,
+  draw: matchedItem.draw,
+  date: matchedItem.date,
+  letter: hasZodiac ? "" : matchedItem.letter,
+  numbers: Array.isArray(matchedItem.winning_numbers) ? matchedItem.winning_numbers : [],
+  specialNumbers: Array.isArray(matchedItem.specialNumbers) ? matchedItem.specialNumbers : [],
+};
         addToHistory(matchedItem.draw, matchedItem.name);
       } else {
         lastShareText = `Draw ${details.drawNumber} - ප්‍රතිඵල හමු නොවීය`;
