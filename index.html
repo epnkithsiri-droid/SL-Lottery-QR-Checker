@@ -900,13 +900,13 @@
   ctx.fillText(`Draw No: ${data.draw || ""} | Date: ${data.date || ""}`, 540, 280);
 
   // Letter + Winning numbers
- const rawNums = Array.isArray(data.numbers)
-  ? data.numbers
-  : Array.isArray(data.winning_numbers)
-  ? data.winning_numbers
-  : Array.isArray(data.winningNumbers)
-  ? data.winningNumbers
-  : [];
+const rawSource =
+  data.numbers ?? data.winning_numbers ?? data.winningNumbers ?? [];
+const rawNums = Array.isArray(rawSource)
+  ? rawSource
+  : String(rawSource)
+      .split(/[\s,]+/)
+      .filter(Boolean);
 
 const balls = [
   ...(data.letter ? [{ val: String(data.letter), bg: "#f59e0b", fg: "#111827" }] : []),
