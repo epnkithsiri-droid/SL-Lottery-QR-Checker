@@ -1849,18 +1849,18 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-    {
-      "name": "Ada Sampatha",
-      "provider": "NLB",
-      "draw": "985",
-      "date": "2026-12-23",
-      "letter": "A",
-      "winning_numbers": "3 0 | 8 3 0 | 6 8 3 0",
-      "letterColor": "#111827",
-      "specialNumbers": [],
-      "specialColor": "#dc2626"
-    },
- {
+  {
+    "name": "Ada Sampatha",
+    "provider": "NLB",
+    "draw": "985",
+    "date": "2026-12-23",
+    "letter": "A",
+    "winning_numbers": "3 0 | 8 3 0 | 6 8 3 0",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
     "name": "Jaya Sampatha",
     "provider": "DLB",
     "draw": "592",
@@ -1883,17 +1883,19 @@
     "specialColor": "#dc2626"
   },
   {
-  "name": "Kapruka",
-  "provider": "DLB",
-  "draw": "2560",
-  "date": "2026-12-23",
-  "letter": "S",
-  "winning_numbers": "16 27 44 65",
-  "letterColor": "#111827",
-  "specialNumbers": ["01"],
-  "specialColor": "#dc2626"
-},
-{
+    "name": "Kapruka",
+    "provider": "DLB",
+    "draw": "2560",
+    "date": "2026-12-23",
+    "letter": "S",
+    "winning_numbers": "16 27 44 65",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "01"
+    ],
+    "specialColor": "#dc2626"
+  },
+  {
     "name": "Dhana Nidhanaya",
     "provider": "NLB",
     "draw": "2440",
@@ -1937,28 +1939,30 @@
     "specialColor": "#dc2626"
   },
   {
-  "name": "Handahana",
-  "provider": "NLB",
-  "draw": "1719",
-  "date": "2026-12-23",
-  "letter": "Aries / මෙිෂ",
-  "winning_numbers": "13 25 26 28",
-  "letterColor": "#111827",
-  "specialNumbers": [],
-  "specialColor": "#dc2626"
-},
-{
-  "name": "Shanida",
-  "provider": "DLB",
-  "draw": "5545",
-  "date": "2026-12-23",
-  "letter": "H",
-  "winning_numbers": "15 28 47 61",
-  "letterColor": "#111827",
-  "specialNumbers": ["62390"],
-  "specialColor": "#dc2626"
-},
-{
+    "name": "Handahana",
+    "provider": "NLB",
+    "draw": "1719",
+    "date": "2026-12-23",
+    "letter": "Aries / මෙිෂ",
+    "winning_numbers": "13 25 26 28",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Shanida",
+    "provider": "DLB",
+    "draw": "5545",
+    "date": "2026-12-23",
+    "letter": "H",
+    "winning_numbers": "15 28 47 61",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "62390"
+    ],
+    "specialColor": "#dc2626"
+  },
+  {
     "name": "Mahajana Sampatha",
     "provider": "NLB",
     "draw": "6410",
@@ -1970,16 +1974,18 @@
     "specialColor": "#dc2626"
   },
   {
-  "name": "Super Ball",
-  "provider": "DLB",
-  "draw": "3384",
-  "date": "2026-12-23",
-  "letter": "V",
-  "winning_numbers": "10 20 39 59",
-  "letterColor": "#111827",
-  "specialNumbers": ["15413"],
-  "specialColor": "#dc2626"
-},
+    "name": "Super Ball",
+    "provider": "DLB",
+    "draw": "3384",
+    "date": "2026-12-23",
+    "letter": "V",
+    "winning_numbers": "10 20 39 59",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "15413"
+    ],
+    "specialColor": "#dc2626"
+  },
   {
     "name": "Mega Power",
     "provider": "NLB",
@@ -2006,16 +2012,16 @@
     "specialColor": "#dc2626"
   },
   {
-  "name": "NLB Jaya",
-  "provider": "NLB",
-  "draw": "678",
-  "date": "2026-12-23",
-  "letter": "W",
-  "winning_numbers": "2 5 2 5",
-  "letterColor": "#111827",
-  "specialNumbers": [],
-  "specialColor": "#dc2626"
-},
+    "name": "NLB Jaya",
+    "provider": "NLB",
+    "draw": "678",
+    "date": "2026-12-23",
+    "letter": "W",
+    "winning_numbers": "2 5 2 5",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
   {
     "name": "Waasi",
     "provider": "DLB",
@@ -2040,6 +2046,211 @@
     "promotionalNumbers": [
       "2 4 0 2",
       "4 0 2"
+    ],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ada Kotipathi",
+    "provider": "DLB",
+    "draw": "3211",
+    "date": "2026-12-24",
+    "letter": "N",
+    "winning_numbers": "16 22 34 59",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ada Sampatha",
+    "provider": "NLB",
+    "draw": "986",
+    "date": "2026-12-24",
+    "winning_numbers": "3 0 9 3 0 9",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Jaya Sampatha",
+    "provider": "DLB",
+    "draw": "593",
+    "date": "2026-12-24",
+    "letter": "N",
+    "winning_numbers": "6 1 3 4",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Ayubo",
+    "provider": "NLB",
+    "draw": "74",
+    "date": "2026-12-24",
+    "letter": "X",
+    "winning_numbers": "5 2 4 3",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Kapruka",
+    "provider": "DLB",
+    "draw": "2561",
+    "date": "2026-12-24",
+    "letter": "R",
+    "winning_numbers": "41 52 61 68",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "23"
+    ],
+    "specialColor": "#fb7185"
+  },
+  {
+    "name": "Dhana Nidhanaya",
+    "provider": "NLB",
+    "draw": "2441",
+    "date": "2026-12-24",
+    "letter": "P",
+    "winning_numbers": "23 41 67 77",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Lagna Wasana",
+    "provider": "DLB",
+    "draw": "5097",
+    "date": "2026-12-24",
+    "zodiac": "Pisces / මීන",
+    "winning_numbers": "06 51 54 57",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Govisetha",
+    "provider": "NLB",
+    "draw": "4653",
+    "date": "2026-12-24",
+    "letter": "G",
+    "winning_numbers": "23 34 36 72",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Sasiri",
+    "provider": "DLB",
+    "draw": "1215",
+    "date": "2026-12-24",
+    "winning_numbers": "14 27 28",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Handahana",
+    "provider": "NLB",
+    "draw": "1720",
+    "date": "2026-12-24",
+    "winning_numbers": "06 22 31 40",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Shanida",
+    "provider": "DLB",
+    "draw": "5546",
+    "date": "2026-12-24",
+    "letter": "W",
+    "winning_numbers": "09 15 30 44",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Mahajana Sampatha",
+    "provider": "NLB",
+    "draw": "6411",
+    "date": "2026-12-24",
+    "letter": "N",
+    "winning_numbers": "1 8 9 9 3 0",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Super Ball",
+    "provider": "DLB",
+    "draw": "3385",
+    "date": "2026-12-24",
+    "letter": "C",
+    "winning_numbers": "06 13 69 70",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Mega Power",
+    "provider": "NLB",
+    "draw": "2759",
+    "date": "2026-12-24",
+    "letter": "H",
+    "winning_numbers": "19 13 17 55 73",
+    "special_number": "19",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "19"
+    ],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Supiri Dhana Sampatha",
+    "provider": "DLB",
+    "draw": "1119",
+    "date": "2026-12-24",
+    "letter": "N",
+    "winning_numbers": "8 4 6 1 3 4",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "NLB Jaya",
+    "provider": "NLB",
+    "draw": "679",
+    "date": "2026-12-24",
+    "letter": "K",
+    "winning_numbers": "7 3 1 8",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Waasi",
+    "provider": "DLB",
+    "draw": "85",
+    "date": "2026-12-24",
+    "letter": "F",
+    "winning_numbers": "33 78 03",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "03"
+    ],
+    "specialColor": "#dc2626"
+  },
+  {
+    "name": "Suba-dawusak",
+    "provider": "NLB",
+    "draw": "527",
+    "date": "2026-12-24",
+    "winning_numbers": "20 41 47",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "promotionalNumbers": [
+      "4 7 3 3",
+      "7 3 3"
     ],
     "specialColor": "#dc2626"
   }
