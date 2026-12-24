@@ -1654,20 +1654,20 @@ function toggleSecondChanceBox() {
     window.addEventListener("DOMContentLoaded", () => {
       try {
         const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-        applyTheme(savedTheme);
-        const savedHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-        if (Array.isArray(savedHistory)) {
-          searchHistory = savedHistory;
-          renderHistory();
-        }
-      } catch (_) {}
-      updateNetworkBadge();
-      syncClearBtn();
-      updateLiveClock();
-      setInterval(updateLiveClock, 1000);
+       applyTheme(savedTheme);
+    const savedHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    if (Array.isArray(savedHistory)) {
+      searchHistory = savedHistory;
+      renderHistory();
+    }
+  } catch (_) {}
+  updateNetworkBadge();
+  syncClearBtn();
+  updateLiveClock();
+  setInterval(updateLiveClock, 1000);
 
-      const input = document.getElementById("manualInput");
-     if (input) {
+  const input = document.getElementById("manualInput");
+  if (input) {
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -1691,7 +1691,6 @@ function toggleSecondChanceBox() {
       }
     });
   </script>
-<!-- ===== Main Menu / Dropdown Popover ===== -->
 <style>
   /* Top-Left Menu Button */
   #slMenuFab {
