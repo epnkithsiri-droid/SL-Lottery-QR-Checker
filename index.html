@@ -1404,18 +1404,34 @@ const parsedNumbers = Array.isArray(rawNumsCandidate)
   : String(rawNumsCandidate || '')
       .split(/[\s,]+/)
       .filter((x) => /^\d+$/.test(x));
+const promoBoxes = [...resultDiv.querySelectorAll(".promo-box, [class*='promo']")]
+  .map((box) => {
+    const label =
+      box.querySelector("[class*='label'], [class*='title'], b, strong")?.textContent?.trim() ||
+      "Promotional";
+    const digits = [...box.querySelectorAll("[class*='digit'], .ball, .num, span, div")]
+      .filter((el) => el.children.length === 0)
+      .map((el) => el.textContent.trim())
+      .filter((t) => /^\d+$/.test(t));
+    const uniqueDigits = [...new Set(digits)];
+    return uniqueDigits.length ? { label, digits: uniqueDigits } : null;
+  })
+  .filter(Boolean);
 
+const domZodiac =
+  resultDiv.querySelector(".zodiac, [class*='zodiac'], .balls-row .zodiac-pill")?.textContent?.trim() || "";
 window.currentResult = {
   name: matchedItem.name,
   draw: matchedItem.draw,
   date: matchedItem.date,
-  letter: hasZodiac ? '' : matchedItem.letter,
+ letter: hasZodiac ? (matchedItem.zodiac || matchedItem.letter || domZodiac) : matchedItem.letter,
   numbers: parsedNumbers.length ? parsedNumbers : domNumbers,
   specialNumbers: Array.isArray(matchedItem.specialNumbers)
     ? matchedItem.specialNumbers
     : Array.isArray(matchedItem.special_numbers)
     ? matchedItem.special_numbers
     : [],
+  promos: promoBoxes,
 };
        
         addToHistory(matchedItem.draw, matchedItem.name);
