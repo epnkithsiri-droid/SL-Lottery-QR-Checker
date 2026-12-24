@@ -900,11 +900,21 @@
   ctx.fillText(`Draw No: ${data.draw || ""} | Date: ${data.date || ""}`, 540, 280);
 
   // Letter + Winning numbers
-  const balls = [
-    { val: data.letter, bg: "#f59e0b", fg: "#111827" },
-    ...(data.numbers || []).map((n) => ({ val: n, bg: "#0284c7", fg: "#ffffff" })),
-  ].filter((b) => b.val);
+ const rawNums = Array.isArray(data.numbers)
+  ? data.numbers
+  : Array.isArray(data.winning_numbers)
+  ? data.winning_numbers
+  : Array.isArray(data.winningNumbers)
+  ? data.winningNumbers
+  : [];
 
+const balls = [
+  ...(data.letter ? [{ val: String(data.letter), bg: "#f59e0b", fg: "#111827" }] : []),
+  ...rawNums
+    .map((n) => (typeof n === "object" && n !== null ? (n.value ?? n.number ?? n.val ?? "") : n))
+    .filter((v) => v !== "" && v !== null && v !== undefined)
+    .map((v) => ({ val: String(v), bg: "#0284c7", fg: "#ffffff" })),
+];
   const radius = 58;
   const gap = 24;
   const totalW = balls.length * radius * 2 + (balls.length - 1) * gap;
