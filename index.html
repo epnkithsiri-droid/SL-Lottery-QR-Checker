@@ -1330,9 +1330,19 @@ async function shareResult() {
   draw: matchedItem.draw,
   date: matchedItem.date,
   letter: hasZodiac ? "" : matchedItem.letter,
-  numbers: Array.isArray(matchedItem.winning_numbers) ? matchedItem.winning_numbers : [],
-  specialNumbers: Array.isArray(matchedItem.specialNumbers) ? matchedItem.specialNumbers : [],
-};
+ numbers: Array.isArray(matchedItem.winning_numbers)
+    ? matchedItem.winning_numbers
+    : Array.isArray(matchedItem.numbers)
+    ? matchedItem.numbers
+    : Array.isArray(matchedItem.winningNumbers)
+    ? matchedItem.winningNumbers
+    : [],
+  specialNumbers: Array.isArray(matchedItem.specialNumbers)
+    ? matchedItem.specialNumbers
+    : Array.isArray(matchedItem.special_numbers)
+    ? matchedItem.special_numbers
+    : [],
+ };
         addToHistory(matchedItem.draw, matchedItem.name);
       } else {
         lastShareText = `Draw ${details.drawNumber} - ප්‍රතිඵල හමු නොවීය`;
