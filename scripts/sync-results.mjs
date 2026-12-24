@@ -674,8 +674,16 @@ async function syncMain() {
   }
 
   appendStepSummary(report, incoming, addedCount, updatedCount);
+  let manualUpdatedCount = 0;
+for (const item of existing) {
+  const before = JSON.stringify(item.secondChance || null);
+  applyManualSecondChance(item);
+  const after = JSON.stringify(item.secondChance || null);
+  if (before !== after) manualUpdatedCount += 1;
+}
+  
 
-  if (addedCount > 0 || updatedCount > 0) {
+ if (addedCount > 0 || updatedCount > 0 || manualUpdatedCount > 0) {
     fs.writeFileSync(RESULTS_PATH, JSON.stringify(existing, null, 2) + "\n", "utf8");
     console.log(`Added ${addedCount} new draw entries, updated ${updatedCount} existing entries.`);
   } else {
