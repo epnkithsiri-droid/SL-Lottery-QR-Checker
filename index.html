@@ -873,6 +873,94 @@
       renderHistory();
       showToast("History මකා දැමුණා");
     }
+    async function buildResultCardPngFile(data) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext("2d");
+
+  // Background
+  ctx.fillStyle = "#0b1220";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Card container
+  ctx.fillStyle = "#26171d";
+  ctx.beginPath();
+  ctx.roundRect(60, 90, 960, 1140, 36);
+  ctx.fill();
+
+  // Title & meta
+  ctx.fillStyle = "#f97316";
+  ctx.font = "bold 68px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(data.name || "Lottery Result", 540, 210);
+
+  ctx.fillStyle = "#e5e7eb";
+  ctx.font = "34px sans-serif";
+  ctx.fillText(`Draw No: ${data.draw || ""} | Date: ${data.date || ""}`, 540, 280);
+
+  // Letter + Winning numbers
+  const balls = [
+    { val: data.letter, bg: "#f59e0b", fg: "#111827" },
+    ...(data.numbers || []).map((n) => ({ val: n, bg: "#0284c7", fg: "#ffffff" })),
+  ].filter((b) => b.val);
+
+  const radius = 58;
+  const gap = 24;
+  const totalW = balls.length * radius * 2 + (balls.length - 1) * gap;
+  let startX = (1080 - totalW) / 2 + radius;
+  const ballY = 430;
+
+  for (const b of balls) {
+    ctx.fillStyle = b.bg;
+    ctx.beginPath();
+    ctx.arc(startX, ballY, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = b.fg;
+    ctx.font = "bold 46px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(b.val), startX, ballY + 2);
+    startX += radius * 2 + gap;
+  }
+
+  // Special number box (if any)
+  if (Array.isArray(data.specialNumbers) && data.specialNumbers.length) {
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.roundRect(410, 565, 260, 105, 52);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 30px sans-serif";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("SPECIAL DRAW", 540, 628);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.roundRect(140, 715, 800, 240, 28);
+    ctx.fill();
+
+    ctx.fillStyle = "#111827";
+    ctx.font = "bold 36px sans-serif";
+    ctx.fillText("රු. 50,000/- සඳහා විශේෂ අංකය", 540, 785);
+
+    ctx.font = "bold 76px monospace";
+    ctx.fillText(data.specialNumbers.join("  "), 540, 895);
+  }
+
+  // Footer URL
+  ctx.fillStyle = "#9ca3af";
+  ctx.font = "28px sans-serif";
+  ctx.fillText("epnkithsiri-droid.github.io/SL-Lottery-QR-Checker", 540, 1150);
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return new File([blob], `${(data.name || "result").replace(/\s+/g, "-")}-${data.draw || "card"}.png`, {
+    type: "image/png",
+  });
+}
+
     function buildSharePayload() {
   const url = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
   const resultDiv = document.getElementById("result") || document.querySelector(".result-card");
@@ -899,8 +987,21 @@ async function copyResultText() {
 
 async function shareResult() {
   const fullText = buildSharePayload();
+  const data = window.currentResult || null;
+
   if (navigator.share) {
     try {
+      if (data && navigator.canShare) {
+        const file = await buildResultCardPngFile(data);
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
+            text: fullText,
+            files: [file],
+          });
+          return;
+        }
+      }
       await navigator.share({
         title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
         text: fullText,
@@ -913,8 +1014,7 @@ async function shareResult() {
   await copyResultText();
 }
 
-
-    async function installPWA() {
+ async function installPWA() {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
       try {
