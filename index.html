@@ -1067,6 +1067,7 @@ const secondChance =
   data?.second_chance ||
   window.currentResult?.secondChance ||
   window.currentResult?.second_chance ||
+  window.lastMatchedSecondChance ||
   null;
 const scDigits = Array.isArray(secondChance?.digits)
   ? secondChance.digits.map((d) => String(d ?? "").trim()).filter(Boolean)
