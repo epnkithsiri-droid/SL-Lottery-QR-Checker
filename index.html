@@ -1335,24 +1335,46 @@ async function shareResult() {
           </div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
-        window.currentResult = {
+        const ballsRowText = (
+  resultDiv.querySelector('.balls-row')?.innerText || ''
+)
+  .split(/special/i)[0]
+  .trim();
+
+const domNumbers = ballsRowText
+  .split(/\s+/)
+  .filter((t) => /^\d+$/.test(t));
+
+const rawNumsCandidate =
+  (Array.isArray(matchedItem.winning_numbers) && matchedItem.winning_numbers.length ? matchedItem.winning_numbers : null) ??
+  (Array.isArray(matchedItem.numbers) && matchedItem.numbers.length ? matchedItem.numbers : null) ??
+  (Array.isArray(matchedItem.winningNumbers) && matchedItem.winningNumbers.length ? matchedItem.winningNumbers : null) ??
+  (Array.isArray(matchedItem.balls) && matchedItem.balls.length ? matchedItem.balls : null) ??
+  matchedItem.winning_numbers ??
+  matchedItem.numbers ??
+  matchedItem.winningNumbers ??
+  matchedItem.balls ??
+  [];
+
+const parsedNumbers = Array.isArray(rawNumsCandidate)
+  ? rawNumsCandidate
+  : String(rawNumsCandidate || '')
+      .split(/[\s,]+/)
+      .filter((x) => /^\d+$/.test(x));
+
+window.currentResult = {
   name: matchedItem.name,
   draw: matchedItem.draw,
   date: matchedItem.date,
-  letter: hasZodiac ? "" : matchedItem.letter,
- numbers: Array.isArray(matchedItem.winning_numbers)
-    ? matchedItem.winning_numbers
-    : Array.isArray(matchedItem.numbers)
-    ? matchedItem.numbers
-    : Array.isArray(matchedItem.winningNumbers)
-    ? matchedItem.winningNumbers
-    : [],
+  letter: hasZodiac ? '' : matchedItem.letter,
+  numbers: parsedNumbers.length ? parsedNumbers : domNumbers,
   specialNumbers: Array.isArray(matchedItem.specialNumbers)
     ? matchedItem.specialNumbers
     : Array.isArray(matchedItem.special_numbers)
     ? matchedItem.special_numbers
     : [],
- };
+};
+       
         addToHistory(matchedItem.draw, matchedItem.name);
       } else {
         lastShareText = `Draw ${details.drawNumber} - ප්‍රතිඵල හමු නොවීය`;
