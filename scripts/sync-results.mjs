@@ -2,6 +2,19 @@ import fs from "node:fs";
 import path from "node:path";
 
 const RESULTS_PATH = path.resolve("results.json");
+const MANUAL_SECOND_CHANCE_PATH = path.resolve("data/manual-second-chance.json");
+function loadManualSecondChance() {
+  try {
+    if (!fs.existsSync(MANUAL_SECOND_CHANCE_PATH)) return {};
+    const raw = JSON.parse(fs.readFileSync(MANUAL_SECOND_CHANCE_PATH, "utf8"));
+    return raw && typeof raw === "object" ? raw : {};
+  } catch (err) {
+    console.warn("MANUAL_SECOND_CHANCE_LOAD_ERROR:", err?.message || String(err));
+    return {};
+  }
+}
+
+const manualSecondChance = loadManualSecondChance();
 const SOURCE_URLS = [
   "https://lotteryresults.lk/dlb-lottery-results/",
   "https://lotteryresults.lk/nlb-lottery-results/",
@@ -44,6 +57,22 @@ const KNOWN_PROVIDERS = {
   "ayubo": { name: "Ayubo", provider: "NLB" },
   "lucky-7": { name: "Lucky 7", provider: "NLB" },
 };
+function applyManualSecondChance(entry) {
+  if (!entry || !manualSecondChance) return entry;
+  const keys = [
+    `${entry.name}|${entry.draw}|${entry.date}`,
+    `${entry.name}|${entry.draw}`,
+  ];
+  const matched = keys.map((k) => manualSecondChance[k]).find((v) => v && Array.isArray(v.digits) && v.digits.length);
+  if (!matched) return entry;
+
+  const digits = matched.digits.map((d) => String(d).trim()).filter(Boolean);
+  entry.secondChance = {
+    label: matched.label || "Lucky Chance / 2nd Chance",
+    digits,
+  };
+  return entry;
+}
 
 const NAME_ALIASES = {
   "වාසි": "Waasi",
@@ -493,7 +522,8 @@ async function fetchLatestDraws() {
       const dHtml = await dRes.text();
       const entry = parseDrawPage(dHtml, link);
       if (entry) {
-        draws.push(entry);
+        applyManualSecondChance(entry);
+ draws.push(entry);
         console.log("PARSED_DRAW:", JSON.stringify(entry));
       } else {
         console.log("SKIPPED_DRAW:", JSON.stringify({ url: link.url, reason: "incomplete_parse" }));
@@ -596,6 +626,12 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
     specialNumbers,
     ...(promoList.length ? { promotionalNumbers: promoList } : {}),
+    ...(incomingItem.secondChance || prev.secondChance
+      ? { secondChance: incomingItem.secondChance || prev.secondChance }
+      : {}),
+    ...(incomingItem.second_chance || prev.second_chance
+      ? { second_chance: incomingItem.second_chance || prev.second_chance }
+      : {}),
     specialColor:
       incomingItem.specialColor ||
       prev.specialColor ||
