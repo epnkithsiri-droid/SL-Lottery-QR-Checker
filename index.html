@@ -1458,18 +1458,32 @@ const parsedNumbers = Array.isArray(rawNumsCandidate)
   : String(rawNumsCandidate || '')
       .split(/[\s,]+/)
       .filter((x) => /^\d+$/.test(x));
-const promoBoxes = [...resultDiv.querySelectorAll(".promo-box, [class*='promo']")]
-  .map((box) => {
-    const label =
-      box.querySelector("[class*='label'], [class*='title'], b, strong")?.textContent?.trim() ||
-      "Promotional";
-    const digits = [...box.querySelectorAll("[class*='digit'], .ball, .num, span, div")]
-      .filter((el) => el.children.length === 0)
+const rawBoxes = [...resultDiv.querySelectorAll(".promo-box, .promo-card, [class*='promo']")];
+const promoRoots = rawBoxes.filter(
+  (el, idx) => !rawBoxes.some((other, oIdx) => oIdx !== idx && other.contains(el))
+);
+
+const promoBoxes = promoRoots
+  .map((box, i) => {
+    const labelEl = box.querySelector("[class*='label'], [class*='title'], b, strong");
+    const label = labelEl?.textContent?.trim() || `Promotional No. ${i + 1}`;
+
+    const ownDigits = [...box.querySelectorAll("[class*='digit'], .ball, .num")]
+      .filter((el) => el.closest(".promo-box, .promo-card, [class*='promo']") === box)
       .map((el) => el.textContent.trim())
       .filter((t) => /^\d+$/.test(t));
-   return digits.length ? { label, digits } : null;
+
+    const digits = ownDigits.length
+      ? ownDigits
+      : [...box.querySelectorAll("span, div")]
+          .filter((el) => el !== labelEl && el.children.length === 0)
+          .map((el) => el.textContent.trim())
+          .filter((t) => /^\d+$/.test(t));
+
+    return digits.length ? { label, digits } : null;
   })
-  .filter(Boolean);
+  .filter(Boolean)
+  .slice(0, 2);
 
 const domZodiac =
   resultDiv.querySelector(".zodiac, [class*='zodiac'], .balls-row .zodiac-pill")?.textContent?.trim() || "";
