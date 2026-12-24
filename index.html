@@ -873,38 +873,46 @@
       renderHistory();
       showToast("History මකා දැමුණා");
     }
-
     function buildSharePayload() {
-      const resultDiv = document.getElementById("result");
-      const baseText = lastShareText || (resultDiv ? resultDiv.innerText.trim() : "ලොතරැයි ප්‍රතිඵල");
-      return `${baseText}\n\nQR Code Scan කරලා තත්පරෙන් ප්‍රතිඵල බලන්න:\n${APP_URL}`;
-    }
+  const url = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
+  const resultDiv = document.getElementById("result") || document.querySelector(".result-card");
+  const domText = resultDiv ? resultDiv.innerText.replace(/\s+/g, " ").trim() : "";
+  const baseText =
+    (typeof lastShareText === "string" && lastShareText.trim()) ||
+    domText ||
+    "ලොතරැයි ප්‍රතිඵලය";
 
-    async function copyResultText() {
-      const fullText = buildSharePayload();
-      if (navigator.clipboard && fullText) {
-        try {
-          await navigator.clipboard.writeText(fullText);
-          showToast("ප්‍රතිඵලය copy වුණා!");
-          return;
-        } catch (_) {}
-      }
-      showToast("Copy කිරීමට නොහැකි විය");
-    }
+  return `${baseText}\n\nQR Code Scan කරලා තත්පරෙන් ප්‍රතිඵල බලන්න:\n${url}`;
+}
 
-    async function shareResult() {
-      const fullText = buildSharePayload();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
-            text: fullText
-          });
-          return;
-        } catch (_) {}
-      }
-      await copyResultText();
+async function copyResultText() {
+  const fullText = buildSharePayload();
+  if (navigator.clipboard && fullText) {
+    try {
+      await navigator.clipboard.writeText(fullText);
+      showToast("ප්‍රතිඵලය copy වුණා!");
+      return;
+    } catch (_) {}
+  }
+  showToast("Copy කිරීමට නොහැකි විය");
+}
+
+async function shareResult() {
+  const fullText = buildSharePayload();
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
+        text: fullText,
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
     }
+  }
+  await copyResultText();
+}
+
 
     async function installPWA() {
       if (!deferredInstallPrompt) return;
