@@ -1463,20 +1463,21 @@ async function shareResult() {
           <div class="action-row">
             <button type="button" class="btn-soft" onclick="shareResult()">ප්‍රතිඵලය Share කරන්න</button>
             <button type="button" class="btn-soft" onclick="copyResultText()">Copy</button>
-            ${Array.isArray(matchedItem?.secondChance?.digits) && matchedItem.secondChance.digits.length
-  ? `<button type="button" class="btn-soft" onclick="toggleSecondChanceBox()">2nd Chance</button>`
+          
+${Array.isArray(matchedItem?.secondChance?.digits) && matchedItem.secondChance.digits.length
+  ? `<button type="button" class="btn-soft" onclick="toggleSecondChanceBox()" style="background:#dc2626; color:#ffffff; border-color:#b91c1c; font-weight:700;">2nd Chance</button>`
   : ""}
-          </div>
-          ${Array.isArray(matchedItem?.secondChance?.digits) && matchedItem.secondChance.digits.length
-  ? `<div id="secondChanceBox" style="display:none; margin-top:10px; padding:10px 12px; border-radius:12px; background:#1e293b; color:#f8fafc;">
-       <div style="font-size:12px; font-weight:700; color:#facc15; margin-bottom:6px;">
-         ${escapeHtml(matchedItem.secondChance.label || "Lucky Chance / 2nd Chance")}
+  ${Array.isArray(matchedItem?.secondChance?.digits) && matchedItem.secondChance.digits.length
+  ? `<div id="secondChanceBox" style="display:none; margin-top:10px; padding:10px 12px; border-radius:12px; background:#fef2f2; border:1.5px dashed #dc2626; color:#7f1d1d;">
+       <div style="display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.4px; color:#ffffff; background:#dc2626; padding:3px 9px; border-radius:999px; margin-bottom:8px;">
+         ${escapeHtml(matchedItem.secondChance.label || "SPECIAL 2ND CHANCE")}
        </div>
        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-         ${matchedItem.secondChance.digits.map((d) => `<span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:#f97316; color:#fff; font-weight:700;">${escapeHtml(String(d))}</span>`).join("")}
+         ${matchedItem.secondChance.digits.map((d) => `<span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#dc2626; color:#ffffff; font-weight:800; box-shadow:0 2px 6px rgba(220,38,38,0.28);">${escapeHtml(String(d))}</span>`).join("")}
        </div>
      </div>`
   : ""}
+          </div>
           <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
         window.currentResult = matchedItem;
