@@ -1062,19 +1062,27 @@ for (let i = 0; i < promos.length; i++) {
   ctx.font = "28px sans-serif";
   ctx.fillText("epnkithsiri-droid.github.io/SL-Lottery-QR-Checker", 540, 1150);
       
-const secondChance = data?.secondChance || data?.second_chance;
+const secondChance =
+  data?.secondChance ||
+  data?.second_chance ||
+  window.currentResult?.secondChance ||
+  window.currentResult?.second_chance ||
+  null;
 const scDigits = Array.isArray(secondChance?.digits)
   ? secondChance.digits.map((d) => String(d ?? "").trim()).filter(Boolean)
   : [];
 
 if (scDigits.length) {
   const stripY = 1090;
-  ctx.fillStyle = "#1e293b";
-  ctx.beginPath();
-  ctx.roundRect(110, stripY, 860, 105, 20);
-  ctx.fill();
+ctx.fillStyle = "#fef2f2";
+ctx.strokeStyle = "#b91c1c";
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.roundRect(110, stripY, 860, 105, 20);
+ctx.fill();
+ctx.stroke();
 
-  ctx.fillStyle = "#facc15";
+ ctx.fillStyle = "#b91c1c";
   ctx.font = "bold 26px sans-serif";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
@@ -1083,7 +1091,7 @@ if (scDigits.length) {
   const ballY = stripY + 76;
   scDigits.forEach((digit, i) => {
     const x = 145 + i * 64;
-    ctx.fillStyle = "#f97316";
+    ctx.fillStyle = "#b91c1c";
     ctx.beginPath();
     ctx.arc(x, ballY, 22, 0, Math.PI * 2);
     ctx.fill();
