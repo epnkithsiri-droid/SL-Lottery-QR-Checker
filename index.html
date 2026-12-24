@@ -908,32 +908,75 @@ const rawNums = Array.isArray(rawSource)
       .split(/[\s,]+/)
       .filter(Boolean);
 
+const rawLetter = data.letter ? String(data.letter).trim() : "";
+const isLongZodiac = rawLetter.includes("/") || rawLetter.length > 2;
+
+const domBonusNums = [
+  ...document.querySelectorAll("#result .balls-row .ball.red, #result .balls-row .ball.bonus, #result .balls-row .special-ball")
+].map((el) => el.textContent.trim());
+
+const numItems = (Array.isArray(rawNums) ? rawNums : [])
+  .map((n) => (typeof n === "object" && n !== null ? (n.value ?? n.number ?? n.val ?? "") : n))
+  .filter((v) => v !== "" && v !== null && v !== undefined)
+  .map((v, idx, arr) => {
+    const val = String(v).trim();
+    const isRedBonus =
+      (typeof rawNums[idx] === "object" && rawNums[idx]?.bonus) ||
+      domBonusNums.includes(val) ||
+      (String(data.name || "").toLowerCase().includes("waasi") && idx === arr.length - 1 && arr.length >= 4);
+    return {
+      val,
+      bg: isRedBonus ? "#dc2626" : "#0284c7",
+      fg: "#ffffff",
+    };
+  });
+
 const balls = [
-  ...(data.letter ? [{ val: String(data.letter), bg: "#f59e0b", fg: "#111827" }] : []),
-  ...rawNums
-    .map((n) => (typeof n === "object" && n !== null ? (n.value ?? n.number ?? n.val ?? "") : n))
-    .filter((v) => v !== "" && v !== null && v !== undefined)
-    .map((v) => ({ val: String(v), bg: "#0284c7", fg: "#ffffff" })),
+  ...(rawLetter && !isLongZodiac ? [{ val: rawLetter, bg: "#f59e0b", fg: "#111827" }] : []),
+  ...numItems,
 ];
-  const radius = 58;
-  const gap = 24;
-  const totalW = balls.length * radius * 2 + (balls.length - 1) * gap;
-  let startX = (1080 - totalW) / 2 + radius;
-  const ballY = 430;
 
-  for (const b of balls) {
-    ctx.fillStyle = b.bg;
-    ctx.beginPath();
-    ctx.arc(startX, ballY, radius, 0, Math.PI * 2);
-    ctx.fill();
+const radius = 58;
+const gap = 24;
+const ballY = isLongZodiac ? 465 : 430;
 
-    ctx.fillStyle = b.fg;
-    ctx.font = "bold 46px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(String(b.val), startX, ballY + 2);
-    startX += radius * 2 + gap;
-  }
+if (rawLetter && isLongZodiac) {
+  ctx.save();
+  ctx.font = "bold 34px sans-serif";
+  const textW = ctx.measureText(rawLetter).width;
+  const pillW = Math.min(920, textW + 76);
+  const pillH = 74;
+  const pillX = (1080 - pillW) / 2;
+  const pillY = 325;
+
+  ctx.fillStyle = "#f59e0b";
+  ctx.beginPath();
+  ctx.roundRect(pillX, pillY, pillW, pillH, 22);
+  ctx.fill();
+
+  ctx.fillStyle = "#111827";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(rawLetter, 1080 / 2, pillY + pillH / 2 + 2);
+  ctx.restore();
+}
+
+const totalW = balls.length * radius * 2 + Math.max(0, balls.length - 1) * gap;
+let startX = (1080 - totalW) / 2 + radius;
+
+for (const b of balls) {
+  ctx.fillStyle = b.bg;
+  ctx.beginPath();
+  ctx.arc(startX, ballY, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = b.fg;
+  ctx.font = "bold 46px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(b.val), startX, ballY + 2);
+  startX += radius * 2 + gap;
+}
 
   // Special number box (if any)
   if (Array.isArray(data.specialNumbers) && data.specialNumbers.length) {
