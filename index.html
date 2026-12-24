@@ -1440,6 +1440,10 @@ async function shareResult() {
           `;
           return;
         }
+const scData = matchedItem.secondChance || matchedItem.second_chance || null;
+window.currentResult = { ...matchedItem, secondChance: scData };
+if (scData) {
+  window.lastMatchedSecondChance = scData;
 
         const dayName = getSinhalaDayName(matchedItem.date);
         const specialVal = resolveSpecialNumber(matchedItem);
