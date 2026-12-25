@@ -873,7 +873,104 @@
       renderHistory();
       showToast("History මකා දැමුණා");
     }
+const ZODIAC_ITEMS = {
+  aries:       { si: "මේෂ",     en: "Aries",       file: "aries.png" },
+  taurus:      { si: "වෘෂභ",    en: "Taurus",      file: "taurus.png" },
+  gemini:      { si: "මිථුන",    en: "Gemini",      file: "gemini.png" },
+  cancer:      { si: "කටක",     en: "Cancer",      file: "cancer.png" },
+  leo:         { si: "සිංහ",     en: "Leo",         file: "leo.png" },
+  virgo:       { si: "කන්‍යා",   en: "Virgo",       file: "virgo.png" },
+  libra:       { si: "තුලා",     en: "Libra",       file: "libra.png" },
+  scorpio:     { si: "වෘශ්චික", en: "Scorpio",     file: "scorpio.png" },
+  sagittarius: { si: "ධනු",      en: "Sagittarius", file: "sagittarius.png" },
+  capricorn:   { si: "මකර",     en: "Capricorn",   file: "capricorn.png" },
+  aquarius:    { si: "කුම්භ",    en: "Aquarius",    file: "aquarius.png" },
+  pisces:      { si: "මීන",      en: "Pisces",      file: "pisces.png" }
+};
 
+function getZodiacInfo(raw) {
+  const clean = String(raw || "").trim();
+  const lower = clean.toLowerCase();
+  const siMap = {
+    "මේෂ": "aries", "වෘෂභ": "taurus", "මිථුන": "gemini", "කටක": "cancer",
+    "සිංහ": "leo", "කන්‍යා": "virgo", "තුලා": "libra", "වෘශ්චික": "scorpio",
+    "ධනු": "sagittarius", "මකර": "capricorn", "කුම්භ": "aquarius", "මීන": "pisces"
+  };
+
+  let key = ZODIAC_ITEMS[lower] ? lower : siMap[clean];
+  if (!key) {
+    const match = Object.entries(ZODIAC_ITEMS).find(([, v]) =>
+      lower.includes(v.en.toLowerCase()) || clean.includes(v.si)
+    );
+    if (match) key = match[0];
+  }
+  if (!key) return null;
+
+  const item = ZODIAC_ITEMS[key];
+  return {
+    key,
+    ...item,
+    label: `${item.si} (${item.en})`,
+    src: `./assets/zodiac/${item.file}`
+  };
+}
+
+function renderZodiacBadgeHtml(rawZodiac) {
+  const z = getZodiacInfo(rawZodiac);
+  if (!z) return "";
+  const safeSrc = typeof escapeHtml === "function" ? escapeHtml(z.src) : z.src;
+  const safeLabel = typeof escapeHtml === "function" ? escapeHtml(z.label) : z.label;
+  return `
+    <span class="zodiac-badge">
+      <img src="${safeSrc}" alt="${safeLabel}" onerror="this.style.display='none'">
+      <span>${safeLabel}</span>
+    </span>
+  `;
+}
+
+const zodiacImageCache = new Map();
+
+function loadZodiacImage(src) {
+  if (zodiacImageCache.has(src)) return zodiacImageCache.get(src);
+  const promise = new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+  zodiacImageCache.set(src, promise);
+  return promise;
+}
+
+async function drawZodiacOnCanvas(ctx, rawZodiac, x, y, size = 46) {
+  const z = getZodiacInfo(rawZodiac);
+  if (!z) return 0;
+
+  const img = await loadZodiacImage(z.src);
+  let textX = x;
+
+  if (img) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x, y, size, size);
+    ctx.drawImage(img, x, y, size, size);
+    ctx.restore();
+    textX = x + size + 12;
+  }
+
+  ctx.save();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "600 22px 'Noto Sans Sinhala', Arial, sans-serif";
+  ctx.textBaseline = "middle";
+  ctx.fillText(z.label, textX, y + size / 2);
+  const textWidth = ctx.measureText(z.label).width;
+  ctx.restore();
+
+  return (textX - x) + textWidth;
+}
    async function buildResultCardPngFile(data) {
   const drawRoundRect = (ctx, x, y, w, h, r) => {
     const radius = Math.min(r, w / 2, h / 2);
@@ -882,6 +979,9 @@
       ctx.roundRect(x, y, w, h, radius);
       return;
     }
+
+
+    
     ctx.moveTo(x + radius, y);
     ctx.arcTo(x + w, y, x + w, y + h, radius);
     ctx.arcTo(x + w, y + h, x, y + h, radius);
@@ -1226,7 +1326,10 @@ if (
   tctx.fill();
 
   tctx.drawImage(canvas, 0, 0, width, finalHeight, 0, 0, width, finalHeight);
-
+const zodiacValue = data?.zodiac || data?.lagna || data?.meta?.zodiac || "";
+if (zodiacValue) {
+  await drawZodiacOnCanvas(tctx, zodiacValue, cardX + 24, finalHeight - 92, 52);
+}
   const blob = await new Promise((resolve) => trimmed.toBlob(resolve, "image/png"));
   return new File(
     [blob],
