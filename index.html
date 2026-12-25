@@ -974,9 +974,15 @@ if (isBonusBallDrawForPng && Array.isArray(data?.specialNumbers)) {
       const isRedBonus =
         (typeof rawNums[idx] === "object" && rawNums[idx]?.bonus) ||
         domBonusNums.includes(val) ||
-        (String(data?.name || "").toLowerCase().includes("waasi") &&
-          idx === arr.length - 1 &&
-          arr.length >= 4);
+(
+            (String(data?.name || "").toLowerCase().includes("waasi") ||
+              String(data?.name || "").toLowerCase().includes("kapruka")) &&
+            idx === arr.length - 1 &&
+            arr.length >= 4
+          ) ||
+          (Array.isArray(data?.specialNumbers) &&
+            data.specialNumbers.map((x) => String(x).trim()).includes(val));
+        
       return {
         val,
         bg: isRedBonus ? "#dc2626" : "#0284c7",
