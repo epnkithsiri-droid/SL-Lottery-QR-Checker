@@ -1071,7 +1071,7 @@
         ? secondChance.digits.map((d) => String(d ?? "").trim()).filter(Boolean)
         : [];
 
-      if (scDigits.length) {
+    if (scDigits.length) {
         const stripY = 995;
         ctx.fillStyle = "#fef2f2";
         ctx.strokeStyle = "#b91c1c";
@@ -1087,9 +1087,21 @@
         ctx.textBaseline = "alphabetic";
         ctx.fillText(secondChance.label || "Lucky Chance / 2nd Chance", 145, stripY + 38);
 
+        // Right-side pill badge to balance the strip
+        ctx.fillStyle = "#b91c1c";
+        ctx.beginPath();
+        ctx.roundRect(760, stripY + 18, 175, 38, 19);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("2ND CHANCE", 847.5, stripY + 38);
+
         const scBallY = stripY + 78;
         scDigits.forEach((digit, i) => {
-          const x = 145 + i * 64;
+          const x = 167 + i * 64;
           ctx.fillStyle = "#b91c1c";
           ctx.beginPath();
           ctx.arc(x, scBallY, 22, 0, Math.PI * 2);
@@ -1102,8 +1114,7 @@
           ctx.fillText(digit, x, scBallY);
         });
         ctx.textBaseline = "alphabetic";
-      }
-
+      } 
       // Footer URL
       ctx.fillStyle = "#9ca3af";
       ctx.font = "28px sans-serif";
@@ -1152,7 +1163,6 @@
             if (navigator.canShare({ files: [file] })) {
               await navigator.share({
                 title: "ලොතරැයි ප්‍රතිඵල පරීක්ෂක",
-                text: fullText,
                 files: [file],
               });
               return;
