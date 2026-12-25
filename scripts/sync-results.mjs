@@ -625,6 +625,18 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     ...(special_number ? { special_number } : {}),
     letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
     specialNumbers,
+    
+    ...( (incomingItem.bonus ?? prevItem.bonus ?? incomingItem.bonus_number ?? prevItem.bonus_number)
+      ? {
+          bonus: String(
+            incomingItem.bonus ??
+              prevItem.bonus ??
+              incomingItem.bonus_number ??
+              prevItem.bonus_number
+          ).trim(),
+        }
+      : {} ),
+    
     ...(promoList.length ? { promotionalNumbers: promoList } : {}),
     ...(incomingItem.secondChance || prev.secondChance
       ? { secondChance: incomingItem.secondChance || prev.secondChance }
