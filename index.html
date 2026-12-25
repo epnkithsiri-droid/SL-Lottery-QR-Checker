@@ -1723,9 +1723,9 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
         const specialVal = resolveSpecialNumber(matchedItem);
         const hasZodiac = Boolean(matchedItem.zodiac && String(matchedItem.zodiac).trim());
 
-        const zodiacHtml = hasZodiac
-          ? `<div class="zodiac-box">${getZodiacSvg(matchedItem.zodiac)}<span>${escapeHtml(matchedItem.zodiac)}</span></div>`
-          : "";
+       const zodiacHtml = hasZodiac
+  ? renderZodiacBadgeHtml(matchedItem.zodiac)
+  : "";
 
         const meta = {
           name: matchedItem.name,
