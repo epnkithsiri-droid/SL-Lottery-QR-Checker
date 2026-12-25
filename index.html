@@ -1057,10 +1057,21 @@ async function drawZodiacOnCanvas(ctx, rawZodiac, x, y, size = 46) {
     ctx.fillText(dayName, width / 2, 276);
     cursorY = 304;
   }
-const pngZodiac = data?.zodiac || data?.lagna || data?.meta?.zodiac || "";
+const pngZodiac =
+  data?.zodiac ||
+  data?.lagna ||
+  data?.meta?.zodiac ||
+  data?.letter ||
+  window.currentResult?.letter ||
+  "";
+
 if (pngZodiac) {
-  const badgeW = await drawZodiacOnCanvas(ctx, pngZodiac, width / 2 - 140, cursorY + 6, 44);
-  cursorY += 68;
+  try {
+    await drawZodiacOnCanvas(ctx, pngZodiac, width / 2 - 140, cursorY + 6, 44);
+    cursorY += 68;
+  } catch (err) {
+    console.error("PNG ZODIAC ERR:", err, pngZodiac);
+  }
 }
   // Letter + Winning numbers
   const rawSource =
