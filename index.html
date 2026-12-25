@@ -1057,7 +1057,11 @@ async function drawZodiacOnCanvas(ctx, rawZodiac, x, y, size = 46) {
     ctx.fillText(dayName, width / 2, 276);
     cursorY = 304;
   }
-
+const pngZodiac = data?.zodiac || data?.lagna || data?.meta?.zodiac || "";
+if (pngZodiac) {
+  const badgeW = await drawZodiacOnCanvas(ctx, pngZodiac, width / 2 - 140, cursorY + 6, 44);
+  cursorY += 68;
+}
   // Letter + Winning numbers
   const rawSource =
     data?.numbers ?? data?.winning_numbers ?? data?.winningNumbers ?? [];
@@ -1351,10 +1355,7 @@ if (
   tctx.fill();
 
   tctx.drawImage(canvas, 0, 0, width, finalHeight, 0, 0, width, finalHeight);
-const zodiacValue = data?.zodiac || data?.lagna || data?.meta?.zodiac || "";
-if (zodiacValue) {
-  await drawZodiacOnCanvas(tctx, zodiacValue, cardX + 24, finalHeight - 92, 52);
-}
+
   const blob = await new Promise((resolve) => trimmed.toBlob(resolve, "image/png"));
   return new File(
     [blob],
