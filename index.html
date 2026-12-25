@@ -940,7 +940,18 @@
     ? rawSource
     : String(rawSource)
         .split(/[\s,]+/)
-        .filter(Boolean);
+        const drawNameForBalls = String(data?.name || "").toLowerCase();
+const isBonusBallDrawForPng =
+  drawNameForBalls.includes("kapruka") || drawNameForBalls.includes("waasi");
+
+if (isBonusBallDrawForPng && Array.isArray(data?.specialNumbers)) {
+  for (const sp of data.specialNumbers) {
+    const val = String(sp ?? "").trim();
+    if (val && !rawNums.some((x) => String(x).trim() === val)) {
+      rawNums.push(val);
+    }
+  }
+}
 
   const rawLetter = data?.letter ? String(data.letter).trim() : "";
   const isLongZodiac = rawLetter.includes("/") || rawLetter.length > 2;
