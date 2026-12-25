@@ -874,259 +874,341 @@
       showToast("History මකා දැමුණා");
     }
 
-    async function buildResultCardPngFile(data) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080;
-      canvas.height = 1020;
-      const ctx = canvas.getContext("2d");
+   async function buildResultCardPngFile(data) {
+  const drawRoundRect = (ctx, x, y, w, h, r) => {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x, y, w, h, radius);
+      return;
+    }
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  };
 
-      // Background
-      ctx.fillStyle = "#0b1220";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const width = 1080;
+  const maxHeight = 1500;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = maxHeight;
+  const ctx = canvas.getContext("2d");
 
-      // Card container
-      ctx.fillStyle = "#26171d";
-      ctx.beginPath();
-      ctx.roundRect(60, 90, 960, 880, 36);
+  // Background
+  ctx.fillStyle = "#0b1220";
+  ctx.fillRect(0, 0, width, maxHeight);
+
+  // Temporary card fill (resized to exact height at the end)
+  const cardX = 60;
+  const cardY = 64;
+  const cardW = 960;
+  ctx.fillStyle = "#26171d";
+  drawRoundRect(ctx, cardX, cardY, cardW, maxHeight - 128, 36);
+  ctx.fill();
+
+  // Title
+  ctx.fillStyle = "#f97316";
+  ctx.font = "bold 66px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(data?.name || "Lottery Result", width / 2, 168);
+
+  // Draw + Date
+  ctx.fillStyle = "#e5e7eb";
+  ctx.font = "32px sans-serif";
+  ctx.fillText(`Draw No: ${data?.draw || ""} | Date: ${data?.date || ""}`, width / 2, 228);
+
+  // Sinhala day name (like app card)
+  const dayName =
+    data?.dayName ||
+    (typeof getSinhalaDayName === "function" ? getSinhalaDayName(data?.date) : "");
+  let cursorY = 248;
+  if (dayName) {
+    ctx.fillStyle = "#f3f4f6";
+    ctx.font = "bold 30px sans-serif";
+    ctx.fillText(dayName, width / 2, 276);
+    cursorY = 304;
+  }
+
+  // Letter + Winning numbers
+  const rawSource =
+    data?.numbers ?? data?.winning_numbers ?? data?.winningNumbers ?? [];
+  const rawNums = Array.isArray(rawSource)
+    ? rawSource
+    : String(rawSource)
+        .split(/[\s,]+/)
+        .filter(Boolean);
+
+  const rawLetter = data?.letter ? String(data.letter).trim() : "";
+  const isLongZodiac = rawLetter.includes("/") || rawLetter.length > 2;
+
+  const domBonusNums = [
+    ...document.querySelectorAll(
+      "#result .balls-row .ball.red, #result .balls-row .ball.bonus, #result .balls-row .special-ball"
+    ),
+  ].map((el) => el.textContent.trim());
+
+  const numItems = rawNums
+    .map((n) =>
+      typeof n === "object" && n !== null
+        ? (n.value ?? n.number ?? n.val ?? "")
+        : n
+    )
+    .filter((v) => v !== "" && v !== null && v !== undefined)
+    .map((v, idx, arr) => {
+      const val = String(v).trim();
+      const isRedBonus =
+        (typeof rawNums[idx] === "object" && rawNums[idx]?.bonus) ||
+        domBonusNums.includes(val) ||
+        (String(data?.name || "").toLowerCase().includes("waasi") &&
+          idx === arr.length - 1 &&
+          arr.length >= 4);
+      return {
+        val,
+        bg: isRedBonus ? "#dc2626" : "#0284c7",
+        fg: "#ffffff",
+      };
+    });
+
+  const balls = [
+    ...(rawLetter && !isLongZodiac
+      ? [{ val: rawLetter, bg: "#f59e0b", fg: "#111827" }]
+      : []),
+    ...numItems,
+  ];
+
+  if (rawLetter && isLongZodiac) {
+    ctx.save();
+    ctx.font = "bold 32px sans-serif";
+    const textW = ctx.measureText(rawLetter).width;
+    const pillW = Math.min(880, textW + 76);
+    const pillH = 68;
+    const pillX = (width - pillW) / 2;
+
+    ctx.fillStyle = "#f59e0b";
+    drawRoundRect(ctx, pillX, cursorY, pillW, pillH, 20);
+    ctx.fill();
+
+    ctx.fillStyle = "#111827";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(rawLetter, width / 2, cursorY + pillH / 2 + 2);
+    ctx.restore();
+    cursorY += pillH + 28;
+  }
+
+  const radius = 56;
+  const gap = 22;
+  const ballCenterY = cursorY + radius;
+  const totalW = balls.length * radius * 2 + Math.max(0, balls.length - 1) * gap;
+  let startX = (width - totalW) / 2 + radius;
+
+  for (const b of balls) {
+    ctx.fillStyle = b.bg;
+    ctx.beginPath();
+    ctx.arc(startX, ballCenterY, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = b.fg;
+    ctx.font = "bold 44px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(b.val), startX, ballCenterY + 2);
+    startX += radius * 2 + gap;
+  }
+  ctx.textBaseline = "alphabetic";
+  cursorY = ballCenterY + radius + 44;
+
+  // Special number box (if any)
+  if (Array.isArray(data?.specialNumbers) && data.specialNumbers.length) {
+    ctx.fillStyle = "#dc2626";
+    drawRoundRect(ctx, 405, cursorY, 270, 74, 37);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 28px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("SPECIAL DRAW", width / 2, cursorY + 38);
+
+    cursorY += 98;
+    ctx.fillStyle = "#ffffff";
+    drawRoundRect(ctx, 130, cursorY, 820, 195, 26);
+    ctx.fill();
+
+    ctx.fillStyle = "#111827";
+    ctx.font = "bold 32px sans-serif";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("රු. 50,000/- සඳහා විශේෂ අංකය", width / 2, cursorY + 58);
+
+    ctx.font = "bold 68px monospace";
+    ctx.fillText(data.specialNumbers.join("  "), width / 2, cursorY + 150);
+    cursorY += 225;
+  }
+
+  // Promotional boxes (if any)
+  const rawPromos = Array.isArray(data?.promos) ? data.promos : [];
+  const seenLabels = new Set();
+  const promos = rawPromos
+    .filter((p) => {
+      if (!p || !Array.isArray(p.digits) || p.digits.length === 0) return false;
+      const key = String(p.label || "").trim().toLowerCase();
+      if (key && seenLabels.has(key)) return false;
+      if (key) seenLabels.add(key);
+      return true;
+    })
+    .slice(0, 2);
+
+  for (let i = 0; i < promos.length; i++) {
+    const p = promos[i];
+    const boxX = 130;
+    const boxW = 820;
+    const boxH = 156;
+
+    ctx.save();
+    ctx.fillStyle = i === 0 ? "#f8fafc" : "#fef2f2";
+    drawRoundRect(ctx, boxX, cursorY, boxW, boxH, 22);
+    ctx.fill();
+
+    ctx.fillStyle = i === 0 ? "#0284c7" : "#dc2626";
+    ctx.font = "bold 28px sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText(p.label || `Promotional No. ${i + 1}`, boxX + 32, cursorY + 18);
+
+    const dSize = 66;
+    const dGap = 16;
+    const totalDigitsW =
+      p.digits.length * dSize + Math.max(0, p.digits.length - 1) * dGap;
+    let dx = (width - totalDigitsW) / 2;
+    const dy = cursorY + 66;
+
+    for (const d of p.digits) {
+      ctx.fillStyle = i === 0 ? "#0284c7" : "#dc2626";
+      drawRoundRect(ctx, dx, dy, dSize, dSize, 13);
       ctx.fill();
 
-      // Title & meta
-      ctx.fillStyle = "#f97316";
-      ctx.font = "bold 68px sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(data.name || "Lottery Result", 540, 210);
-
-      ctx.fillStyle = "#e5e7eb";
-      ctx.font = "34px sans-serif";
-      ctx.fillText(`Draw No: ${data.draw || ""} | Date: ${data.date || ""}`, 540, 280);
-
-      // Letter + Winning numbers
-      const rawSource =
-        data.numbers ?? data.winning_numbers ?? data.winningNumbers ?? [];
-      const rawNums = Array.isArray(rawSource)
-        ? rawSource
-        : String(rawSource)
-            .split(/[\s,]+/)
-            .filter(Boolean);
-
-      const rawLetter = data.letter ? String(data.letter).trim() : "";
-      const isLongZodiac = rawLetter.includes("/") || rawLetter.length > 2;
-
-      const domBonusNums = [
-        ...document.querySelectorAll("#result .balls-row .ball.red, #result .balls-row .ball.bonus, #result .balls-row .special-ball")
-      ].map((el) => el.textContent.trim());
-
-      const numItems = (Array.isArray(rawNums) ? rawNums : [])
-        .map((n) => (typeof n === "object" && n !== null ? (n.value ?? n.number ?? n.val ?? "") : n))
-        .filter((v) => v !== "" && v !== null && v !== undefined)
-        .map((v, idx, arr) => {
-          const val = String(v).trim();
-          const isRedBonus =
-            (typeof rawNums[idx] === "object" && rawNums[idx]?.bonus) ||
-            domBonusNums.includes(val) ||
-            (String(data.name || "").toLowerCase().includes("waasi") && idx === arr.length - 1 && arr.length >= 4);
-          return {
-            val,
-            bg: isRedBonus ? "#dc2626" : "#0284c7",
-            fg: "#ffffff",
-          };
-        });
-
-      const balls = [
-        ...(rawLetter && !isLongZodiac ? [{ val: rawLetter, bg: "#f59e0b", fg: "#111827" }] : []),
-        ...numItems,
-      ];
-
-      const radius = 58;
-      const gap = 24;
-      const ballY = isLongZodiac ? 465 : 430;
-
-      if (rawLetter && isLongZodiac) {
-        ctx.save();
-        ctx.font = "bold 34px sans-serif";
-        const textW = ctx.measureText(rawLetter).width;
-        const pillW = Math.min(920, textW + 76);
-        const pillH = 74;
-        const pillX = (1080 - pillW) / 2;
-        const pillY = 325;
-
-        ctx.fillStyle = "#f59e0b";
-        ctx.beginPath();
-        ctx.roundRect(pillX, pillY, pillW, pillH, 22);
-        ctx.fill();
-
-        ctx.fillStyle = "#111827";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(rawLetter, 1080 / 2, pillY + pillH / 2 + 2);
-        ctx.restore();
-      }
-
-      const totalW = balls.length * radius * 2 + Math.max(0, balls.length - 1) * gap;
-      let startX = (1080 - totalW) / 2 + radius;
-
-      for (const b of balls) {
-        ctx.fillStyle = b.bg;
-        ctx.beginPath();
-        ctx.arc(startX, ballY, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = b.fg;
-        ctx.font = "bold 46px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(String(b.val), startX, ballY + 2);
-        startX += radius * 2 + gap;
-      }
-
-      // Special number box (if any)
-      if (Array.isArray(data.specialNumbers) && data.specialNumbers.length) {
-        ctx.fillStyle = "#dc2626";
-        ctx.beginPath();
-        ctx.roundRect(410, 565, 260, 105, 52);
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 30px sans-serif";
-        ctx.textBaseline = "alphabetic";
-        ctx.fillText("SPECIAL DRAW", 540, 628);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.roundRect(140, 715, 800, 240, 28);
-        ctx.fill();
-
-        ctx.fillStyle = "#111827";
-        ctx.font = "bold 36px sans-serif";
-        ctx.fillText("රු. 50,000/- සඳහා විශේෂ අංකය", 540, 785);
-
-        ctx.font = "bold 76px monospace";
-        ctx.fillText(data.specialNumbers.join("  "), 540, 895);
-      }
-
-      // Promotional number boxes (Suba-dawusak etc.)
-      const rawPromos = Array.isArray(data.promos) ? data.promos : [];
-      const seenLabels = new Set();
-      const promos = rawPromos.filter((p) => {
-        if (!p || !Array.isArray(p.digits) || p.digits.length === 0) return false;
-        const key = String(p.label || "").trim().toLowerCase();
-        if (key && seenLabels.has(key)) return false;
-        if (key) seenLabels.add(key);
-        return true;
-      }).slice(0, 2);
-
-      let promoY = 590;
-
-      for (let i = 0; i < promos.length; i++) {
-        const p = promos[i];
-        const boxX = 140;
-        const boxW = 800;
-        const boxH = 175;
-
-        ctx.save();
-        ctx.fillStyle = i === 0 ? "#f8fafc" : "#fef2f2";
-        ctx.beginPath();
-        ctx.roundRect(boxX, promoY, boxW, boxH, 24);
-        ctx.fill();
-
-        ctx.fillStyle = i === 0 ? "#0284c7" : "#dc2626";
-        ctx.font = "bold 30px sans-serif";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "top";
-        ctx.fillText(p.label || `Promotional No. ${i + 1}`, boxX + 36, promoY + 22);
-
-        const dSize = 72;
-        const dGap = 18;
-        const totalDigitsW = p.digits.length * dSize + Math.max(0, p.digits.length - 1) * dGap;
-        let dx = 1080 / 2 - totalDigitsW / 2;
-        const dy = promoY + 74;
-
-        for (const d of p.digits) {
-          ctx.fillStyle = i === 0 ? "#0284c7" : "#dc2626";
-          ctx.beginPath();
-          ctx.roundRect(dx, dy, dSize, dSize, 14);
-          ctx.fill();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 38px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(String(d), dx + dSize / 2, dy + dSize / 2 + 2);
-          dx += dSize + dGap;
-        }
-        ctx.restore();
-
-        promoY += boxH + 28;
-      }
-
-      // 2nd Chance strip (positioned above Footer URL so it never overlaps)
-      const secondChance =
-        data?.secondChance ||
-        data?.second_chance ||
-        window.currentResult?.secondChance ||
-        window.currentResult?.second_chance ||
-        window.lastMatchedSecondChance ||
-        null;
-      const scDigits = Array.isArray(secondChance?.digits)
-        ? secondChance.digits.map((d) => String(d ?? "").trim()).filter(Boolean)
-        : [];
-
-    if (scDigits.length) {
-        const stripY = 735;
-        ctx.fillStyle = "#fef2f2";
-        ctx.strokeStyle = "#b91c1c";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(110, stripY, 860, 110, 20);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#b91c1c";
-        ctx.font = "bold 26px sans-serif";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "alphabetic";
-        ctx.fillText(secondChance.label || "Lucky Chance / 2nd Chance", 145, stripY + 38);
-
-        // Right-side pill badge to balance the strip
-        ctx.fillStyle = "#b91c1c";
-        ctx.beginPath();
-        ctx.roundRect(760, stripY + 18, 175, 38, 19);
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 18px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("2ND CHANCE", 847.5, stripY + 38);
-
-        const scBallY = stripY + 78;
-        scDigits.forEach((digit, i) => {
-          const x = 167 + i * 64;
-          ctx.fillStyle = "#b91c1c";
-          ctx.beginPath();
-          ctx.arc(x, scBallY, 22, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 25px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(digit, x, scBallY);
-        });
-        ctx.textBaseline = "alphabetic";
-      } 
-      // Footer URL
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = "28px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "alphabetic";
-      ctx.fillText("epnkithsiri-droid.github.io/SL-Lottery-QR-Checker", 540, 915);
-
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-      return new File([blob], `${(data.name || "result").replace(/\s+/g, "-")}-${data.draw || "card"}.png`, {
-        type: "image/png",
-      });
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(d), dx + dSize / 2, dy + dSize / 2 + 2);
+      dx += dSize + dGap;
     }
+    ctx.restore();
+    cursorY += boxH + 22;
+  }
+
+  // 2nd Chance strip (compact, centered digits + right badge)
+  const secondChance =
+    data?.secondChance ||
+    data?.second_chance ||
+    window.currentResult?.secondChance ||
+    window.currentResult?.second_chance ||
+    window.lastMatchedSecondChance ||
+    null;
+  const scDigits = Array.isArray(secondChance?.digits)
+    ? secondChance.digits.map((d) => String(d ?? "").trim()).filter(Boolean)
+    : [];
+
+  if (scDigits.length) {
+    const stripX = 110;
+    const stripW = 860;
+    const stripH = 148;
+
+    ctx.fillStyle = "#fef2f2";
+    ctx.strokeStyle = "#b91c1c";
+    ctx.lineWidth = 3;
+    drawRoundRect(ctx, stripX, cursorY, stripW, stripH, 24);
+    ctx.fill();
+    ctx.stroke();
+
+    // Pill title like app card
+    ctx.fillStyle = "#b91c1c";
+    drawRoundRect(ctx, stripX + 32, cursorY + 18, 360, 40, 20);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(
+      secondChance?.label || "Lucky Chance / 2nd Chance",
+      stripX + 212,
+      cursorY + 39
+    );
+
+    // Right badge
+    ctx.fillStyle = "#7f1d1d";
+    drawRoundRect(ctx, stripX + stripW - 212, cursorY + 18, 180, 40, 20);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 19px sans-serif";
+    ctx.fillText("2ND CHANCE", stripX + stripW - 122, cursorY + 39);
+
+    const scR = 26;
+    const scGap = 16;
+    const scTotalW =
+      scDigits.length * scR * 2 + Math.max(0, scDigits.length - 1) * scGap;
+    let scX = (width - scTotalW) / 2 + scR;
+    const scY = cursorY + 106;
+
+    for (const digit of scDigits) {
+      ctx.fillStyle = "#b91c1c";
+      ctx.beginPath();
+      ctx.arc(scX, scY, scR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(digit, scX, scY + 1);
+      scX += scR * 2 + scGap;
+    }
+    ctx.textBaseline = "alphabetic";
+    cursorY += stripH + 28;
+  }
+
+  // Footer URL inside card
+  const footerY = cursorY + 26;
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "27px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(
+    "epnkithsiri-droid.github.io/SL-Lottery-QR-Checker",
+    width / 2,
+    footerY
+  );
+
+  // Trim canvas to exact final height so there is no excess blank space
+  const finalHeight = footerY + 72;
+  const trimmed = document.createElement("canvas");
+  trimmed.width = width;
+  trimmed.height = finalHeight;
+  const tctx = trimmed.getContext("2d");
+
+  tctx.fillStyle = "#0b1220";
+  tctx.fillRect(0, 0, width, finalHeight);
+
+  tctx.fillStyle = "#26171d";
+  drawRoundRect(tctx, cardX, cardY, cardW, finalHeight - cardY - 32, 36);
+  tctx.fill();
+
+  tctx.drawImage(canvas, 0, 0, width, finalHeight, 0, 0, width, finalHeight);
+
+  const blob = await new Promise((resolve) => trimmed.toBlob(resolve, "image/png"));
+  return new File(
+    [blob],
+    `${(data?.name || "result").replace(/\s+/g, "-")}-${data?.draw || "card"}.png`,
+    { type: "image/png" }
+  );
+}
 
     function buildSharePayload() {
       const url = "https://epnkithsiri-droid.github.io/SL-Lottery-QR-Checker/";
