@@ -1015,7 +1015,7 @@ function renderZodiacBadgeHtml(rawZodiac) {
   const safeLabel = typeof escapeHtml === "function" ? escapeHtml(z.label) : z.label;
   return `
     <span class="zodiac-badge">
-      <img src="${safeSrc}" alt="${safeLabel}" onerror="this.style.display='none'">
+    <img src="${safeSrc}" alt="${safeLabel}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
       <span>${safeLabel}</span>
     </span>
   `;
