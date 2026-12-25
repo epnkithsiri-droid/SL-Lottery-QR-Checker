@@ -1023,7 +1023,15 @@
   cursorY = ballCenterY + radius + 44;
 
   // Special number box (if any)
-  if (Array.isArray(data?.specialNumbers) && data.specialNumbers.length) {
+const drawNameLower = String(data?.name || "").toLowerCase();
+const isBonusBallDraw =
+  drawNameLower.includes("kapruka") || drawNameLower.includes("waasi");
+
+if (
+  !isBonusBallDraw &&
+  Array.isArray(data?.specialNumbers) &&
+  data.specialNumbers.length
+) {
     ctx.fillStyle = "#dc2626";
     drawRoundRect(ctx, 405, cursorY, 270, 74, 37);
     ctx.fill();
