@@ -3,6 +3,7 @@ import path from "node:path";
 
 const RESULTS_PATH = path.resolve("results.json");
 const MANUAL_SECOND_CHANCE_PATH = path.resolve("data/manual-second-chance.json");
+
 function loadManualSecondChance() {
   try {
     if (!fs.existsSync(MANUAL_SECOND_CHANCE_PATH)) return {};
@@ -57,13 +58,16 @@ const KNOWN_PROVIDERS = {
   "ayubo": { name: "Ayubo", provider: "NLB" },
   "lucky-7": { name: "Lucky 7", provider: "NLB" },
 };
+
 function applyManualSecondChance(entry) {
   if (!entry || !manualSecondChance) return entry;
   const keys = [
     `${entry.name}|${entry.draw}|${entry.date}`,
     `${entry.name}|${entry.draw}`,
   ];
-  const matched = keys.map((k) => manualSecondChance[k]).find((v) => v && Array.isArray(v.digits) && v.digits.length);
+  const matched = keys
+    .map((k) => manualSecondChance[k])
+    .find((v) => v && Array.isArray(v.digits) && v.digits.length);
   if (!matched) return entry;
 
   const digits = matched.digits.map((d) => String(d).trim()).filter(Boolean);
@@ -101,6 +105,15 @@ const ZODIAC_PAIRS = [
   ["Pisces", "මීන"],
 ];
 
+function hasZodiacDraw(name = "") {
+  const lower = String(name).toLowerCase();
+  return (
+    lower.includes("lagna") ||
+    lower.includes("wasana") ||
+    lower.includes("handahana")
+  );
+}
+
 function canonicalName(name = "") {
   const trimmed = String(name).trim();
   const lower = trimmed.toLowerCase();
@@ -126,7 +139,7 @@ function isFiveDigitSpecialPattern(val) {
 
 function normalizeFiveDigitArray(val) {
   if (Array.isArray(val)) {
-    const cleaned = val.map(v => String(v).trim()).filter(v => /^\d$/.test(v));
+    const cleaned = val.map((v) => String(v).trim()).filter((v) => /^\d$/.test(v));
     return cleaned.length === 5 ? cleaned : [];
   }
   const s = String(val || "").trim();
@@ -138,8 +151,8 @@ function appendStepSummary(report, parsedDraws = [], addedCount = 0, updatedCoun
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryPath) return;
 
-  const dlbParsed = parsedDraws.filter(d => d.provider === "DLB").length;
-  const nlbParsed = parsedDraws.filter(d => d.provider === "NLB").length;
+  const dlbParsed = parsedDraws.filter((d) => d.provider === "DLB").length;
+  const nlbParsed = parsedDraws.filter((d) => d.provider === "NLB").length;
 
   const lines = [
     "### Lottery Source Fetch Status",
@@ -229,18 +242,15 @@ function extractUniqueDrawLinks(html, defaultProvider = "") {
 function titleFromSlug(slug) {
   return slug
     .split("-")
-    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 }
 
 function extractZodiac(html, text, name = "", draw = "") {
-  const lowerName = String(name).toLowerCase();
-  if (!lowerName.includes("lagna") && !lowerName.includes("wasana")) {
-    return "";
-  }
+  if (!hasZodiacDraw(name)) return "";
 
   const scopedMatch =
-    text.match(new RegExp(`Draw\\s+${draw}[\\s\\S]{0,350}`, "i"))?.[0] || text;
+    text.match(new RegExp(`Draw\\s+${draw}[\\s\\S]{0,450}`, "i"))?.[0] || text;
 
   for (const [en, si] of ZODIAC_PAIRS) {
     if (new RegExp(`\\b${en}\\s*\\/\\s*${si}`, "i").test(scopedMatch)) {
@@ -253,7 +263,7 @@ function extractZodiac(html, text, name = "", draw = "") {
     }
   }
   for (const [en, si] of ZODIAC_PAIRS) {
-    if (new RegExp(`\\b${en}\\b`, "i").test(html)) {
+    if (new RegExp(`\\b${en}\\b`, "i").test(html) || html.includes(si)) {
       return `${en} / ${si}`;
     }
   }
@@ -324,7 +334,7 @@ function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") 
     return matchedBall;
   }
 
-  const numericParts = parts.filter(p => /^\d{1,2}$/.test(p));
+  const numericParts = parts.filter((p) => /^\d{1,2}$/.test(p));
   if (lowerName.includes("kapruka") && numericParts.length >= 5) {
     return numericParts[numericParts.length - 1];
   }
@@ -391,7 +401,7 @@ function parseDrawPage(html, link) {
   if (trailingBall) {
     const normTrailing = trailingBall.replace(/^0+/, "") || "0";
     const exists = specialNumbers.some(
-      n => (String(n).trim().replace(/^0+/, "") || "0") === normTrailing
+      (n) => (String(n).trim().replace(/^0+/, "") || "0") === normTrailing
     );
     if (!exists) {
       specialNumbers.push(trailingBall);
@@ -495,7 +505,7 @@ async function fetchLatestDraws() {
     return { report, draws: [] };
   }
 
-  const existingByKey = new Map(existing.map(item => [makeRecordKey(item), item]));
+  const existingByKey = new Map(existing.map((item) => [makeRecordKey(item), item]));
   const draws = [];
 
   for (const link of balancedLinks.slice(0, MAX_DRAW_PAGES)) {
@@ -509,7 +519,7 @@ async function fetchLatestDraws() {
       ((guessName === "Super Ball" || guessName === "Shanida") &&
         normalizeFiveDigitArray(prev.specialNumbers).length !== 5 &&
         !isFiveDigitSpecialPattern(prev.special_number)) ||
-      (guessName === "Lagna Wasana" && !String(prev.zodiac || "").trim());
+      (hasZodiacDraw(guessName) && !String(prev.zodiac || prev.letter || "").trim());
 
     if (!needsRefresh) continue;
 
@@ -523,7 +533,7 @@ async function fetchLatestDraws() {
       const entry = parseDrawPage(dHtml, link);
       if (entry) {
         applyManualSecondChance(entry);
- draws.push(entry);
+        draws.push(entry);
         console.log("PARSED_DRAW:", JSON.stringify(entry));
       } else {
         console.log("SKIPPED_DRAW:", JSON.stringify({ url: link.url, reason: "incomplete_parse" }));
@@ -554,11 +564,11 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
   const draw = String(incomingItem.draw || prev.draw || "").trim();
   const date = incomingItem.date || prev.date;
 
-  const isLagna = name.toLowerCase().includes("lagna") || name.toLowerCase().includes("wasana");
-  const zodiac = isLagna
-    ? String(incomingItem.zodiac || prev.zodiac || "").trim()
-    : "";
-  const letter = zodiac ? "" : String(incomingItem.letter || prev.letter || "").trim();
+  const isZodiacDraw = hasZodiacDraw(name);
+  const rawZodiac = String(incomingItem.zodiac || prev.zodiac || "").trim();
+  const rawLetter = String(incomingItem.letter || prev.letter || "").trim();
+  const zodiac = isZodiacDraw ? (rawZodiac || rawLetter) : "";
+  const letter = isZodiacDraw ? (rawLetter || rawZodiac) : rawLetter;
 
   const isKapruka = name.toLowerCase().includes("kapruka");
   const isWaasi = name.toLowerCase().includes("waasi");
@@ -597,7 +607,7 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
         : Array.isArray(prev.specialNumbers)
         ? prev.specialNumbers
         : [];
-      specialNumbers = fallbackArr.map(n => String(n).trim()).filter(Boolean);
+      specialNumbers = fallbackArr.map((n) => String(n).trim()).filter(Boolean);
       special_number =
         String(incomingItem.special_number || prev.special_number || "").trim() ||
         specialNumbers.join(" ");
@@ -614,6 +624,12 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
           incomingItem.promotional_2 || prev.promotional_2 || "",
         ].filter(Boolean);
 
+  const bonusVal =
+    incomingItem.bonus ??
+    prev.bonus ??
+    incomingItem.bonus_number ??
+    prev.bonus_number;
+
   return {
     name,
     provider,
@@ -625,18 +641,7 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     ...(special_number ? { special_number } : {}),
     letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
     specialNumbers,
-    
-    ...( (incomingItem.bonus ?? prevItem.bonus ?? incomingItem.bonus_number ?? prevItem.bonus_number)
-      ? {
-          bonus: String(
-            incomingItem.bonus ??
-              prevItem.bonus ??
-              incomingItem.bonus_number ??
-              prevItem.bonus_number
-          ).trim(),
-        }
-      : {} ),
-    
+    ...(bonusVal ? { bonus: String(bonusVal).trim() } : {}),
     ...(promoList.length ? { promotionalNumbers: promoList } : {}),
     ...(incomingItem.secondChance || prev.secondChance
       ? { secondChance: incomingItem.secondChance || prev.secondChance }
@@ -686,16 +691,16 @@ async function syncMain() {
   }
 
   appendStepSummary(report, incoming, addedCount, updatedCount);
-  let manualUpdatedCount = 0;
-for (const item of existing) {
-  const before = JSON.stringify(item.secondChance || null);
-  applyManualSecondChance(item);
-  const after = JSON.stringify(item.secondChance || null);
-  if (before !== after) manualUpdatedCount += 1;
-}
-  
 
- if (addedCount > 0 || updatedCount > 0 || manualUpdatedCount > 0) {
+  let manualUpdatedCount = 0;
+  for (const item of existing) {
+    const before = JSON.stringify(item.secondChance || null);
+    applyManualSecondChance(item);
+    const after = JSON.stringify(item.secondChance || null);
+    if (before !== after) manualUpdatedCount += 1;
+  }
+
+  if (addedCount > 0 || updatedCount > 0 || manualUpdatedCount > 0) {
     fs.writeFileSync(RESULTS_PATH, JSON.stringify(existing, null, 2) + "\n", "utf8");
     console.log(`Added ${addedCount} new draw entries, updated ${updatedCount} existing entries.`);
   } else {
