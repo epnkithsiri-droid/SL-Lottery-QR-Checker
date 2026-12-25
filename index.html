@@ -1643,15 +1643,7 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
 
       let html = `<div class="balls-row">`;
      const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
-if (letter) {
-  const styleAttr = effectiveLetterColor
-    ? `background:${escapeHtml(effectiveLetterColor)};border-color:${escapeHtml(effectiveLetterColor)};color:#fff;`
-    : "";
-  html += renderLetterOrZodiacHtml(
-    { letter, zodiac: safeMeta.zodiac || letter },
-    styleAttr
-  );
-}
+
 
       const firstTok = String(tokens[0] || "").trim();
       const loopTokens =
@@ -1848,7 +1840,7 @@ if (letter) {
           <div class="ticket-card-title">${escapeHtml(matchedItem.name)}</div>
           <div class="ticket-meta">Draw No: <b>${escapeHtml(matchedItem.draw)}</b> | Date: <b>${escapeHtml(matchedItem.date || "-")}</b></div>
           ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
-          ${zodiacHtml}
+          ${zodiacHtml || (matchedItem?.letter ? renderZodiacBadgeHtml(matchedItem.zodiac || matchedItem.letter) : "")}
           ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, meta)}
           ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
           ${renderPromotionalBoxes(matchedItem)}
