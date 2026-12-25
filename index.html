@@ -1020,7 +1020,26 @@ function renderZodiacBadgeHtml(rawZodiac) {
     </span>
   `;
 }
+function renderLetterOrZodiacHtml(entry, styleAttr = "") {
+  const raw = entry?.zodiac || entry?.letter || entry?.lagna || "";
+  const z = typeof getZodiacInfo === "function" ? getZodiacInfo(raw) : null;
 
+  if (z && z.src) {
+    const safeSrc = typeof escapeHtml === "function" ? escapeHtml(z.src) : z.src;
+    const safeLabel = typeof escapeHtml === "function"
+      ? escapeHtml(z.label || raw)
+      : String(raw);
+    return `
+      <span class="letter-ball zodiac-letter-ball" style="${styleAttr}">
+        <img src="${safeSrc}" alt="${safeLabel}" class="zodiac-ball-img" onerror="this.style.display='none'">
+        <span>${safeLabel}</span>
+      </span>
+    `;
+  }
+
+  const safeText = typeof escapeHtml === "function" ? escapeHtml(raw) : String(raw);
+  return `<span class="letter-ball" style="${styleAttr}">${safeText}</span>`;
+}
 const zodiacImageCache = new Map();
 
 function loadZodiacImage(src) {
