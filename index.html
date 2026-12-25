@@ -306,6 +306,22 @@
       min-width: 44px;
       border: 3px solid #111827;
     }
+  .letter-ball.zodiac-letter-ball {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  width: auto;
+  height: auto;
+}
+.zodiac-ball-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+   
     .num-ball {
       width: 44px;
       height: 44px;
@@ -1607,10 +1623,16 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
       
 
       let html = `<div class="balls-row">`;
-      const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
-      if (letter) {
-        html += `<span class="letter-ball"${letterStyle}>${escapeHtml(letter)}</span>`;
-      }
+     const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
+if (letter) {
+  const styleAttr = effectiveLetterColor
+    ? `background:${escapeHtml(effectiveLetterColor)};border-color:${escapeHtml(effectiveLetterColor)};color:#fff;`
+    : "";
+  html += renderLetterOrZodiacHtml(
+    { letter, zodiac: safeMeta.zodiac || letter },
+    styleAttr
+  );
+}
 
       const firstTok = String(tokens[0] || "").trim();
       const loopTokens =
