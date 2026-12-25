@@ -915,28 +915,80 @@ const ZODIAC_ITEMS = {
 
 function getZodiacInfo(raw) {
   const clean = String(raw || "").trim();
+  if (!clean) return null;
   const lower = clean.toLowerCase();
+
   const siMap = {
-    "මේෂ": "aries", "වෘෂභ": "taurus", "මිථුන": "gemini", "කටක": "cancer",
-    "සිංහ": "leo", "කන්‍යා": "virgo", "තුලා": "libra", "වෘශ්චික": "scorpio",
-    "ධනු": "sagittarius", "මකර": "capricorn", "කුම්භ": "aquarius", "මීන": "pisces"
+    "මේෂ": "aries",
+    "වෘෂභ": "taurus",
+    "මිථුන": "gemini",
+    "කටක": "cancer",
+    "සිංහ": "leo",
+    "කන්‍යා": "virgo",
+    "තුලා": "libra",
+    "වෘශ්චික": "scorpio",
+    "ධනු": "sagittarius",
+    "මකර": "capricorn",
+    "කුම්භ": "aquarius",
+    "මීන": "pisces",
   };
 
-  let key = ZODIAC_ITEMS[lower] ? lower : siMap[clean];
-  if (!key) {
-    const match = Object.entries(ZODIAC_ITEMS).find(([, v]) =>
-      lower.includes(v.en.toLowerCase()) || clean.includes(v.si)
-    );
-    if (match) key = match[0];
-  }
-  if (!key) return null;
+  const taMap = {
+    "மேஷம்": "aries",
+    "ரிஷபம்": "taurus",
+    "மிதுனம்": "gemini",
+    "கடகம்": "cancer",
+    "சிம்மம்": "leo",
+    "கன்னி": "virgo",
+    "துலாம்": "libra",
+    "விருச்சிகம்": "scorpio",
+    "தனுசு": "sagittarius",
+    "மகரம்": "capricorn",
+    "கும்பம்": "aquarius",
+    "மீனம்": "pisces",
+  };
 
-  const item = ZODIAC_ITEMS[key];
+  let key = ZODIAC_ITEMS[lower] ? lower : siMap[clean] || taMap[clean];
+
+  if (!key) {
+    for (const [k, v] of Object.entries(ZODIAC_ITEMS)) {
+      const en = String(v?.en || "").toLowerCase();
+      const si = String(v?.si || "");
+      if ((en && lower.includes(en)) || (si && clean.includes(si))) {
+        key = k;
+        break;
+      }
+    }
+  }
+
+  if (!key) {
+    for (const [si, k] of Object.entries(siMap)) {
+      if (clean.includes(si)) {
+        key = k;
+        break;
+      }
+    }
+  }
+
+  if (!key) {
+    for (const [ta, k] of Object.entries(taMap)) {
+      if (clean.includes(ta)) {
+        key = k;
+        break;
+      }
+    }
+  }
+
+  const item = key ? ZODIAC_ITEMS[key] : null;
+  if (!item) return null;
+
+  const file = item.file || `${key}.png`;
   return {
     key,
-    ...item,
-    label: `${item.si} (${item.en})`,
-    src: `./assets/zodiac/${item.file}`
+    en: item.en,
+    si: item.si,
+    label: `${item.en} / ${item.si}`,
+    src: file.startsWith("./") || file.startsWith("/") ? file : `./assets/zodiac/${file}`,
   };
 }
 
