@@ -877,7 +877,7 @@
     async function buildResultCardPngFile(data) {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
-      canvas.height = 1350;
+      canvas.height = 1020;
       const ctx = canvas.getContext("2d");
 
       // Background
@@ -887,7 +887,7 @@
       // Card container
       ctx.fillStyle = "#26171d";
       ctx.beginPath();
-      ctx.roundRect(60, 90, 960, 1140, 36);
+      ctx.roundRect(60, 90, 960, 880, 36);
       ctx.fill();
 
       // Title & meta
@@ -1072,12 +1072,12 @@
         : [];
 
     if (scDigits.length) {
-        const stripY = 995;
+        const stripY = 735;
         ctx.fillStyle = "#fef2f2";
         ctx.strokeStyle = "#b91c1c";
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(110, stripY, 860, 115, 20);
+        ctx.roundRect(110, stripY, 860, 110, 20);
         ctx.fill();
         ctx.stroke();
 
@@ -1120,7 +1120,7 @@
       ctx.font = "28px sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      ctx.fillText("epnkithsiri-droid.github.io/SL-Lottery-QR-Checker", 540, 1175);
+      ctx.fillText("epnkithsiri-droid.github.io/SL-Lottery-QR-Checker", 540, 915);
 
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       return new File([blob], `${(data.name || "result").replace(/\s+/g, "-")}-${data.draw || "card"}.png`, {
