@@ -1377,6 +1377,25 @@ if (
       const specialNums = Array.isArray(safeMeta.specialNumbers)
         ? safeMeta.specialNumbers.map(n => String(n).trim().padStart(2, "0")).filter(Boolean)
         : [];
+const drawLabelForUi = String(safeMeta?.name || "").toLowerCase();
+const isBonusBallUi =
+  drawLabelForUi.includes("kapruka") || drawLabelForUi.includes("waasi");
+
+if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
+  for (const sp of specialNums) {
+    const cleanSp = String(sp || "").trim();
+    const paddedSp = /^\d+$/.test(cleanSp) ? cleanSp.padStart(2, "0") : cleanSp;
+    const exists = tokens.some((t) => {
+      const ct = String(t || "").trim();
+      const pt = /^\d+$/.test(ct) ? ct.padStart(2, "0") : ct;
+      return ct === cleanSp || pt === paddedSp;
+    });
+    if (cleanSp && !exists) {
+      tokens.push(cleanSp);
+    }
+  }
+}
+      
       const isSuperBall =
         String(safeMeta.provider || "").toUpperCase() === "DLB" &&
         String(safeMeta.name || "").toLowerCase().includes("super ball");
@@ -1392,6 +1411,8 @@ if (
       const letterStyle = effectiveLetterColor
         ? ` style="background:${escapeHtml(effectiveLetterColor)};border-color:${escapeHtml(effectiveLetterColor)};color:#fff;"`
         : "";
+      
+      
 
       let html = `<div class="balls-row">`;
       const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
