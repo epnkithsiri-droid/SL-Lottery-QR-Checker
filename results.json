@@ -18,7 +18,7 @@
     "letter": "J",
     "winning_numbers": "49 50 54 63",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["7","0","5","1","2"],
     "specialColor": null
   },
   {
@@ -52,7 +52,7 @@
     "letter": "U",
     "winning_numbers": "11 13 32 39",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["2","1","0","4","5"],
     "specialColor": null
   },
   {
