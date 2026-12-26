@@ -19,7 +19,17 @@
     "winning_numbers": "49 50 54 63",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": null
+    "specialColor": null,
+    "secondChance": {
+      "label": "Lucky Chance / 2nd Chance",
+      "digits": [
+        "7",
+        "0",
+        "5",
+        "1",
+        "2"
+      ]
+    }
   },
   {
     "name": "Lagna Wasana",
@@ -53,7 +63,17 @@
     "winning_numbers": "11 13 32 39",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": null
+    "specialColor": null,
+    "secondChance": {
+      "label": "Super Cash / 2nd Chance",
+      "digits": [
+        "2",
+        "1",
+        "0",
+        "4",
+        "5"
+      ]
+    }
   },
   {
     "name": "Ada Kotipathi",
