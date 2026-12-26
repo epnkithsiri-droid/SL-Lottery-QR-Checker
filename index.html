@@ -1711,7 +1711,9 @@ const effectiveSpecialColor = isJayaNoSpecialBall ? "" : specialColor;
      const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
 
 
-     const loopTokens = tokens;
+     const loopTokens = isLagna
+  ? displayTokens.filter((t) => /^\d+$/.test(String(t).trim())).slice(-4)
+  : displayTokens;
 
       loopTokens.forEach((tok, idx) => {
         const isLast = idx === loopTokens.length - 1;
