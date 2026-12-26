@@ -1743,7 +1743,11 @@ if (
 
     function renderSpecialNumberBox(specialStr, drawNum) {
       if (!specialStr || !String(specialStr).trim()) return "";
-      const digits = String(specialStr).replace(/\s+/g, "").split("");
+      const cleanSpecial = String(specialStr).trim();
+if (/^(special\s*draw|none|null|undefined|-)$/i.test(cleanSpecial)) {
+  return "";
+}
+      const digits = cleanSpecial.replace(/\s+/g, "").split("");
       const is25k = ["3376", "3379", "3380", "3386"];
 const labelText = is25k.includes(String(drawNum || "").trim())
   ? "රු. 25,000/- සඳහා විශේෂ අංකය"
