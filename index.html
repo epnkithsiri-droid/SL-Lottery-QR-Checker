@@ -1858,7 +1858,7 @@ const labelText = is25k.includes(String(drawNum || "").trim())
           <div class="ticket-meta">Draw No: <b>${escapeHtml(matchedItem.draw)}</b> | Date: <b>${escapeHtml(matchedItem.date || "-")}</b></div>
           ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
           ${zodiacHtml || (matchedItem?.letter ? renderZodiacBadgeHtml(matchedItem.zodiac || matchedItem.letter) : "")}
-          ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, meta)}
+          ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, matchedItem)}
           ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
           ${renderPromotionalBoxes(matchedItem)}
           <div class="action-row">
