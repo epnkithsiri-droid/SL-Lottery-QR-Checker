@@ -695,3 +695,82 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     ...(Array.isArray(subDraws) && subDraws.length ? { subDraws } : {}),
     ...(special_number ? { special_number } : {}),
     letterColor: incomingItem.letterColor || prev
+letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
+    specialNumbers,
+    ...(promoList.length ? { promotionalNumbers: promoList } : {}),
+    ...(bonusVal !== undefined ? { bonus: bonusVal } : {}),
+    specialColor:
+      incomingItem.specialColor !== undefined
+        ? incomingItem.specialColor
+        : prev.specialColor ?? (isKapruka ? "#fb7185" : null),
+    ...(prev.secondChance || incomingItem.secondChance
+      ? { secondChance: incomingItem.secondChance || prev.secondChance }
+      : {}),
+  };
+}
+
+function sortDrawsDesc(list) {
+  return [...list].sort((a, b) => {
+    const da = String(a.date || "");
+    const db = String(b.date || "");
+    if (da !== db) return db.localeCompare(da);
+    const na = Number(normalizeDrawKey(a.draw)) || 0;
+    const nb = Number(normalizeDrawKey(b.draw)) || 0;
+    return nb - na;
+  });
+}
+
+function writeResultsSafe(filePath, items) {
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new Error("Refusing to write empty results.json");
+  }
+  for (const item of items) {
+    validateEntry(item);
+  }
+  const serialized = JSON.stringify(items, null, 2) + "\n";
+  JSON.parse(serialized);
+  const tmpPath = `${filePath}.tmp`;
+  fs.writeFileSync(tmpPath, serialized, "utf8");
+  fs.renameSync(tmpPath, filePath);
+}
+
+async function main() {
+  const { report, draws } = await fetchLatestDraws();
+
+  const mergedByKey = new Map(
+    existing.map((item) => [makeRecordKey(item), { ...item }])
+  );
+
+  for (const incoming of draws) {
+    const key = makeRecordKey(incoming);
+    const prev = mergedByKey.get(key);
+    const merged = mergeNormalizedRecord(incoming, prev);
+    applyManualSecondChance(merged);
+    validateEntry(merged);
+    mergedByKey.set(key, merged);
+  }
+
+  const finalList = sortDrawsDesc(Array.from(mergedByKey.values()));
+
+  console.log(
+    "SYNC_SUMMARY:",
+    JSON.stringify({
+      ok: report.ok,
+      fetchedNewOrRefreshed: draws.length,
+      totalRecords: finalList.length,
+      dryRun: DRY_RUN,
+    })
+  );
+
+  if (!DRY_RUN && draws.length > 0) {
+    writeResultsSafe(RESULTS_PATH, finalList);
+    console.log("WROTE_RESULTS_JSON:", RESULTS_PATH);
+  } else {
+    console.log("SKIPPED_WRITE:", { dryRun: DRY_RUN, drawsCount: draws.length });
+  }
+}
+
+main().catch((err) => {
+  console.error("SYNC_FAILED:", err?.stack || err?.message || String(err));
+  process.exit(1);
+});
