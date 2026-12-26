@@ -1,4 +1,4 @@
- {
+{
   "Super Ball|3385|2026-12-24": {
     "label": "Lucky Chance / 2nd Chance",
     "digits": ["7", "9", "1", "5", "9"]
@@ -10,6 +10,10 @@
   "Super Ball|3386|2026-12-25": {
     "label": "Lucky Chance / 2nd Chance",
     "digits": ["2", "8", "4", "6", "7"]
+  },
+  "Shanida|5547|2026-12-25": {
+    "label": "Lucky Chance / 2nd Chance",
+    "digits": ["9", "2", "6", "6", "3"]
   }
 }
   
