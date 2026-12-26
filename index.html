@@ -1594,7 +1594,8 @@ if (
       const raw = String(winningStr || "").trim();
       if (!raw) return "";
       const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
-      const isAdaSampatha = String(safeMeta.name || "").toLowerCase().includes("ada sampatha");
+     const safeMeta = meta || {};
+const isAdaSampatha = String(safeMeta.name || "").toLowerCase().includes("ada sampatha");
 if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.length >= 2) {
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
   const rowsHtml = safeMeta.subDraws
@@ -1608,14 +1609,11 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
     .join("");
   return `<div class="ada-subdraws-wrap">${rowsHtml}</div>`;
 }
-
 const rawLetter = String(safeMeta.letter || "").trim();
 if (rawLetter && !tokens.some((t) => String(t).toLowerCase() === rawLetter.toLowerCase())) {
   tokens.unshift(rawLetter);
 }
       const isPurple = String(drawNum) === "1206";
-
-      const safeMeta = meta || {};
       const isKapruka =
         String(safeMeta.name || "").toLowerCase().includes("kapruka") ||
         ["2552", "2553", "2554", "2555", "2556", "2557"].includes(String(drawNum).trim());
