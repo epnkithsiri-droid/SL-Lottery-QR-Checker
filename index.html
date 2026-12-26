@@ -1579,16 +1579,42 @@ if (
       };
     }
 
-    function resolveSpecialNumber(item = {}) {
-      const drawNum = String(item.draw || "").trim();
-      if (item.special_number && String(item.special_number).trim()) {
-        return String(item.special_number).trim();
-      }
-      if (Array.isArray(item.specialNumbers) && item.specialNumbers.length) {
-        return item.specialNumbers.map(n => String(n).trim()).filter(Boolean).join(" ");
-      }
-      return SPECIAL_FALLBACKS[drawNum] || "";
+   function resolveSpecialNumber(item = {}) {
+  const drawNum = String(item.draw || "").trim();
+  if (item.special_number && String(item.special_number).trim()) {
+    return String(item.special_number).trim();
+  }
+  if (Array.isArray(item.specialNumbers) && item.specialNumbers.length) {
+    return item.specialNumbers.map(n => String(n).trim()).filter(Boolean).join(" ");
+  }
+
+  const manualMap =
+    window.manualSecondChanceMap ||
+    window.manualSecondChanceData ||
+    window.MANUAL_SECOND_CHANCE ||
+    {};
+
+  const name = String(item.name || "").trim();
+  const date = String(item.date || "").trim();
+  const keys = [
+    `${name}|${drawNum}|${date}`,
+    `${name}|${drawNum}`,
+    drawNum
+  ];
+
+  for (const k of keys) {
+    const entry = manualMap[k];
+    if (!entry) continue;
+    if (Array.isArray(entry.digits) && entry.digits.length) {
+      return entry.digits.map(d => String(d).trim()).filter(Boolean).join(" ");
     }
+    if (entry.special_number) {
+      return String(entry.special_number).trim();
+    }
+  }
+
+  return (typeof SPECIAL_FALLBACKS !== "undefined" && SPECIAL_FALLBACKS[drawNum]) || "";
+}
 
     function renderWinningBalls(winningStr, specialVal, drawNum, meta = {}) {
       const raw = String(winningStr || "").trim();
