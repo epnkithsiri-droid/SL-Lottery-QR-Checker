@@ -1578,7 +1578,16 @@ if (
         drawDate: found ? (found.date || "") : getLatestRecordDate()
       };
     }
-
+(function loadManualSecondChance() {
+  fetch("./data/manual-second-chance.json?t=" + Date.now())
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((data) => {
+      window.manualSecondChanceMap = data || {};
+    })
+    .catch(() => {
+      window.manualSecondChanceMap = window.manualSecondChanceMap || {};
+    });
+})();
    function resolveSpecialNumber(item = {}) {
   const drawNum = String(item.draw || "").trim();
   if (item.special_number && String(item.special_number).trim()) {
