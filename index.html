@@ -1632,13 +1632,19 @@ const tokens = rawTokens.filter((t) => {
 const isAdaSampatha = String(safeMeta.name || "").toLowerCase().includes("ada sampatha");
 if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.length >= 2) {
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
+  const letter = String(safeMeta.letter || "").trim();
   const rowsHtml = safeMeta.subDraws
-    .map((row) => {
+    .map((row, idx, arr) => {
       const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
       const balls = nums
         .map((n) => `<span class="ball">${esc(String(n).trim())}</span>`)
         .join("");
-      return `<div class="balls-row ada-sub-row">${balls}</div>`;
+      const isLastRow = idx === arr.length - 1;
+      const letterHtml =
+        isLastRow && letter
+          ? `<span class="ball letter-box">${esc(letter.toUpperCase())}</span>`
+          : "";
+      return `<div class="balls-row ada-sub-row">${balls}${letterHtml}</div>`;
     })
     .join("");
   return `<div class="ada-subdraws-wrap">${rowsHtml}</div>`;
