@@ -1628,7 +1628,15 @@ if (
     function renderWinningBalls(winningStr, specialVal, drawNum, meta = {}) {
       const raw = String(winningStr || "").trim();
       if (!raw) return "";
-      const tokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
+      const rawTokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
+const tokens = rawTokens.filter((t) => {
+  const s = String(t || "").trim();
+  if (!s || s === "/" || s === "|") return false;
+  if (/^(cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces|aries|taurus|gemini)$/i.test(s)) {
+    return false;
+  }
+  return true;
+});
      const safeMeta = meta || {};
 const isAdaSampatha = String(safeMeta.name || "").toLowerCase().includes("ada sampatha");
 if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.length >= 2) {
