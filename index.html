@@ -1620,14 +1620,13 @@ if (
       const raw = String(winningStr || "").trim();
       if (!raw) return "";
       const rawTokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
-const tokens = rawTokens.filter((t) => {
-  const s = String(t || "").trim();
-  if (!s || /^[\/|.,\-–—]+$/.test(s)) return false;
-  if (/^(cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces|aries|taurus|gemini|කන්‍යා|මේෂ|වෘෂභ|මිථුන|කටක|සිංහ|තුලා|වෘශ්චික|ධනු|මකර|කුම්භ|මීන)$/i.test(s)) {
-    return false;
-  }
-  return true;
-});
+const isZodiacToken = (val) => {
+  const v = String(val || "").trim().toLowerCase();
+  if (!v || /^[\/|.,\-–—]+$/.test(v)) return true;
+  return /^(cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces|aries|taurus|gemini|කන්‍යා|මේෂ|වෘෂභ|මිථුන|කටක|සිංහ|තුලා|වෘශ්චික|ධනු|මකර|කුම්භ|මීන)$/i.test(v);
+};
+
+const tokens = rawTokens.filter((t) => !isZodiacToken(t));
      const safeMeta = meta || {};
 const isAdaSampatha = String(safeMeta.name || "").toLowerCase().includes("ada sampatha");
 if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.length >= 2) {
