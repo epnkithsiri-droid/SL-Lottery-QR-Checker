@@ -1759,16 +1759,31 @@ const isSpecialMatch =
       return html;
     }
 
-    function renderSpecialNumberBox(specialStr, drawNum) {
+    function renderSpecialNumberBox(specialStr, drawNum, itemMeta) {
       if (!specialStr || !String(specialStr).trim()) return "";
       const cleanSpecial = String(specialStr).trim();
 if (/^(special\s*draw|none|null|undefined|-)$/i.test(cleanSpecial)) {
   return "";
 }
       const digits = cleanSpecial.replace(/\s+/g, "").split("");
-     const draw = String(drawNum || "").trim();
+    const draw = String(drawNum || "").trim();
+const metaText = typeof itemMeta === "string"
+  ? itemMeta
+  : [
+      itemMeta?.name,
+      itemMeta?.lottery,
+      itemMeta?.label,
+      itemMeta?.secondChance?.label
+    ].filter(Boolean).join(" ").toLowerCase();
+
 const legacy25k = ["3376", "3379", "3380", "3386", "3387"];
-const is25kDraw = legacy25k.includes(draw) || (/^33\d{2}$/.test(draw) && Number(draw) >= 3387);
+const is25kDraw =
+  metaText.includes("25,000") ||
+  metaText.includes("super cash") ||
+  metaText.includes("super ball") ||
+  legacy25k.includes(draw) ||
+  (/^33\d{2}$/.test(draw) && Number(draw) >= 3387);
+
 const labelText = is25kDraw
   ? "රු. 25,000/- සඳහා විශේෂ අංකය"
   : "රු. 50,000/- සඳහා විශේෂ අංකය";
@@ -1963,6 +1978,7 @@ const safeSpecialVal =
             : ""}
           <div class="raw-qr"><b>Scan / Search Data:</b> ${escapeHtml(cleanQR)}</div>
         `;
+        function renderSpecialNumberBox(specialStr, drawNum, itemMeta) {
 
         const ballsRowText = (
           resultDiv.querySelector('.balls-row')?.innerText || ''
