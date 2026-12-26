@@ -1679,6 +1679,10 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
         String(safeMeta.name || "").toLowerCase().includes("super ball");
 
       const specialColor = safeMeta.specialColor || "#e11d48";
+      const isJayaNoSpecialBall =
+  /jaya/i.test(String(safeMeta.name || "")) &&
+  (!String(specialVal || "").trim() || String(drawNum || "").trim() === "680");
+const effectiveSpecialColor = isJayaNoSpecialBall ? "" : specialColor;
       const rawLetterColor = String(safeMeta.letterColor || "").trim().toLowerCase();
       const isDarkMode = document.body.classList.contains("dark-mode");
       const effectiveLetterColor =
@@ -1718,7 +1722,14 @@ if (
   return;
 }
         const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
-        const isSpecialMatch = !isSuperBall && (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
+        const isJayaNoSpecialMatch =
+  /jaya/i.test(String(safeMeta.name || "")) &&
+  String(drawNum || "").trim() === "680";
+
+const isSpecialMatch =
+  !isSuperBall &&
+  !isJayaNoSpecialMatch &&
+  (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
 
         if (/^[A-Za-z]+$/.test(cleanTok)) {
           html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
