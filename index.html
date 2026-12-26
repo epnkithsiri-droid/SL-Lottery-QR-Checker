@@ -1881,10 +1881,19 @@ const labelText = is25k.includes(String(drawNum || "").trim())
 
         const dayName = getSinhalaDayName(matchedItem.date);
         const specialVal = resolveSpecialNumber(matchedItem);
-        const hasZodiac = Boolean(matchedItem.zodiac && String(matchedItem.zodiac).trim());
-
+        
+const MANUAL_ZODIAC_FALLBACK = {
+  "suba-dawasak:528": "Aquarius / කුම්භ"
+};
+const subaKey = `${String(matchedItem?.name || "").trim().toLowerCase().replace(/\s+/g, "-")}:${String(matchedItem?.draw || "").trim()}`;
+const effectiveZodiac =
+  matchedItem?.zodiac ||
+  matchedItem?.lagna ||
+  MANUAL_ZODIAC_FALLBACK[subaKey] ||
+  "";
+const hasZodiac = Boolean(effectiveZodiac);
        const zodiacHtml = hasZodiac
-  ? renderZodiacBadgeHtml(matchedItem.zodiac)
+  ? renderZodiacBadgeHtml(effectiveZodiac)
   : "";
 
         const meta = {
