@@ -1649,8 +1649,9 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
     .join("");
   return `<div class="ada-subdraws-wrap">${rowsHtml}</div>`;
 }
+const isHandahana = String(safeMeta.name || "").toLowerCase().includes("handahana");
 const rawLetter = String(safeMeta.letter || "").trim();
-if (rawLetter && !tokens.some((t) => String(t).toLowerCase() === rawLetter.toLowerCase())) {
+if (!isHandahana && rawLetter && !tokens.some((t) => String(t).toLowerCase() === rawLetter.toLowerCase())) {
   tokens.unshift(rawLetter);
 }
       const isPurple = String(drawNum) === "1206";
