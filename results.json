@@ -2415,9 +2415,10 @@
     "draw": "3386",
     "date": "2026-12-25",
     "letter": "U",
-    "winning_numbers": "19 43 46 61",
+   "winning_numbers": "19 43 46 61",
+    "special_number": "2 8 4 6 7",
     "letterColor": "#111827",
-    "specialNumbers": [],
+    "specialNumbers": ["2", "8", "4", "6", "7"],
     "specialColor": "#dc2626"
   },
   {
