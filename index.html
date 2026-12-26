@@ -1627,7 +1627,7 @@ const isZodiacToken = (val) => {
 };
 
 const tokens = rawTokens.filter((t) => !isZodiacToken(t));
-  const isLagna = /lagna/i.test(String(meta?.name || ""));
+  const isLagna = /lagna/i.test(String(safeMeta.name || ""));
 const displayTokens = isLagna
   ? tokens.filter((t) => /^\d+$/.test(String(t).trim())).slice(-4)
   : tokens;    
