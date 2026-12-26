@@ -1023,22 +1023,13 @@ function renderZodiacBadgeHtml(rawZodiac) {
 function renderLetterOrZodiacHtml(entry, styleAttr = "") {
   const raw = entry?.zodiac || entry?.letter || entry?.lagna || "";
   const z = typeof getZodiacInfo === "function" ? getZodiacInfo(raw) : null;
-
   if (z && z.src) {
-    const safeSrc = typeof escapeHtml === "function" ? escapeHtml(z.src) : z.src;
-    const safeLabel = typeof escapeHtml === "function"
-      ? escapeHtml(z.label || raw)
-      : String(raw);
-    return `
-      <span class="letter-ball zodiac-letter-ball" style="${styleAttr}">
-        <img src="${safeSrc}" alt="${safeLabel}" class="zodiac-ball-img" onerror="this.style.display='none'">
-        <span>${safeLabel}</span>
-      </span>
-    `;
+    return "";
   }
-
-  const safeText = typeof escapeHtml === "function" ? escapeHtml(raw) : String(raw);
-  return `<span class="letter-ball" style="${styleAttr}">${safeText}</span>`;
+  const letter = String(entry?.letter || "").trim();
+  if (!letter) return "";
+  const safeLetter = typeof escapeHtml === "function" ? escapeHtml(letter) : letter;
+  return `<span class="ball letter-ball"${styleAttr}>${safeLetter}</span>`;
 }
 const zodiacImageCache = new Map();
 
