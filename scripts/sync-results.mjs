@@ -694,7 +694,7 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     winning_numbers: String(incomingItem.winning_numbers || prev.winning_numbers || "").trim(),
     ...(Array.isArray(subDraws) && subDraws.length ? { subDraws } : {}),
     ...(special_number ? { special_number } : {}),
-    letterColor: incomingItem.letterColor || prev
+    
 letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
     specialNumbers,
     ...(promoList.length ? { promotionalNumbers: promoList } : {}),
