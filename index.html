@@ -1921,7 +1921,7 @@ const safeSpecialVal =
           <div class="ticket-meta">Draw No: <b>${escapeHtml(matchedItem.draw)}</b> | Date: <b>${escapeHtml(matchedItem.date || "-")}</b></div>
           ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
           ${zodiacHtml || (matchedItem?.letter ? renderZodiacBadgeHtml(matchedItem.zodiac || matchedItem.letter) : "")}
-          ${renderWinningBalls(matchedItem.winning_numbers, sefeSpecialVal, matchedItem.draw, matchedItem)}
+          ${renderWinningBalls(matchedItem.winning_numbers, safeSpecialVal, matchedItem.draw, matchedItem)}
           ${(/jaya/i.test(String(matchedItem?.name || "")) && String(matchedItem?.draw || "").trim() === "680") ? "" : renderSpecialNumberBox(safeSpecialVal, matchedItem.draw)}
           ${renderPromotionalBoxes(matchedItem)}
           <div class="action-row">
