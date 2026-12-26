@@ -2286,16 +2286,22 @@
     "specialNumbers": [],
     "specialColor": "#dc2626"
   },
-  {
-    "name": "Ada Sampatha",
-    "provider": "NLB",
-    "draw": "987",
-    "date": "2026-12-25",
-    "winning_numbers": "1 7 0 1 7 0",
-    "letterColor": "#111827",
-    "specialNumbers": [],
-    "specialColor": "#dc2626"
-  },
+{
+  "name": "Ada Sampatha",
+  "provider": "NLB",
+  "draw": "987",
+  "date": "2026-12-25",
+  "letter": "E",
+  "winning_numbers": "1 7 0 1 7 0",
+  "subDraws": [
+    ["1", "7"],
+    ["0", "1", "7"],
+    ["0", "0", "1", "7"]
+  ]
+  "letterColor": "#111827",
+  "specialNumbers": [],
+  "specialColor": "#dc2626"
+}
   {
     "name": "Jaya Sampatha",
     "provider": "DLB",
