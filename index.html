@@ -1662,11 +1662,7 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
      const letter = safeMeta.letter ? String(safeMeta.letter).trim() : "";
 
 
-      const firstTok = String(tokens[0] || "").trim();
-      const loopTokens =
-        letter && /^[A-Za-z]+$/.test(firstTok) && firstTok.toUpperCase() === letter.toUpperCase()
-          ? tokens.slice(1)
-          : tokens;
+     const loopTokens = tokens;
 
       loopTokens.forEach((tok, idx) => {
         const isLast = idx === loopTokens.length - 1;
