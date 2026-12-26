@@ -1698,10 +1698,10 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
     function renderSpecialNumberBox(specialStr, drawNum) {
       if (!specialStr || !String(specialStr).trim()) return "";
       const digits = String(specialStr).replace(/\s+/g, "").split("");
-      const is25k = ["3376", "3379", "3380", "3381"].includes(String(drawNum).trim());
-      const labelText = is25k
-        ? "රු. 25,000/- සඳහා විශේෂ අංකය"
-        : "රු. 50,000/- සඳහා විශේෂ අංකය";
+      const is25k = ["3376", "3379", "3380", "3386"];
+const labelText = is25k.includes(String(drawNum || "").trim())
+  ? "රු. 25,000/- සඳහා විශේෂ අංකය"
+  : "රු. 50,000/- සඳහා විශේෂ අංකය";
 
       return `
         <div id="special-panel" class="special-box" style="display: none;">
