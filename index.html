@@ -1702,13 +1702,18 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
         const isLast = idx === loopTokens.length - 1;
         const cleanTok = String(tok).trim();
         const tokLower = cleanTok.toLowerCase();
+
+const isZodiacToken =
+  /^(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/i.test(cleanTok) ||
+  /^(මේෂ|වෘෂභ|මිථුන|කටක|සිංහ|කන්‍යා|තුලා|වෘශ්චික|ධනු|මකර|කුම්භ|මීන)$/i.test(cleanTok);
+
 if (
   !cleanTok ||
   cleanTok === "/" ||
   cleanTok === "|" ||
-  tokLower.includes("cancer") ||
-  cleanTok.includes("කටක") ||
-  /^(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/i.test(cleanTok)
+  isZodiacToken ||
+  tokLower.includes("capricorn") ||
+  cleanTok.includes("මකර")
 ) {
   return;
 }
