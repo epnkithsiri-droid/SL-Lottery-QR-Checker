@@ -22,7 +22,7 @@ const SOURCE_URLS = [
   "https://lotteryresults.lk/",
 ];
 const DRY_RUN = false;
-const MAX_DRAW_PAGES = 40;
+const MAX_DRAW_PAGES = 60;
 
 const existing = JSON.parse(fs.readFileSync(RESULTS_PATH, "utf8"));
 if (!Array.isArray(existing)) {
@@ -59,25 +59,6 @@ const KNOWN_PROVIDERS = {
   "lucky-7": { name: "Lucky 7", provider: "NLB" },
 };
 
-function applyManualSecondChance(entry) {
-  if (!entry || !manualSecondChance) return entry;
-  const keys = [
-    `${entry.name}|${entry.draw}|${entry.date}`,
-    `${entry.name}|${entry.draw}`,
-  ];
-  const matched = keys
-    .map((k) => manualSecondChance[k])
-    .find((v) => v && Array.isArray(v.digits) && v.digits.length);
-  if (!matched) return entry;
-
-  const digits = matched.digits.map((d) => String(d).trim()).filter(Boolean);
-  entry.secondChance = {
-    label: matched.label || "Lucky Chance / 2nd Chance",
-    digits,
-  };
-  return entry;
-}
-
 const NAME_ALIASES = {
   "වාසි": "Waasi",
   "කප්රුක": "Kapruka",
@@ -105,15 +86,6 @@ const ZODIAC_PAIRS = [
   ["Pisces", "මීන"],
 ];
 
-function hasZodiacDraw(name = "") {
-  const lower = String(name).toLowerCase();
-  return (
-    lower.includes("lagna") ||
-    lower.includes("wasana") ||
-    lower.includes("handahana")
-  );
-}
-
 function canonicalName(name = "") {
   const trimmed = String(name).trim();
   const lower = trimmed.toLowerCase();
@@ -132,6 +104,20 @@ function makeRecordKey(item) {
   return `${name}|${draw}`;
 }
 
+function hasZodiacDraw(name = "") {
+  const lower = String(name).toLowerCase();
+  return lower.includes("lagna") || lower.includes("wasana") || lower.includes("handahana");
+}
+
+function isLetterRequiredDraw(name = "") {
+  const lower = String(name).toLowerCase();
+  return lower === "super ball" || lower === "shanida" || lower === "nlb jaya";
+}
+
+function isAdaSampathaDraw(name = "") {
+  return String(name).toLowerCase().includes("ada sampatha");
+}
+
 function isFiveDigitSpecialPattern(val) {
   const s = String(val || "").trim();
   return /^\d(?:\s*\d){4}$/.test(s);
@@ -147,49 +133,26 @@ function normalizeFiveDigitArray(val) {
   return s.includes(" ") ? s.split(/\s+/) : s.split("");
 }
 
-function appendStepSummary(report, parsedDraws = [], addedCount = 0, updatedCount = 0) {
-  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-  if (!summaryPath) return;
-
-  const dlbParsed = parsedDraws.filter((d) => d.provider === "DLB").length;
-  const nlbParsed = parsedDraws.filter((d) => d.provider === "NLB").length;
-
-  const lines = [
-    "### Lottery Source Fetch Status",
-    "",
-    "| Field | Value |",
-    "| --- | --- |",
-    `| Sources | ${SOURCE_URLS.join(", ")} |`,
-    `| OK | ${report.ok} |`,
-    `| Status | ${report.status} |`,
-    `| Elapsed (ms) | ${report.elapsedMs} |`,
-    `| Bytes | ${report.bytes ?? 0} |`,
-    `| Dry Run | ${DRY_RUN} |`,
-    `| Unique Draw Links Found | ${report.linksFound ?? 0} (DLB: ${report.dlbLinks ?? 0}, NLB: ${report.nlbLinks ?? 0}) |`,
-    `| Parsed Draws | ${parsedDraws.length} (DLB: ${dlbParsed}, NLB: ${nlbParsed}) |`,
-    `| Added Entries | ${addedCount} |`,
-    `| Updated Entries | ${updatedCount} |`,
-    "",
-  ];
-
-  if (parsedDraws.length > 0) {
-    lines.push("#### Parsed Draws Preview", "");
-    lines.push("| Provider | Name | Draw | Date | Zodiac / Letter | Special Numbers |");
-    lines.push("| --- | --- | --- | --- | --- | --- |");
-    for (const d of parsedDraws) {
-      const badge = d.zodiac || d.letter || "-";
-      const special =
-        (Array.isArray(d.specialNumbers) && d.specialNumbers.length ? d.specialNumbers.join(", ") : "") ||
-        d.special_number ||
-        "-";
-      lines.push(
-        `| ${d.provider || "-"} | ${d.name} | ${d.draw} | ${d.date} | ${badge} | ${special} |`
-      );
-    }
-    lines.push("");
+function applyManualSecondChance(entry) {
+  if (!entry || !manualSecondChance) return entry;
+  if (isAdaSampathaDraw(entry.name) || canonicalName(entry.name) === "NLB Jaya") {
+    return entry;
   }
+  const keys = [
+    `${entry.name}|${entry.draw}|${entry.date}`,
+    `${entry.name}|${entry.draw}`,
+  ];
+  const matched = keys
+    .map((k) => manualSecondChance[k])
+    .find((v) => v && Array.isArray(v.digits) && v.digits.length);
+  if (!matched) return entry;
 
-  fs.appendFileSync(summaryPath, lines.join("\n"), "utf8");
+  const digits = matched.digits.map((d) => String(d).trim()).filter(Boolean);
+  entry.secondChance = {
+    label: matched.label || "Lucky Chance / 2nd Chance",
+    digits,
+  };
+  return entry;
 }
 
 function stripTags(html) {
@@ -290,7 +253,7 @@ function extractSpecialNumbers(html, text) {
   };
 }
 
-function extractPromotionalNumbers(html, text, name = "") {
+function extractPromotionalNumbers(text, name = "") {
   if (!String(name).toLowerCase().includes("suba")) return [];
 
   const promo1 =
@@ -308,6 +271,8 @@ function extractPromotionalNumbers(html, text, name = "") {
 
 function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") {
   const lowerName = String(name).toLowerCase();
+  if (isAdaSampathaDraw(lowerName) || lowerName === "nlb jaya") return "";
+
   const cleanWin = String(winningNumbers || "").replace(/-/g, " ").trim();
   const parts = cleanWin ? cleanWin.split(/\s+/).filter(Boolean) : [];
 
@@ -330,9 +295,7 @@ function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") 
     }
   }
 
-  if (matchedBall) {
-    return matchedBall;
-  }
+  if (matchedBall) return matchedBall;
 
   const numericParts = parts.filter((p) => /^\d{1,2}$/.test(p));
   if (lowerName.includes("kapruka") && numericParts.length >= 5) {
@@ -345,12 +308,57 @@ function extractTrailingSpecialBall(html, winningNumbers, name = "", draw = "") 
   ) {
     return numericParts[numericParts.length - 1];
   }
-
   if (lowerName.includes("mega power") && numericParts.length >= 2) {
     return numericParts[0].padStart(2, "0");
   }
 
   return "";
+}
+
+function extractBallsFromHtml(html) {
+  const balls = [];
+  const tagRegex =
+    /<(?:span|div|li|button)([^>]*)>(\s*[A-Za-z0-9]{1,3}\s*)<\/(?:span|div|li|button)>/gi;
+  let m;
+  while ((m = tagRegex.exec(html)) !== null) {
+    const attrs = m[1] || "";
+    const val = String(m[2] || "").trim();
+    if (!/^(?:[A-Z]|\d{1,2})$/.test(val)) continue;
+    if (/ball|num|number|circle|badge|letter|draw/i.test(attrs)) {
+      balls.push(val);
+    }
+  }
+  return balls;
+}
+
+function extractAdaSampathaRows(html, text) {
+  const rowMatches = [];
+  const trRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+  let m;
+  while ((m = trRegex.exec(html)) !== null) {
+    const rowText = stripTags(m[1]);
+    const nums = rowText.match(/\b\d{1,2}\b/g);
+    if (nums && nums.length >= 2 && nums.length <= 4) {
+      rowMatches.push(nums);
+    }
+  }
+
+  const validRows = rowMatches.filter((r) => r.length <= 4).slice(0, 3);
+  const letterMatch =
+    html.match(/<(?:span|div|li|button)[^>]*>\s*([A-Z])\s*<\/(?:span|div|li|button)>/i)?.[1] ||
+    text.match(/\bDraw\s+\d+[\s\S]{0,220}?\b([A-Z])\b/i)?.[1] ||
+    "";
+
+  if (validRows.length >= 2) {
+    const flat = validRows.flat().join(" ");
+    return {
+      letter: letterMatch.toUpperCase(),
+      winning_numbers: flat,
+      subDraws: validRows,
+    };
+  }
+
+  return null;
 }
 
 function parseDrawPage(html, link) {
@@ -371,19 +379,41 @@ function parseDrawPage(html, link) {
 
   let letter = "";
   let winning_numbers = "";
+  let subDraws = undefined;
 
-  const letterAndNums = text.match(
-    new RegExp(`Draw\\s+${link.draw}[\\s\\S]{0,180}?\\b([A-Z])\\s+((?:\\d{1,2}\\s+){2,5}\\d{1,2})\\b`)
-  );
-  if (letterAndNums) {
-    letter = letterAndNums[1];
-    winning_numbers = letterAndNums[2].trim();
-  } else {
-    const onlyNums = text.match(
-      new RegExp(`Draw\\s+${link.draw}[\\s\\S]{0,180}?\\b((?:\\d{1,2}\\s+){2,5}\\d{1,2})\\b`)
+  if (isAdaSampathaDraw(name)) {
+    const ada = extractAdaSampathaRows(html, text);
+    if (ada) {
+      letter = ada.letter;
+      winning_numbers = ada.winning_numbers;
+      subDraws = ada.subDraws;
+    }
+  }
+
+  if (!winning_numbers) {
+    const htmlBalls = extractBallsFromHtml(html);
+    const firstLetter = htmlBalls.find((b) => /^[A-Z]$/.test(b)) || "";
+    const ballNums = htmlBalls.filter((b) => /^\d{1,2}$/.test(b));
+    if (ballNums.length >= 3 && ballNums.length <= 6) {
+      letter = firstLetter;
+      winning_numbers = ballNums.join(" ");
+    }
+  }
+
+  if (!winning_numbers) {
+    const letterAndNums = text.match(
+      new RegExp(`Draw\\s+${link.draw}[\\s\\S]{0,220}?\\b([A-Z])\\s+((?:\\d{1,2}\\s+){2,5}\\d{1,2})\\b`)
     );
-    if (onlyNums) {
-      winning_numbers = onlyNums[1].trim();
+    if (letterAndNums) {
+      letter = letterAndNums[1];
+      winning_numbers = letterAndNums[2].trim();
+    } else {
+      const onlyNums = text.match(
+        new RegExp(`Draw\\s+${link.draw}[\\s\\S]{0,220}?\\b((?:\\d{1,2}\\s+){2,5}\\d{1,2})\\b`)
+      );
+      if (onlyNums) {
+        winning_numbers = onlyNums[1].trim();
+      }
     }
   }
 
@@ -394,9 +424,10 @@ function parseDrawPage(html, link) {
   const zodiac = extractZodiac(html, text, name, link.draw);
   const { special_number, specialNumbers: baseSpecialNumbers } = extractSpecialNumbers(html, text);
   const trailingBall = extractTrailingSpecialBall(html, winning_numbers, name, link.draw);
-  const promotionalNumbers = extractPromotionalNumbers(html, text, name);
-  const isAdaSampatha = name.toLowerCase().includes("ada sampatha");
-  const specialNumbers = isAdaSampatha ? [] : [...baseSpecialNumbers];
+  const promotionalNumbers = extractPromotionalNumbers(text, name);
+  const isAdaSampatha = isAdaSampathaDraw(name);
+  const isNlbJaya = name === "NLB Jaya";
+  const specialNumbers = isAdaSampatha || isNlbJaya ? [] : [...baseSpecialNumbers];
 
   if (trailingBall) {
     const normTrailing = trailingBall.replace(/^0+/, "") || "0";
@@ -419,7 +450,10 @@ function parseDrawPage(html, link) {
     ...(zodiac ? { zodiac } : {}),
     ...(!zodiac && letter ? { letter } : {}),
     winning_numbers,
-    ...(special_number && !isKapruka && !isWaasi && !isAdaSampatha ? { special_number } : {}),
+    ...(Array.isArray(subDraws) && subDraws.length ? { subDraws } : {}),
+    ...(special_number && !isKapruka && !isWaasi && !isAdaSampatha && !isNlbJaya
+      ? { special_number }
+      : {}),
     letterColor: "#111827",
     specialNumbers,
     ...(promotionalNumbers.length ? { promotionalNumbers } : {}),
@@ -516,6 +550,15 @@ async function fetchLatestDraws() {
 
     const needsRefresh =
       !prev ||
+      (isLetterRequiredDraw(guessName) && !String(prev.letter || "").trim()) ||
+      (isAdaSampathaDraw(guessName) &&
+        (!Array.isArray(prev.subDraws) ||
+          prev.subDraws.length < 2 ||
+          Boolean(prev.special_number) ||
+          (Array.isArray(prev.specialNumbers) && prev.specialNumbers.length > 0))) ||
+      (guessName === "NLB Jaya" &&
+        (Boolean(prev.special_number) ||
+          (Array.isArray(prev.specialNumbers) && prev.specialNumbers.length > 0))) ||
       ((guessName === "Super Ball" || guessName === "Shanida") &&
         normalizeFiveDigitArray(prev.specialNumbers).length !== 5 &&
         !isFiveDigitSpecialPattern(prev.special_number)) ||
@@ -567,12 +610,13 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
   const isZodiacDraw = hasZodiacDraw(name);
   const rawZodiac = String(incomingItem.zodiac || prev.zodiac || "").trim();
   const rawLetter = String(incomingItem.letter || prev.letter || "").trim();
-  const zodiac = isZodiacDraw ? (rawZodiac || rawLetter) : "";
-  const letter = isZodiacDraw ? (rawLetter || rawZodiac) : rawLetter;
+  const zodiac = isZodiacDraw ? rawZodiac || rawLetter : "";
+  const letter = isZodiacDraw ? rawLetter || rawZodiac : rawLetter;
 
   const isKapruka = name.toLowerCase().includes("kapruka");
   const isWaasi = name.toLowerCase().includes("waasi");
-  const isAdaSampatha = name.toLowerCase().includes("ada sampatha");
+  const isAdaSampatha = isAdaSampathaDraw(name);
+  const isNlbJaya = name === "NLB Jaya";
   const isSpecialBallOnly = isKapruka || isWaasi;
 
   const incomingFive = normalizeFiveDigitArray(
@@ -585,16 +629,18 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
   let specialNumbers = [];
   let special_number = "";
 
-  if (isAdaSampatha) {
+  if (isAdaSampatha || isNlbJaya) {
     specialNumbers = [];
     special_number = "";
   } else if (isSpecialBallOnly) {
-    const incomingBall = Array.isArray(incomingItem.specialNumbers) && incomingItem.specialNumbers.length
-      ? incomingItem.specialNumbers
-      : [];
-    const prevBall = Array.isArray(prev.specialNumbers) && prev.specialNumbers.length
-      ? prev.specialNumbers
-      : [];
+    const incomingBall =
+      Array.isArray(incomingItem.specialNumbers) && incomingItem.specialNumbers.length
+        ? incomingItem.specialNumbers
+        : [];
+    const prevBall =
+      Array.isArray(prev.specialNumbers) && prev.specialNumbers.length
+        ? prev.specialNumbers
+        : [];
     specialNumbers = incomingBall.length ? incomingBall : prevBall;
   } else {
     const activeFive = incomingFive.length === 5 ? incomingFive : prevFive;
@@ -602,17 +648,25 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
       specialNumbers = activeFive;
       special_number = activeFive.join(" ");
     } else {
-      const fallbackArr = Array.isArray(incomingItem.specialNumbers) && incomingItem.specialNumbers.length
-        ? incomingItem.specialNumbers
-        : Array.isArray(prev.specialNumbers)
-        ? prev.specialNumbers
-        : [];
+      const fallbackArr =
+        Array.isArray(incomingItem.specialNumbers) && incomingItem.specialNumbers.length
+          ? incomingItem.specialNumbers
+          : Array.isArray(prev.specialNumbers)
+          ? prev.specialNumbers
+          : [];
       specialNumbers = fallbackArr.map((n) => String(n).trim()).filter(Boolean);
       special_number =
         String(incomingItem.special_number || prev.special_number || "").trim() ||
         specialNumbers.join(" ");
     }
   }
+
+  const subDraws =
+    Array.isArray(incomingItem.subDraws) && incomingItem.subDraws.length
+      ? incomingItem.subDraws
+      : isAdaSampatha && Array.isArray(prev.subDraws)
+      ? prev.subDraws
+      : undefined;
 
   const promoList =
     Array.isArray(incomingItem.promotionalNumbers) && incomingItem.promotionalNumbers.length
@@ -638,74 +692,6 @@ function mergeNormalizedRecord(incomingItem, prevItem) {
     ...(letter ? { letter } : {}),
     ...(zodiac ? { zodiac } : {}),
     winning_numbers: String(incomingItem.winning_numbers || prev.winning_numbers || "").trim(),
+    ...(Array.isArray(subDraws) && subDraws.length ? { subDraws } : {}),
     ...(special_number ? { special_number } : {}),
-    letterColor: incomingItem.letterColor || prev.letterColor || "#111827",
-    specialNumbers,
-    ...(bonusVal ? { bonus: String(bonusVal).trim() } : {}),
-    ...(promoList.length ? { promotionalNumbers: promoList } : {}),
-    ...(incomingItem.secondChance || prev.secondChance
-      ? { secondChance: incomingItem.secondChance || prev.secondChance }
-      : {}),
-    ...(incomingItem.second_chance || prev.second_chance
-      ? { second_chance: incomingItem.second_chance || prev.second_chance }
-      : {}),
-    specialColor:
-      incomingItem.specialColor ||
-      prev.specialColor ||
-      (isKapruka ? "#fb7185" : "#dc2626"),
-  };
-}
-
-async function syncMain() {
-  const { report, draws: incoming } = await fetchLatestDraws();
-
-  const prevByKey = new Map();
-  for (const item of existing) {
-    prevByKey.set(makeRecordKey(item), item);
-  }
-
-  let addedCount = 0;
-  let updatedCount = 0;
-
-  if (!DRY_RUN) {
-    for (const item of incoming) {
-      validateEntry(item);
-      const key = makeRecordKey(item);
-      const prev = prevByKey.get(key);
-
-      if (prev) {
-        const merged = mergeNormalizedRecord(item, prev);
-        const changed = JSON.stringify(merged) !== JSON.stringify(prev);
-        const idx = existing.indexOf(prev);
-        if (idx !== -1) existing[idx] = merged;
-        prevByKey.set(key, merged);
-        if (changed) updatedCount += 1;
-        continue;
-      }
-
-      const merged = mergeNormalizedRecord(item, null);
-      existing.push(merged);
-      prevByKey.set(key, merged);
-      addedCount += 1;
-    }
-  }
-
-  appendStepSummary(report, incoming, addedCount, updatedCount);
-
-  let manualUpdatedCount = 0;
-  for (const item of existing) {
-    const before = JSON.stringify(item.secondChance || null);
-    applyManualSecondChance(item);
-    const after = JSON.stringify(item.secondChance || null);
-    if (before !== after) manualUpdatedCount += 1;
-  }
-
-  if (addedCount > 0 || updatedCount > 0 || manualUpdatedCount > 0) {
-    fs.writeFileSync(RESULTS_PATH, JSON.stringify(existing, null, 2) + "\n", "utf8");
-    console.log(`Added ${addedCount} new draw entries, updated ${updatedCount} existing entries.`);
-  } else {
-    console.log("No new draw entries to add or update.");
-  }
-}
-
-syncMain();
+    letterColor: incomingItem.letterColor || prev
