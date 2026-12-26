@@ -1622,8 +1622,8 @@ if (
       const rawTokens = raw.replace(/-/g, " ").split(/\s+/).filter(Boolean);
 const tokens = rawTokens.filter((t) => {
   const s = String(t || "").trim();
-  if (!s || s === "/" || s === "|") return false;
-  if (/^(cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces|aries|taurus|gemini)$/i.test(s)) {
+  if (!s || /^[\/|.,\-–—]+$/.test(s)) return false;
+  if (/^(cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces|aries|taurus|gemini|කන්‍යා|මේෂ|වෘෂභ|මිථුන|කටක|සිංහ|තුලා|වෘශ්චික|ධනු|මකර|කුම්භ|මීන)$/i.test(s)) {
     return false;
   }
   return true;
