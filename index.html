@@ -1701,6 +1701,17 @@ if (isBonusBallUi && Array.isArray(tokens) && specialNums.length > 0) {
       loopTokens.forEach((tok, idx) => {
         const isLast = idx === loopTokens.length - 1;
         const cleanTok = String(tok).trim();
+        const tokLower = cleanTok.toLowerCase();
+if (
+  !cleanTok ||
+  cleanTok === "/" ||
+  cleanTok === "|" ||
+  tokLower.includes("cancer") ||
+  cleanTok.includes("කටක") ||
+  /^(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/i.test(cleanTok)
+) {
+  return;
+}
         const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
         const isSpecialMatch = !isSuperBall && (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
 
