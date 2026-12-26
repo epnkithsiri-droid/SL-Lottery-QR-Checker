@@ -1912,14 +1912,17 @@ const hasZodiac = Boolean(effectiveZodiac);
         };
 
         lastShareText = `${matchedItem.name} (Draw ${matchedItem.draw} | ${matchedItem.date}) - ${matchedItem.winning_numbers || ""}`;
-
+const safeSpecialVal =
+  (/jaya/i.test(String(matchedItem?.name || "")) && String(matchedItem?.draw || "").trim() === "680")
+    ? ""
+    : specialVal;
         resultDiv.innerHTML = `
           <div class="ticket-card-title">${escapeHtml(matchedItem.name)}</div>
           <div class="ticket-meta">Draw No: <b>${escapeHtml(matchedItem.draw)}</b> | Date: <b>${escapeHtml(matchedItem.date || "-")}</b></div>
           ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
           ${zodiacHtml || (matchedItem?.letter ? renderZodiacBadgeHtml(matchedItem.zodiac || matchedItem.letter) : "")}
-          ${renderWinningBalls(matchedItem.winning_numbers, specialVal, matchedItem.draw, matchedItem)}
-          ${renderSpecialNumberBox(specialVal, matchedItem.draw)}
+          ${renderWinningBalls(matchedItem.winning_numbers, sefeSpecialVal, matchedItem.draw, matchedItem)}
+          ${(/jaya/i.test(String(matchedItem?.name || "")) && String(matchedItem?.draw || "").trim() === "680") ? "" : renderSpecialNumberBox(safeSpecialVal, matchedItem.draw)}
           ${renderPromotionalBoxes(matchedItem)}
           <div class="action-row">
             <button type="button" class="btn-soft" onclick="shareResult()">ප්‍රතිඵලය Share කරන්න</button>
