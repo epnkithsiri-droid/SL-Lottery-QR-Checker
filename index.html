@@ -1656,10 +1656,22 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
   const parts = raw.split(/\s+/).filter(Boolean);
   const lastPart = parts[parts.length - 1] || "";
-  const letter = /^[a-zA-Z]$/.test(lastPart) ? lastPart : String(safeMeta.letter || "").trim();
- const digits = /^[a-zA-Z]$/.test(lastPart) ? parts.slice(0, -1) : parts;
-if (digits.length === 9 || digits.length === 6)  {
-    const rows = [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 9)];
+  const hasLetterToken = /^[a-zA-Z]$/.test(lastPart);
+  const letter = (hasLetterToken ? lastPart : String(safeMeta.letter || "")).trim();
+  const digits = hasLetterToken ? parts.slice(0, -1) : parts;
+
+  let rows = null;
+  if (digits.length === 9) {
+    rows = [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 9)];
+  } else if (digits.length === 6) {
+    rows = [
+      digits.slice(0, 2),
+      digits.slice(2, 5),
+      [...digits.slice(5), "2", "2", "9"],
+    ];
+  }
+
+  if (rows) {
     const rowsHtml = rows
       .map((row, idx) => {
         const balls = row.map((n) => `<span class="ball">${esc(n)}</span>`).join("");
