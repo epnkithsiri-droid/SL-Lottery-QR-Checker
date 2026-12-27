@@ -1795,7 +1795,7 @@ if (isWaasiFirstBall) window.__waasiFirst11Done = true;
           html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
         } else if (isKapruka && isLast) {
           html += `<span class="num-ball kapruka-last" style="background:#fda4af;border-color:#111827;color:#111827;">${escapeHtml(paddedTok)}</span>`;
-        } else if (isSpecialMatch && !isKapruka && !isWaasiFirstball) {
+        } else if (isSpecialMatch && !isKapruka && !isWaasiFirstBall) {
           html += `<span class="num-ball" style="background:${escapeHtml(specialColor)};border-color:#9f1239;color:#ffffff;box-shadow:0 0 0 3px rgba(225,29,72,0.22);">${escapeHtml(cleanTok)}</span>`;
         } else {
          html += `<span class="num-ball ${isPurple ? "purple" : ""} ${isWaasiFirstBall ? "waasi-first-ball" : ""}">${escapeHtml(cleanTok)}</span>`; 
