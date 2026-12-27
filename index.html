@@ -1657,8 +1657,8 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
   const parts = raw.split(/\s+/).filter(Boolean);
   const lastPart = parts[parts.length - 1] || "";
   const letter = /^[a-zA-Z]$/.test(lastPart) ? lastPart : String(safeMeta.letter || "").trim();
-  const digits = letter ? parts.slice(0, -1) : parts;
-  if (digits.length === 9) {
+ const digits = /^[a-zA-Z]$/.test(lastPart) ? parts.slice(0, -1) : parts;
+if (digits.length === 9 || digits.length === 6)  {
     const rows = [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 9)];
     const rowsHtml = rows
       .map((row, idx) => {
