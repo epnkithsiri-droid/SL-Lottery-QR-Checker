@@ -1787,7 +1787,7 @@ const isSpecialMatch =
   !isJayaNoSpecialMatch &&
   (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
 const isWaasiFirstBall =
-  drawNameForBalls.includes("waasi") &&
+  String(safeMeta?.name || data?.name || "").toLowerCase().includes("waasi") &&
   cleanTok === "11" &&
   !window.__waasiFirst11Done;
 if (isWaasiFirstBall) window.__waasiFirst11Done = true;
