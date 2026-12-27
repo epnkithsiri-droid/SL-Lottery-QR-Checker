@@ -3269,14 +3269,12 @@ if (hintEl) {
       ? 'Draw Number உள்ளிட்டு "பார்" அழுத்தவும் அல்லது QR Code Scan செய்யவும்.'
       : 'Draw Number එකක් ඇතුළත් කර "බලන්න" ඔබන්න හෝ QR Code Scan කරන්න.');
 }
-if (hintEl) {
-  hintEl.textContent =
-    dict.emptyHint ||
-    (currentLang === 'en'
-      ? 'Enter a Draw Number and tap "Check" or Scan a QR Code.'
-      : currentLang === 'ta'
-      ? 'Draw Number உள்ளிட்டு "பார்" அழுத்தவும் அல்லது QR Code Scan செய்யவும்.'
-      : 'Draw Number එකක් ඇතුළත් කර "බලන්න" ඔබන්න හෝ QR Code Scan කරන්න.');
+const allBtn = Array.from(document.body.querySelectorAll('button, a, span')).find(
+  (el) => el.children.length === 0 && cleanText(el.textContent) === 'සියල්ල'
+);
+if (allBtn) {
+  allBtn.textContent =
+    dict.all || (currentLang === 'en' ? 'All' : currentLang === 'ta' ? 'அனைத்தும்' : 'සියල්ල');
 }
 
 const hintBox = Array.from(document.querySelectorAll('div, p, span')).find((el) =>
