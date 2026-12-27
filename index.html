@@ -1657,7 +1657,18 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
   const parts = raw.split(/\s+/).filter(Boolean);
   const lastPart = parts[parts.length - 1] || "";
   const hasLetterToken = /^[a-zA-Z]$/.test(lastPart);
-  const letter = (hasLetterToken ? lastPart : String(safeMeta.letter || "")).trim();
+const letter = (
+  hasLetterToken
+    ? lastPart
+    : String(
+        safeMeta.letter ||
+        safeMeta.englishLetter ||
+        safeMeta.english_letter ||
+        safeMeta.drawLetter ||
+        safeMeta.draw_letter ||
+        ""
+      )
+).trim();
   const digits = hasLetterToken ? parts.slice(0, -1) : parts;
 
   let rows = null;
