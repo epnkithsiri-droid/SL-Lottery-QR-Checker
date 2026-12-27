@@ -641,12 +641,20 @@ body.dark-mode .zodiac-badge {
           <button type="button" class="btn-soft" id="themeToggleBtn" onclick="toggleTheme()">Dark</button>
         </div>
       </div>
+    <div class="sl-provider-row" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+  <div class="filter-chips" id="providerChips">
+    <button type="button" class="chip active" data-provider="ALL" onclick="selectProvider('ALL', this)">සියල්ල</button>
+    <button type="button" class="chip" data-provider="NLB" onclick="selectProvider('NLB', this)">NLB</button>
+    <button type="button" class="chip" data-provider="DLB" onclick="selectProvider('DLB', this)">DLB</button>
+  </div>
 
-      <div class="filter-chips" id="providerChips">
-        <button type="button" class="chip active" data-provider="ALL" onclick="selectProvider('ALL', this)">සියල්ල</button>
-        <button type="button" class="chip" data-provider="NLB" onclick="selectProvider('NLB', this)">NLB</button>
-        <button type="button" class="chip" data-provider="DLB" onclick="selectProvider('DLB', this)">DLB</button>
-      </div>
+  <div id="slLangBar" style="display:flex; gap:6px; align-items:center; margin-left:auto; flex-shrink:0;">
+    <button type="button" class="sl-lang-btn" data-lang="si">සිංහල</button>
+    <button type="button" class="sl-lang-btn" data-lang="en">English</button>
+    <button type="button" class="sl-lang-btn" data-lang="ta">தமிழ்</button>
+  </div>
+</div>
+      
 
       <div class="search-row">
         <div class="input-wrap">
@@ -2624,13 +2632,7 @@ const safeSpecialVal =
       </div>
       <button id="slMenuClose" class="sl-close-btn" type="button" aria-label="Close">×</button>
     </div>
-    <div id="slLangBar" style="display:flex; gap:6px; justify-content:flex-end; padding:6px 12px 0;">
-  <button type="button" class="sl-lang-btn" data-lang="si">සිංහල</button>
-  <button type="button" class="sl-lang-btn" data-lang="en">English</button>
-  <button type="button" class="sl-lang-btn" data-lang="ta">தமிழ்</button>
-</div>
-
-    <div class="sl-tabs">
+     <div class="sl-tabs">
       <button class="sl-tab-btn active" type="button" data-tab="sl-tab-settings">⚙️ Settings</button>
       <button class="sl-tab-btn" type="button" data-tab="sl-tab-check">🎟️ Check</button>
       <button class="sl-tab-btn" type="button" data-tab="sl-tab-about">ℹ️ About</button>
