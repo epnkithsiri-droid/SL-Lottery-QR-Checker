@@ -1652,6 +1652,26 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
     })
     .join("");
   return `<div class="ada-subdraws-wrap">${rowsHtml}</div>`;
+} else if (isAdaSampatha) {
+  const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
+  const parts = raw.split(/\s+/).filter(Boolean);
+  const lastPart = parts[parts.length - 1] || "";
+  const letter = /^[a-zA-Z]$/.test(lastPart) ? lastPart : String(safeMeta.letter || "").trim();
+  const digits = letter ? parts.slice(0, -1) : parts;
+  if (digits.length === 9) {
+    const rows = [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 9)];
+    const rowsHtml = rows
+      .map((row, idx) => {
+        const balls = row.map((n) => `<span class="ball">${esc(n)}</span>`).join("");
+        const letterHtml =
+          idx === rows.length - 1 && letter
+            ? `<span class="ball letter-box">${esc(letter.toUpperCase())}</span>`
+            : "";
+        return `<div class="balls-row ada-sub-row">${balls}${letterHtml}</div>`;
+      })
+      .join("");
+    return `<div class="ada-subdraws-wrap">${rowsHtml}</div>`;
+  }
 }
 const isHandahana = String(safeMeta.name || "").toLowerCase().includes("handahana");
 const rawLetter = String(safeMeta.letter || "").trim();
