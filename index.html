@@ -1786,15 +1786,19 @@ const isSpecialMatch =
   !isSuperBall &&
   !isJayaNoSpecialMatch &&
   (specialNums.includes(paddedTok) || specialNums.includes(cleanTok));
-
+const isWaasiFirstBall =
+  drawNameForBalls.includes("waasi") &&
+  cleanTok === "11" &&
+  !window.__waasiFirst11Done;
+if (isWaasiFirstBall) window.__waasiFirst11Done = true;
         if (/^[A-Za-z]+$/.test(cleanTok)) {
           html += `<span class="letter-box"${letterStyle}>${escapeHtml(cleanTok.toUpperCase())}</span>`;
         } else if (isKapruka && isLast) {
           html += `<span class="num-ball kapruka-last" style="background:#fda4af;border-color:#111827;color:#111827;">${escapeHtml(paddedTok)}</span>`;
-        } else if (isSpecialMatch && !isKapruka) {
+        } else if (isSpecialMatch && !isKapruka && !isWaasiFirstball) {
           html += `<span class="num-ball" style="background:${escapeHtml(specialColor)};border-color:#9f1239;color:#ffffff;box-shadow:0 0 0 3px rgba(225,29,72,0.22);">${escapeHtml(cleanTok)}</span>`;
         } else {
-          html += `<span class="num-ball ${isPurple ? "purple" : ""}">${escapeHtml(cleanTok)}</span>`;
+         html += `<span class="num-ball ${isPurple ? "purple" : ""} ${isWaasiFirstBall ? "waasi-first-ball" : ""}">${escapeHtml(cleanTok)}</span>`; 
         }
       });
 
@@ -2528,8 +2532,14 @@ const safeSpecialVal =
   color: #1e3a8a !important;
   font-weight: 700;
 }
+  .waasi-first-ball {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
 
-.ada-subdraws-wrap .letter-box {
+.ada-subdraws-wrap . {
   display: inline-flex;
   align-items: center;
   justify-content: center;
