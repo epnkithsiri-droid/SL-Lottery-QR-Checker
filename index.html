@@ -3228,7 +3228,18 @@ document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) =>
   const val = phraseMap.get(key);
   if (val) el.textContent = val;
 });
+const cleanPhraseMap = new Map(
+  Array.from(phraseMap.entries()).map(([k, v]) => [cleanText(k), v])
+);
+document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) => {
+  if (el.children.length > 0) return;
+  if (el.closest('.sl-lang-bar, #slLangBar')) return;
+  const val = cleanPhraseMap.get(cleanText(el.textContent));
+  if (val) el.textContent = val;
+});
 
+const mainTitleEl = document.querySelector('h1, h2, h3, .main-title');
+if (mainTitleEl && dict.mainTitle) mainTitleEl.textContent = dict.mainTitle;
 const privacyEl = Array.from(document.querySelectorAll('a, button')).find((el) =>
   cleanText(el.textContent).includes('Privacy Policy')
 );
