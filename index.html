@@ -2674,9 +2674,14 @@ const safeSpecialVal =
        <input id="slTcNums" type="text" placeholder="උදා: 05 08 28 72">
      </div>
 
-     <button id="slTcBtn" class="sl-action-btn primary" type="button" style="margin-top: 10px; width: 100%;">
-       🔍 Check Ticket (පරීක්ෂා කරන්න)
-     </button>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+  <button id="slTcBtn" class="sl-action-btn primary" type="button" style="flex:1; margin-top:0;">
+    🔍 Check Ticket (පරීක්ෂා කරන්න)
+  </button>
+  <button id="slTcClearBtn" class="sl-action-btn" type="button" style="padding:0 14px; margin-top:0;">
+    Clear (මකන්න)
+  </button>
+</div>
 
      <div id="slTcResult" class="sl-meta-card" style="margin-top: 10px; display: none;"></div>
    </div>
@@ -2883,6 +2888,24 @@ const tcBtn = document.getElementById('slTcBtn');
         const drawNo = document.getElementById('slTcDraw').value.trim();
         const userLetter = document.getElementById('slTcLetter').value.trim().toUpperCase();
         const rawNums = document.getElementById('slTcNums').value.trim();
+        const slTcClearBtn = document.getElementById('slTcClearBtn');
+if (slTcClearBtn) {
+  slTcClearBtn.addEventListener('click', () => {
+    const drawEl = document.getElementById('slTcDraw');
+    const letterEl = document.getElementById('slTcLetter');
+    const numsEl = document.getElementById('slTcNums');
+    const resultEl = document.getElementById('slTcResult');
+
+    if (drawEl) drawEl.value = '';
+    if (letterEl) letterEl.value = '';
+    if (numsEl) numsEl.value = '';
+    if (resultEl) {
+      resultEl.innerHTML = '';
+      resultEl.style.display = 'none';
+    }
+    if (drawEl) drawEl.focus();
+  });
+}
 
         tcResult.style.display = 'block';
 
