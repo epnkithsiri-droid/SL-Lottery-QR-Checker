@@ -3242,12 +3242,18 @@ const mainTitleEl = document.querySelector('h1, h2, h3, .main-title');
 if (mainTitleEl && dict.mainTitle) mainTitleEl.textContent = dict.mainTitle;
   if (dict.title) document.title = dict.title;
 
-const dateLabel = Array.from(document.querySelectorAll('span, div, p, small')).find((el) =>
-  el.children.length === 0 && cleanText(el.textContent).includes('අවසන් දත්ත දිනය')
-);
-if (dateLabel && dict.lastUpdated) {
-  const m = dateLabel.textContent.match(/\d{4}-\d{2}-\d{2}/);
-  dateLabel.textContent = `${dict.lastUpdated}${m ? ': ' + m[0] : ''}`;
+const lastSyncEl = document.getElementById('lastSyncText');
+if (lastSyncEl) {
+  const m = lastSyncEl.textContent.match(/\d{4}-\d{2}-\d{2}/);
+  const currentLang = (window.__SL_CURRENT_LANG || localStorage.getItem('sl_lang') || 'si').toLowerCase();
+  const label =
+    dict.lastUpdated ||
+    (currentLang === 'en'
+      ? 'Last updated'
+      : currentLang === 'ta'
+      ? 'கடைசியாக புதுப்பிக்கப்பட்டது'
+      : 'අවසන් දත්ත දිනය');
+  lastSyncEl.textContent = `${label}${m ? ': ' + m[0] : ''}`;
 }
 
 const hintBox = Array.from(document.querySelectorAll('div, p, span')).find((el) =>
