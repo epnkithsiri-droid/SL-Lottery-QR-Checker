@@ -3240,6 +3240,20 @@ document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) =>
 
 const mainTitleEl = document.querySelector('h1, h2, h3, .main-title');
 if (mainTitleEl && dict.mainTitle) mainTitleEl.textContent = dict.mainTitle;
+  if (dict.title) document.title = dict.title;
+
+const dateLabel = Array.from(document.querySelectorAll('span, div, p, small')).find((el) =>
+  el.children.length === 0 && cleanText(el.textContent).includes('අවසන් දත්ත දිනය')
+);
+if (dateLabel && dict.lastUpdated) {
+  const m = dateLabel.textContent.match(/\d{4}-\d{2}-\d{2}/);
+  dateLabel.textContent = `${dict.lastUpdated}${m ? ': ' + m[0] : ''}`;
+}
+
+const hintBox = Array.from(document.querySelectorAll('div, p, span')).find((el) =>
+  el.children.length === 0 && cleanText(el.textContent).includes('Draw Number එකක් ඇතුළත්')
+);
+if (hintBox && dict.emptyHint) hintBox.textContent = dict.emptyHint;
 const privacyEl = Array.from(document.querySelectorAll('a, button')).find((el) =>
   cleanText(el.textContent).includes('Privacy Policy')
 );
