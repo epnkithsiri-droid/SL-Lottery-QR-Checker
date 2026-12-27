@@ -2945,7 +2945,7 @@ const zodiacHtml = row.zodiac
             return `
               <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.3);">
                 <div style="font-weight:700; margin-bottom:4px;">${row.name} (${row.draw}) • ${row.date || ''}</div>
-                <div style="margin-bottom:4px;">${letterHtml}${zodiacHtml}&{ballsHtml}</div>
+                <div style="margin-bottom:4px;">${letterHtml}${zodiacHtml}${ballsHtml}</div>
                 <div style="font-size:0.8rem; font-weight:600; color:${(matchedCount > 0 || letterOk) ? '#15803d' : '#64748b'};">
                   ගැලපෙන අංක: ${matchedCount}${userLetter ? (letterOk ? ' • අක්ෂරය ගැලපේ ✅' : ' • අක්ෂරය නොගැලපේ') : ''}
                 </div>
