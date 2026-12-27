@@ -2548,6 +2548,52 @@ const safeSpecialVal =
   padding: 0 8px;
   border-radius: 50%;
 }
+  .sl-tc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sl-tc-field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #475569;
+}
+.sl-tc-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+}
+.sl-dark .sl-tc-field label {
+  color: #cbd5e1;
+}
+.sl-dark .sl-tc-field input {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+.sl-tc-ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  margin: 2px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.sl-tc-ball.match {
+  background: #16a34a;
+  color: #ffffff;
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
@@ -2566,6 +2612,7 @@ const safeSpecialVal =
 
     <div class="sl-tabs">
       <button class="sl-tab-btn active" type="button" data-tab="sl-tab-settings">⚙️ Settings</button>
+      <button class="sl-tab-btn" type="button" data-tab="sl-tab-check">🎟️ Check</button>
       <button class="sl-tab-btn" type="button" data-tab="sl-tab-about">ℹ️ About</button>
       <button class="sl-tab-btn" type="button" data-tab="sl-tab-legal">🔒 Legal</button>
     </div>
@@ -2604,6 +2651,35 @@ const safeSpecialVal =
           📤 Share App (යෙදුම බෙදාගන්න)
         </button>
       </div>
+      <!-- Tab: Ticket Check -->
+   <div id="sl-tab-check" class="sl-tab-pane">
+     <div class="sl-setting-title" style="margin-bottom: 4px;">මගේ ටිකට් එක පරීක්ෂා කරන්න</div>
+     <div class="sl-setting-sub" style="margin-bottom: 10px;">
+       Draw number එක සහ ඔබේ ටිකට් අංක (space එකකින් වෙන් කර) ඇතුළත් කරන්න.
+     </div>
+
+     <div class="sl-tc-grid">
+       <div class="sl-tc-field">
+         <label for="slTcDraw">Draw No (වාර අංකය)</label>
+         <input id="slTcDraw" type="text" placeholder="උදා: 2563 හෝ 87">
+       </div>
+       <div class="sl-tc-field">
+         <label for="slTcLetter">Letter (අක්ෂරය - තිබේ නම්)</label>
+         <input id="slTcLetter" type="text" maxlength="2" placeholder="උදා: F">
+       </div>
+     </div>
+
+     <div class="sl-tc-field" style="margin-top: 8px;">
+       <label for="slTcNums">Ticket Numbers (ඔබේ අංක)</label>
+       <input id="slTcNums" type="text" placeholder="උදා: 05 08 28 72">
+     </div>
+
+     <button id="slTcBtn" class="sl-action-btn primary" type="button" style="margin-top: 10px; width: 100%;">
+       🔍 Check Ticket (පරීක්ෂා කරන්න)
+     </button>
+
+     <div id="slTcResult" class="sl-meta-card" style="margin-top: 10px; display: none;"></div>
+   </div>
 
       <!-- Tab 2: About -->
       <div id="sl-tab-about" class="sl-tab-pane">
@@ -2799,7 +2875,79 @@ const safeSpecialVal =
         alert('App link copied!');
       }
     });
+const tcBtn = document.getElementById('slTcBtn');
+    const tcResult = document.getElementById('slTcResult');
 
+    if (tcBtn && tcResult) {
+      tcBtn.addEventListener('click', async () => {
+        const drawNo = document.getElementById('slTcDraw').value.trim();
+        const userLetter = document.getElementById('slTcLetter').value.trim().toUpperCase();
+        const rawNums = document.getElementById('slTcNums').value.trim();
+
+        tcResult.style.display = 'block';
+
+        if (!drawNo) {
+          tcResult.textContent = 'කරුණාකර Draw No (වාර අංකය) ඇතුළත් කරන්න.';
+          return;
+        }
+        if (!rawNums && !userLetter) {
+          tcResult.textContent = 'කරුණාකර ඔබේ ටිකට් අංක හෝ අක්ෂරය ඇතුළත් කරන්න.';
+          return;
+        }
+
+        tcResult.textContent = 'පරීක්ෂා කරමින්...';
+
+        try {
+          const res = await fetch('./results.json?t=' + Date.now(), { cache: 'no-store' });
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.results || []);
+          const matches = list.filter((r) => String(r.draw) === drawNo);
+
+          if (!matches.length) {
+            tcResult.textContent = `Draw No "${drawNo}" සඳහා ප්‍රතිඵලයක් හමු නොවීය.`;
+            return;
+          }
+
+          const userNums = rawNums
+            .split(/[\s,]+/)
+            .filter(Boolean)
+            .map((n) => n.padStart(2, '0'));
+
+          const html = matches.map((row) => {
+            const winNums = String(row.winning_numbers || '')
+              .split(/[\s,]+/)
+              .filter(Boolean)
+              .map((n) => n.padStart(2, '0'));
+
+            const matchedCount = winNums.filter((w) => userNums.includes(w)).length;
+            const winLetter = String(row.letter || row.english_letter || '').trim().toUpperCase();
+            const letterOk = Boolean(userLetter && winLetter && userLetter === winLetter);
+
+            const ballsHtml = winNums
+              .map((w) => `<span class="sl-tc-ball ${userNums.includes(w) ? 'match' : ''}">${w}</span>`)
+              .join('');
+
+            const letterHtml = winLetter
+              ? `<span class="sl-tc-ball ${letterOk ? 'match' : ''}">${winLetter}</span>`
+              : '';
+
+            return `
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.3);">
+                <div style="font-weight:700; margin-bottom:4px;">${row.name} (${row.draw}) • ${row.date || ''}</div>
+                <div style="margin-bottom:4px;">${letterHtml}${ballsHtml}</div>
+                <div style="font-size:0.8rem; font-weight:600; color:${(matchedCount > 0 || letterOk) ? '#15803d' : '#64748b'};">
+                  ගැලපෙන අංක: ${matchedCount}${userLetter ? (letterOk ? ' • අක්ෂරය ගැලපේ ✅' : ' • අක්ෂරය නොගැලපේ') : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          tcResult.innerHTML = html;
+        } catch (err) {
+          tcResult.textContent = 'results.json load කිරීමේ දෝෂයක්. නැවත උත්සාහ කරන්න.';
+        }
+      });
+    }
     syncTheme();
   })();
 </script>
