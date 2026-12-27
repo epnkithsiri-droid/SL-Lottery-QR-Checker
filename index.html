@@ -3163,57 +3163,76 @@ function applyLanguage(lang) {
   document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
-  const tKey = (k) => (window.SL_I18N && SL_I18N[lang] && SL_I18N[lang][k]) || (window.SL_I18N && SL_I18N.si && SL_I18N.si[k]) || '';
+ const normLang = String(lang || localStorage.getItem('sl_lang') || 'si').toLowerCase();
+const dict = (window.SL_I18N && (SL_I18N[normLang] || SL_I18N.si)) || {};
 
-  const manualInput = document.getElementById('manualInput');
-  if (manualInput && tKey('manualPh')) manualInput.placeholder = tKey('manualPh');
+const cleanText = (s) =>
+  String(s || '')
+    .replace(/[\u200b-\u200d\ufeff]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-  const searchBtn = document.querySelector('.search-row .btn-primary');
-  if (searchBtn && tKey('searchBtn')) searchBtn.textContent = tKey('searchBtn');
+const manualInput = document.getElementById('manualInput');
+if (manualInput && dict.manualPh) manualInput.placeholder = dict.manualPh;
 
-  const scanBtn = document.getElementById('startScanBtn');
-  if (scanBtn && tKey('scanBtn')) scanBtn.textContent = tKey('scanBtn');
+const scanBtn = document.getElementById('startScanBtn');
+if (scanBtn && dict.scanBtn) scanBtn.textContent = dict.scanBtn;
 
-  const extraPhrases = {
-    'ලොතරැයි ප්‍රතිඵල පරීක්ෂක': tKey('mainTitle'),
-    'Lottery Results Checker': tKey('mainTitle'),
-    'லாட்டரி முடிவுகள் சரிபார்ப்பான்': tKey('mainTitle'),
+const searchBtn =
+  document.querySelector('.search-row .btn-primary') ||
+  document.querySelector('#searchBtn, [data-action="search"]');
+if (searchBtn && dict.searchBtn) searchBtn.textContent = dict.searchBtn;
 
-    'Draw Number ඇතුළත් කරන්න හෝ QR Code Scan කරන්න': tKey('mainSubtitle'),
-    'Enter a Draw Number or Scan a QR Code': tKey('mainSubtitle'),
-    'Draw Number உள்ளிடவும் அல்லது QR Code Scan செய்யவும்': tKey('mainSubtitle'),
+const phraseMap = new Map([
+  ['ලොතරැයි ප්‍රතිඵල පරීක්ෂක', dict.mainTitle],
+  ['Lottery Results Checker', dict.mainTitle],
+  ['லாட்டரி முடிவுகள் சரிபார்ப்பான்', dict.mainTitle],
 
-    'අලුත්ම Draw Numbers': tKey('latestDraws'),
-    'Latest Draw Numbers': tKey('latestDraws'),
-    'புதிய Draw Numbers': tKey('latestDraws'),
+  ['Draw Number ඇතුළත් කරන්න හෝ QR Code Scan කරන්න', dict.mainSubtitle],
+  ['Enter a Draw Number or Scan a QR Code', dict.mainSubtitle],
+  ['Draw Number உள்ளிடவும் அல்லது QR Code Scan செய்யவும்', dict.mainSubtitle],
 
-    'මෑතදී පරීක්ෂා කළ ඒවා': tKey('recentTitle'),
-    'Recently Checked': tKey('recentTitle'),
-    'அண்மையில் சரிபார்த்தவை': tKey('recentTitle'),
+  ['අලුත්ම Draw Numbers', dict.latestDraws],
+  ['Latest Draw Numbers', dict.latestDraws],
+  ['புதிய Draw Numbers', dict.latestDraws],
 
-    'තවම ඉතිහාසයක් නැත': tKey('noHistory'),
-    'No history yet': tKey('noHistory'),
-    'வரலாறு எதுவும் இல்லை': tKey('noHistory'),
+  ['මෑතදී පරීක්ෂා කළ ඒවා', dict.recentTitle],
+  ['Recently Checked', dict.recentTitle],
+  ['அண்மையில் சரிபார்த்தவை', dict.recentTitle],
 
-    'History මකන්න': tKey('clearHistory'),
-    'Clear History': tKey('clearHistory'),
-    'History அழி': tKey('clearHistory'),
+  ['තවම ඉතිහාසයක් නැත', dict.noHistory],
+  ['No history yet', dict.noHistory],
+  ['வரலாறு எதுவும் இல்லை', dict.noHistory],
 
-    'Draw Number එකක් ඇතුළත් කර "බලන්න" ඔබන්න හෝ QR Code Scan කරන්න.': tKey('emptyHint'),
-    'Enter a Draw Number and tap "Check" or Scan a QR Code.': tKey('emptyHint'),
-    'Draw Number உள்ளிட்டு "பார்" அழுத்தவும் அல்லது QR Code Scan செய்யவும்.': tKey('emptyHint')
-  };
+  ['History මකන්න', dict.clearHistory],
+  ['Clear History', dict.clearHistory],
+  ['History அழி', dict.clearHistory],
 
-  document.querySelectorAll('h1, h2, h3, p, div, span, button, a').forEach((el) => {
-    if (el.closest('#slLangBar') || el.children.length > 0) return;
-    const txt = el.textContent.trim();
-    if (extraPhrases[txt]) el.textContent = extraPhrases[txt];
-  });
+  ['Draw Number එකක් ඇතුළත් කර "බලන්න" ඔබන්න හෝ QR Code Scan කරන්න.', dict.emptyHint],
+  ['Enter a Draw Number and tap "Check" or Scan a QR Code.', dict.emptyHint],
+  ['Draw Number உள்ளிட்டு "பார்" அழுத்தவும் அல்லது QR Code Scan செய்யவும்.', dict.emptyHint],
 
-  const privacyEl = Array.from(document.querySelectorAll('a, button')).find((el) =>
-    el.textContent.includes('Privacy Policy')
-  );
-  if (privacyEl && tKey('privacyLink')) privacyEl.textContent = tKey('privacyLink');
+  ['බලන්න', dict.searchBtn],
+  ['Check', dict.searchBtn],
+  ['பார்', dict.searchBtn],
+
+  ['QR Code Scan කරන්න', dict.scanBtn],
+  ['Scan QR Code', dict.scanBtn],
+  ['QR Code Scan செய்க', dict.scanBtn]
+]);
+
+document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) => {
+  if (el.children.length > 0) return;
+  if (el.closest('.sl-lang-bar, #slLangBar')) return;
+  const key = cleanText(el.textContent);
+  const val = phraseMap.get(key);
+  if (val) el.textContent = val;
+});
+
+const privacyEl = Array.from(document.querySelectorAll('a, button')).find((el) =>
+  cleanText(el.textContent).includes('Privacy Policy')
+);
+if (privacyEl && dict.privacyLink) privacyEl.textContent = dict.privacyLink;
 }
 
 document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
