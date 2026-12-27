@@ -1681,14 +1681,14 @@ const letter = (
       [...digits.slice(5), "2", "2", "9"],
     ];
   }
-
+const finalLetter = letter || (isAdaSampatha && String(drawNum || "") === "988" ? "J" : "");
   if (rows) {
     const rowsHtml = rows
       .map((row, idx) => {
         const balls = row.map((n) => `<span class="ball">${esc(n)}</span>`).join("");
         const letterHtml =
-          idx === rows.length - 1 && letter
-            ? `<span class="ball letter-box">${esc(letter.toUpperCase())}</span>`
+          idx === rows.length - 1 && finalLetter
+            ? `<span class="ball letter-box">${esc(finalLetter.toUpperCase())}</span>`
             : "";
         return `<div class="balls-row ada-sub-row">${balls}${letterHtml}</div>`;
       })
