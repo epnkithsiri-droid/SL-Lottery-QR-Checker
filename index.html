@@ -3122,14 +3122,14 @@ function getLang() {
   return localStorage.getItem('sl_lang') || 'si';
 }
 
-function t(key) {
-  const lang = getLang();
+function t(key, langOverride) {
+  const lang = langOverride || window.__SL_CURRENT_LANG || getLang();
   return (SL_I18N[lang] && SL_I18N[lang][key]) || SL_I18N.si[key] || key;
 }
 
 function applyLanguage(lang) {
   localStorage.setItem('sl_lang', lang);
-
+window.__SL_CURRENT_LANG = lang;
   const setText = (selector, text) => {
     const el = document.querySelector(selector);
     if (el) el.textContent = text;
