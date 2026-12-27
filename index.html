@@ -2594,6 +2594,21 @@ const safeSpecialVal =
   background: #16a34a;
   color: #ffffff;
 }
+  .sl-lang-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.sl-lang-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
@@ -2609,6 +2624,11 @@ const safeSpecialVal =
       </div>
       <button id="slMenuClose" class="sl-close-btn" type="button" aria-label="Close">×</button>
     </div>
+    <div id="slLangBar" style="display:flex; gap:6px; justify-content:flex-end; padding:6px 12px 0;">
+  <button type="button" class="sl-lang-btn" data-lang="si">සිංහල</button>
+  <button type="button" class="sl-lang-btn" data-lang="en">English</button>
+  <button type="button" class="sl-lang-btn" data-lang="ta">தமிழ்</button>
+</div>
 
     <div class="sl-tabs">
       <button class="sl-tab-btn active" type="button" data-tab="sl-tab-settings">⚙️ Settings</button>
@@ -2992,6 +3012,127 @@ const zodiacHtml = row.zodiac
     }
     syncTheme();
   })();
+  const SL_I18N = {
+  si: {
+    title: 'SL Lottery QR Checker',
+    tabSettings: 'Settings',
+    tabCheck: 'Check',
+    tabAbout: 'About',
+    tabLegal: 'Legal',
+    checkHeading: 'මගේ ටිකට් එක පරීක්ෂා කරන්න',
+    checkDesc: 'Draw number එක සහ ඔබේ ටිකට් අංක (space එකකින් වෙන් කර) ඇතුළත් කරන්න.',
+    drawLabel: 'Draw No (වාර අංකය)',
+    letterLabel: 'Letter (අක්ෂරය - ලග්න නම)',
+    letterPh: 'උදා: F හෝ මිථුන',
+    numsLabel: 'Ticket Numbers (ඔබේ අංක)',
+    numsPh: 'උදා: 05 08 28 72',
+    checkBtn: '🔍 Check Ticket (පරීක්ෂා කරන්න)',
+    clearBtn: 'Clear (මකන්න)',
+    needDraw: 'කරුණාකර Draw No (වාර අංකය) ඇතුළත් කරන්න.',
+    needInput: 'කරුණාකර ඔබේ ටිකට් අංක හෝ අක්ෂරය ඇතුළත් කරන්න.',
+    notFound: 'මෙම Draw No සඳහා ප්‍රතිඵල හමු නොවීය.',
+    matchedNums: 'ගැලපෙන අංක',
+    letterMatch: 'අක්ෂරය ගැලපේ ✅',
+    letterNoMatch: 'අක්ෂරය නොගැලපේ'
+  },
+  en: {
+    title: 'SL Lottery QR Checker',
+    tabSettings: 'Settings',
+    tabCheck: 'Check',
+    tabAbout: 'About',
+    tabLegal: 'Legal',
+    checkHeading: 'Check My Ticket',
+    checkDesc: 'Enter the draw number and your ticket numbers (separated by spaces).',
+    drawLabel: 'Draw No',
+    letterLabel: 'Letter / Zodiac',
+    letterPh: 'e.g. F or Gemini',
+    numsLabel: 'Ticket Numbers',
+    numsPh: 'e.g. 05 08 28 72',
+    checkBtn: '🔍 Check Ticket',
+    clearBtn: 'Clear',
+    needDraw: 'Please enter a Draw No.',
+    needInput: 'Please enter ticket numbers or a letter/zodiac.',
+    notFound: 'No results found for this Draw No.',
+    matchedNums: 'Matched numbers',
+    letterMatch: 'Letter matched ✅',
+    letterNoMatch: 'Letter did not match'
+  },
+  ta: {
+    title: 'SL Lottery QR Checker',
+    tabSettings: 'அமைப்புகள்',
+    tabCheck: 'சரிபார்',
+    tabAbout: 'பற்றி',
+    tabLegal: 'சட்ட தகவல்',
+    checkHeading: 'என் சீட்டைச் சரிபார்க்கவும்',
+    checkDesc: 'Draw number மற்றும் உங்கள் எண்களை (இடைவெளியுடன்) உள்ளிடவும்.',
+    drawLabel: 'Draw No (குலுக்கல் எண்)',
+    letterLabel: 'Letter / இராசி',
+    letterPh: 'உதா: F அல்லது மிதுனம்',
+    numsLabel: 'Ticket Numbers (உங்கள் எண்கள்)',
+    numsPh: 'உதா: 05 08 28 72',
+    checkBtn: '🔍 சீட்டைச் சரிபார்',
+    clearBtn: 'அழி (Clear)',
+    needDraw: 'தயவுசெய்து Draw No உள்ளிடவும்.',
+    needInput: 'டிக்கெட் எண்கள் அல்லது எழுத்து/இராசியை உள்ளிடவும்.',
+    notFound: 'இந்த Draw No-க்கு முடிவுகள் இல்லை.',
+    matchedNums: 'பொருந்திய எண்கள்',
+    letterMatch: 'எழுத்து பொருந்துகிறது ✅',
+    letterNoMatch: 'எழுத்து பொருந்தவில்லை'
+  }
+};
+
+function getLang() {
+  return localStorage.getItem('sl_lang') || 'si';
+}
+
+function t(key) {
+  const lang = getLang();
+  return (SL_I18N[lang] && SL_I18N[lang][key]) || SL_I18N.si[key] || key;
+}
+
+function applyLanguage(lang) {
+  localStorage.setItem('sl_lang', lang);
+
+  const setText = (selector, text) => {
+    const el = document.querySelector(selector);
+    if (el) el.textContent = text;
+  };
+
+  setText('label[for="slTcDraw"]', t('drawLabel'));
+  setText('label[for="slTcLetter"]', t('letterLabel'));
+  setText('label[for="slTcNums"]', t('numsLabel'));
+
+  const letterEl = document.getElementById('slTcLetter');
+  const numsEl = document.getElementById('slTcNums');
+  const checkBtn = document.getElementById('slTcBtn');
+  const clearBtn = document.getElementById('slTcClearBtn');
+
+  if (letterEl) letterEl.placeholder = t('letterPh');
+  if (numsEl) numsEl.placeholder = t('numsPh');
+  if (checkBtn) checkBtn.textContent = t('checkBtn');
+  if (clearBtn) clearBtn.textContent = t('clearBtn');
+
+  const tabMap = {
+    'sl-tab-settings': t('tabSettings'),
+    'sl-tab-check': t('tabCheck'),
+    'sl-tab-about': t('tabAbout'),
+    'sl-tab-legal': t('tabLegal')
+  };
+  document.querySelectorAll('.sl-tabs [data-tab]').forEach((btn) => {
+    const key = btn.dataset.tab;
+    if (tabMap[key]) btn.textContent = tabMap[key];
+  });
+
+  document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
+
+applyLanguage(getLang());
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
