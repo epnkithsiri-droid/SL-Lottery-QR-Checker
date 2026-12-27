@@ -2924,14 +2924,22 @@ const tcBtn = document.getElementById('slTcBtn');
 const userZodiac = userLetter.toLowerCase();
 const winLetter = String(row.letter || row.english_letter || '').trim().toUpperCase();
 
-const letterOk = Boolean(
-  userLetter && (
-    (winLetter && userLetter === winLetter) ||
-    (winZodiac && winZodiac.includes(userZodiac))
-  )
-);
+    const winParts = `${winLetter} ${winZodiac}`
+  .toLowerCase()
+  .split(/[\s\/,|]+/)
+  .filter((p) => p.length >= 2);
+const userParts = userLetter
+  .toLowerCase()
+  .split(/[\s\/,|]+/)
+  .filter((p) => p.length >= 2);        
 
-            const ballsHtml = winNums
+const letterOk = Boolean(
+  userLetter &&
+    (winParts.some((p) => userParts.includes(p)) ||
+      (winZodiac && winZodiac.includes(userLetter.toLowerCase())) ||
+      (winLetter && winLetter === userLetter.toUpperCase()))
+);
+              const ballsHtml = winNums
               .map((w) => `<span class="sl-tc-ball ${userNums.includes(w) ? 'match' : ''}">${w}</span>`)
               .join('');
 
@@ -2945,7 +2953,7 @@ const zodiacHtml = row.zodiac
             return `
               <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.3);">
                 <div style="font-weight:700; margin-bottom:4px;">${row.name} (${row.draw}) • ${row.date || ''}</div>
-                <div style="margin-bottom:4px;">${letterHtml}${zodiacHtml}${ballsHtml}</div>
+                <div style="margin-bottom:4px;">${zodiacHtml || letterHtml}${ballsHtml}</div>
                 <div style="font-size:0.8rem; font-weight:600; color:${(matchedCount > 0 || letterOk) ? '#15803d' : '#64748b'};">
                   ගැලපෙන අංක: ${matchedCount}${userLetter ? (letterOk ? ' • අක්ෂරය ගැලපේ ✅' : ' • අක්ෂරය නොගැලපේ') : ''}
                 </div>
