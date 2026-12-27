@@ -3163,6 +3163,57 @@ function applyLanguage(lang) {
   document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
+  const tKey = (k) => (window.SL_I18N && SL_I18N[lang] && SL_I18N[lang][k]) || (window.SL_I18N && SL_I18N.si && SL_I18N.si[k]) || '';
+
+  const manualInput = document.getElementById('manualInput');
+  if (manualInput && tKey('manualPh')) manualInput.placeholder = tKey('manualPh');
+
+  const searchBtn = document.querySelector('.search-row .btn-primary');
+  if (searchBtn && tKey('searchBtn')) searchBtn.textContent = tKey('searchBtn');
+
+  const scanBtn = document.getElementById('startScanBtn');
+  if (scanBtn && tKey('scanBtn')) scanBtn.textContent = tKey('scanBtn');
+
+  const extraPhrases = {
+    'ලොතරැයි ප්‍රතිඵල පරීක්ෂක': tKey('mainTitle'),
+    'Lottery Results Checker': tKey('mainTitle'),
+    'லாட்டரி முடிவுகள் சரிபார்ப்பான்': tKey('mainTitle'),
+
+    'Draw Number ඇතුළත් කරන්න හෝ QR Code Scan කරන්න': tKey('mainSubtitle'),
+    'Enter a Draw Number or Scan a QR Code': tKey('mainSubtitle'),
+    'Draw Number உள்ளிடவும் அல்லது QR Code Scan செய்யவும்': tKey('mainSubtitle'),
+
+    'අලුත්ම Draw Numbers': tKey('latestDraws'),
+    'Latest Draw Numbers': tKey('latestDraws'),
+    'புதிய Draw Numbers': tKey('latestDraws'),
+
+    'මෑතදී පරීක්ෂා කළ ඒවා': tKey('recentTitle'),
+    'Recently Checked': tKey('recentTitle'),
+    'அண்மையில் சரிபார்த்தவை': tKey('recentTitle'),
+
+    'තවම ඉතිහාසයක් නැත': tKey('noHistory'),
+    'No history yet': tKey('noHistory'),
+    'வரலாறு எதுவும் இல்லை': tKey('noHistory'),
+
+    'History මකන්න': tKey('clearHistory'),
+    'Clear History': tKey('clearHistory'),
+    'History அழி': tKey('clearHistory'),
+
+    'Draw Number එකක් ඇතුළත් කර "බලන්න" ඔබන්න හෝ QR Code Scan කරන්න.': tKey('emptyHint'),
+    'Enter a Draw Number and tap "Check" or Scan a QR Code.': tKey('emptyHint'),
+    'Draw Number உள்ளிட்டு "பார்" அழுத்தவும் அல்லது QR Code Scan செய்யவும்.': tKey('emptyHint')
+  };
+
+  document.querySelectorAll('h1, h2, h3, p, div, span, button, a').forEach((el) => {
+    if (el.closest('#slLangBar') || el.children.length > 0) return;
+    const txt = el.textContent.trim();
+    if (extraPhrases[txt]) el.textContent = extraPhrases[txt];
+  });
+
+  const privacyEl = Array.from(document.querySelectorAll('a, button')).find((el) =>
+    el.textContent.includes('Privacy Policy')
+  );
+  if (privacyEl && tKey('privacyLink')) privacyEl.textContent = tKey('privacyLink');
 }
 
 document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
