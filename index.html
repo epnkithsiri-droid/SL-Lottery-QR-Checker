@@ -3242,18 +3242,33 @@ const mainTitleEl = document.querySelector('h1, h2, h3, .main-title');
 if (mainTitleEl && dict.mainTitle) mainTitleEl.textContent = dict.mainTitle;
   if (dict.title) document.title = dict.title;
 
+const currentLang = (window.__SL_CURRENT_LANG || localStorage.getItem('sl_lang') || 'si').toLowerCase();
+
 const lastSyncEl = document.getElementById('lastSyncText');
 if (lastSyncEl) {
   const m = lastSyncEl.textContent.match(/\d{4}-\d{2}-\d{2}/);
-  const currentLang = (window.__SL_CURRENT_LANG || localStorage.getItem('sl_lang') || 'si').toLowerCase();
   const label =
     dict.lastUpdated ||
     (currentLang === 'en'
       ? 'Last updated'
-    const currentLang = (window.__SL_CURRENT_LANG || localStorage.getItem('sl_lang') || 'si').toLowerCase();
+      : currentLang === 'ta'
+      ? 'கடைசியாக புதுப்பிக்கப்பட்டது'
+      : 'අවසන් දත්ත දිනය');
+  lastSyncEl.textContent = `${label}${m ? ': ' + m[0] : ''}`;
+}
+
 const hintEl = Array.from(document.body.querySelectorAll('div, p, section')).find((el) =>
   cleanText(el.textContent).includes('Draw Number එකක් ඇතුළත්') && el.textContent.length < 250
 );
+if (hintEl) {
+  hintEl.textContent =
+    dict.emptyHint ||
+    (currentLang === 'en'
+      ? 'Enter a Draw Number and tap "Check" or Scan a QR Code.'
+      : currentLang === 'ta'
+      ? 'Draw Number உள்ளிட்டு "பார்" அழுத்தவும் அல்லது QR Code Scan செய்யவும்.'
+      : 'Draw Number එකක් ඇතුළත් කර "බලන්න" ඔබන්න හෝ QR Code Scan කරන්න.');
+}
 if (hintEl) {
   hintEl.textContent =
     dict.emptyHint ||
