@@ -3519,5 +3519,45 @@ document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
 applyLanguage(getLang());
 </script>
 <!-- ===== End Main Menu Modal ===== -->
+  <script>
+(function () {
+  function syncThemeAttr() {
+    var root = document.documentElement;
+    var body = document.body;
+    if (!body) return;
+
+    // App එකේ theme badge / text එකෙන් (Dark / Light / අඳුරු / ආලෝක) detect කිරීම
+    var txt = (body.innerText || "").toLowerCase();
+    var bg = getComputedStyle(body).backgroundColor || "";
+    var match = bg.match(/\d+/g);
+    var isDarkByBg = false;
+    if (match && match.length >= 3) {
+      var luma = 0.2126 * (+match[0]) + 0.7152 * (+match[1]) + 0.0722 * (+match[2]);
+      isDarkByBg = luma < 90;
+    }
+
+    var isDark =
+      root.getAttribute("data-theme") === "dark" ||
+      body.getAttribute("data-theme") === "dark" ||
+      body.classList.contains("dark") ||
+      root.classList.contains("dark") ||
+      isDarkByBg;
+
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+  }
+
+  syncThemeAttr();
+  window.addEventListener("load", syncThemeAttr);
+  new MutationObserver(syncThemeAttr).observe(document.documentElement, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ["class", "data-theme", "style"]
+  });
+  document.addEventListener("click", function () {
+    setTimeout(syncThemeAttr, 60);
+    setTimeout(syncThemeAttr, 250);
+  });
+})();
+</script>
 </body>
 </html>
