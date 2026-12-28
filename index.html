@@ -3706,6 +3706,18 @@ applyLanguage(getLang());
     if (saveEl) saveEl.textContent = t.save;
     if (clearEl) clearEl.textContent = t.clear;
   }
+function syncWatchlistTabVisibility() {
+  var sec = document.getElementById("slWatchlistSection");
+  var checkPane = document.getElementById("sl-tab-check");
+  if (!sec || !checkPane) return;
+
+  if (sec.parentElement !== checkPane) {
+    checkPane.appendChild(sec);
+  }
+
+  var isCheckActive = checkPane.classList.contains("active");
+  sec.style.display = isCheckActive ? "" : "none";
+}
 
   function renderWatchlist() {
     applyStaticLabels();
@@ -3824,9 +3836,19 @@ applyLanguage(getLang());
       renderWatchlist();
     }
   });
+document.addEventListener("click", function (e) {
+  var tabBtn = e.target && e.target.closest ? e.target.closest(".sl-tab-btn") : null;
+  if (tabBtn) {
+    setTimeout(syncWatchlistTabVisibility, 30);
+  }
+});
 
-  window.addEventListener("load", renderWatchlist);
+window.addEventListener("load", function () {
+  syncWatchlistTabVisibility();
+  renderWatchlist();
+});
 })();
+ 
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
