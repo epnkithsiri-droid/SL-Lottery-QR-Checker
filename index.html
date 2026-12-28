@@ -2738,6 +2738,66 @@ main {
     min-height: 36px !important;
   }
 }
+
+#slLangBar .sl-lang-btn {
+  white-space: nowrap !important;
+  padding: 9px 13px !important;
+  font-size: 13.5px !important;
+  line-height: 1.15 !important;
+  min-height: 38px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Clock pill එක buttons වලට යට නොවී පහළට ගැනීමට */
+.app-wrap,
+.app-container,
+main {
+  padding-top: 74px !important;
+}
+
+.clock-pill,
+.time-pill,
+[id*="clock"],
+[class*="clock"],
+[id*="Clock"],
+[class*="Clock"] {
+  margin-top: 14px !important;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 420px) {
+  #slLangBar {
+    top: 17px !important;
+    right: 10px !important;
+    gap: 5px !important;
+  }
+
+  #slLangBar .sl-lang-btn {
+    padding: 8px 10px !important;
+    font-size: 12.5px !important;
+    min-height: 36px !important;
+  }
+}
+  body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 9990;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 16, 32, 0.96) 0%,
+    rgba(11, 16, 32, 0.85) 65%,
+    rgba(11, 16, 32, 0) 100%
+  );
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
