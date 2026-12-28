@@ -2798,6 +2798,33 @@ main {
     rgba(11, 16, 32, 0) 100%
   );
 }
+ html[data-theme="light"] body::before,
+body[data-theme="light"]::before,
+body.light-theme::before,
+body.theme-light::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(241, 245, 249, 0.96) 0%,
+    rgba(241, 245, 249, 0.85) 65%,
+    rgba(241, 245, 249, 0) 100%
+  ) !important;
+}
+
+html[data-theme="light"] #slLangBar,
+body[data-theme="light"] #slLangBar,
+body.light-theme #slLangBar,
+body.theme-light #slLangBar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme="light"] #slLangBar .sl-lang-btn:not(.active),
+body[data-theme="light"] #slLangBar .sl-lang-btn:not(.active),
+body.light-theme #slLangBar .sl-lang-btn:not(.active),
+body.theme-light #slLangBar .sl-lang-btn:not(.active) {
+  color: #0f172a !important;
+} 
 </style>
 
 <!-- Menu Button (Top Left) -->
