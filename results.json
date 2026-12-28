@@ -142,7 +142,8 @@
     "provider": "NLB",
     "draw": "990",
     "date": "2026-12-28",
-    "winning_numbers": "9 8 7 9 8 8",
+     "letter": "O",
+    "winning_numbers": "9 8 7 9 8 8 7 9 8",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": null
