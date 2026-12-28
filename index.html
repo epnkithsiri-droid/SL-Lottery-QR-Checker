@@ -2838,18 +2838,30 @@ body.dark-theme #slLangBar .sl-lang-btn:not(.active),
 html.dark #slLangBar .sl-lang-btn:not(.active) {
   color: #e2e8f0 !important;
 }
- /* Light mode fallback without breaking Dark mode */
+/* Light mode fallback without breaking Dark mode */
 html[data-theme="light"] body::before,
 body[data-theme="light"]::before,
 body.light-theme::before,
 body.theme-light::before {
   background: linear-gradient(
     to bottom,
-    rgba(0.55 / 0.18) 0%,
-    rgba(241, 245, 249, 0.65) 65%,
+    rgba(241, 245, 249, 0.55) 0%,
+    rgba(241, 245, 249, 0.22) 65%,
     rgba(241, 245, 249, 0) 100%
   ) !important;
-} 
+}
+  /* Dark-mode top bar match (safe, no JS observer) */
+#slLangBar,
+#slMenuFab {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+#slLangBar .sl-lang-btn.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
