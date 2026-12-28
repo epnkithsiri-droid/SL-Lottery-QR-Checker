@@ -2862,6 +2862,25 @@ body.theme-light::before {
   background: #2563eb !important;
   color: #ffffff !important;
 }
+  /* Dark mode: English / தமிழ் text contrast */
+html[data-theme="dark"] #slLangBar .sl-lang-btn:not(.active),
+body[data-theme="dark"] #slLangBar .sl-lang-btn:not(.active),
+body.dark #slLangBar .sl-lang-btn:not(.active),
+body.dark-theme #slLangBar .sl-lang-btn:not(.active),
+html.dark #slLangBar .sl-lang-btn:not(.active),
+#slLangBar .sl-lang-btn:not(.active) {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+}
+
+/* Light mode: English / தமிழ் text contrast */
+html[data-theme="light"] #slLangBar .sl-lang-btn:not(.active),
+body[data-theme="light"] #slLangBar .sl-lang-btn:not(.active),
+body.light-theme #slLangBar .sl-lang-btn:not(.active),
+body.theme-light #slLangBar .sl-lang-btn:not(.active) {
+  color: #0f172a !important;
+  opacity: 1 !important;
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
