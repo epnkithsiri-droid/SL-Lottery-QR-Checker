@@ -2680,11 +2680,13 @@ const safeSpecialVal =
 }
 
 #slLangBar {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 9999;
-  display: flex;
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  z-index: 100000 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   align-items: center;
   gap: 6px;
   margin-left: 0 !important;
@@ -2714,7 +2716,11 @@ const safeSpecialVal =
 
 <!-- Menu Button (Top Left) -->
 <button id="slMenuFab" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-pressed="false">☰</button>
-
+<div class="lang-group" id="slLangBar">
+  <button type="button" class="sl-lang-btn" data-lang="si">සිංහල</button>
+  <button type="button" class="sl-lang-btn" data-lang="en">English</button>
+  <button type="button" class="sl-lang-btn" data-lang="ta">தமிழ்</button>
+</div>
 <!-- Dropdown Wrapper -->
 <div id="slMenuOverlay" role="dialog" aria-modal="false" aria-label="App Menu">
   <div class="sl-menu-sheet" id="slMenuSheet">
