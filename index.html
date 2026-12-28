@@ -624,6 +624,55 @@ body.dark-mode .zodiac-badge {
   border-color: #1d4ed8 !important;
   font-weight: 700 !important;
 } 
+    .controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.provider-group,
+.lang-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-lang-row button {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .filter-lang-row {
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-lang-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .provider-group,
+  .lang-group {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .filter-lang-row button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
@@ -650,17 +699,18 @@ body.dark-mode .zodiac-badge {
           <button type="button" class="btn-soft" id="themeToggleBtn" onclick="toggleTheme()">Dark</button>
         </div>
       </div>
-    <div class="sl-provider-row" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-  <div class="filter-chips" id="providerChips">
-    <button type="button" class="chip active" data-provider="ALL" onclick="selectProvider('ALL', this)">සියල්ල</button>
-    <button type="button" class="chip" data-provider="NLB" onclick="selectProvider('NLB', this)">NLB</button>
-    <button type="button" class="chip" data-provider="DLB" onclick="selectProvider('DLB', this)">DLB</button>
-  </div>
-
-  <div id="slLangBar" style="display:flex; gap:6px; align-items:center; margin-left:auto; flex-shrink:0;">
-    <button type="button" class="sl-lang-btn" data-lang="si">සිංහල</button>
-    <button type="button" class="sl-lang-btn" data-lang="en">English</button>
-    <button type="button" class="sl-lang-btn" data-lang="ta">தமிழ்</button>
+   <div class="controls-stack">
+  <div class="sl-provider-row filter-lang-row">
+    <div class="filter-chips provider-group" id="providerChips">
+      <button type="button" class="chip active" data-provider="ALL" onclick="selectProvider('ALL', this)">සියල්ල</button>
+      <button type="button" class="chip" data-provider="NLB" onclick="selectProvider('NLB', this)">NLB</button>
+      <button type="button" class="chip" data-provider="DLB" onclick="selectProvider('DLB', this)">DLB</button>
+    </div>
+    <div class="lang-group" id="slLangBar">
+      <button type="button" class="sl-lang-btn" data-lang="si">සිංහල</button>
+      <button type="button" class="sl-lang-btn" data-lang="en">English</button>
+      <button type="button" class="sl-lang-btn" data-lang="ta">தமிழ்</button>
+    </div>
   </div>
 </div>
       
