@@ -3762,7 +3762,8 @@ function syncWatchlistTabVisibility() {
 
     listEl.innerHTML = items.map(function (item, idx) {
       var label = item.label || [item.draw, item.letter, item.nums].filter(Boolean).join(" | ");
-      return (
+    
+     return (
           '<div class="sl-wl-item">' +
             '<div class="sl-wl-meta">' +
               '<strong class="sl-wl-code">' + label + '</strong>' +
@@ -3774,7 +3775,7 @@ function syncWatchlistTabVisibility() {
             '</div>' +
           '</div>'
         );
-    }).join("");
+      }).join("");
 
   function triggerTicketCheck(item) {
     var drawEl = document.querySelector("#slTcDraw");
