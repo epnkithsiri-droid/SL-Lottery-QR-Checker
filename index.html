@@ -1648,11 +1648,15 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
   const rowsHtml = safeMeta.subDraws
     .map((row, idx, arr) => {
       const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
-      const balls = nums
-        .map((n) => `<span class="ball">${esc(String(n).trim())}</span>`)
-        .join("");
-      const isLastRow = idx === arr.length - 1;
-      const letterHtml =
+     const balls = nums
+  .map((n, i, list) => {
+    const val = esc(String(n).trim());
+    const isTrailingLetter = islastRow && i === list.length - 1 && /^[A-Za-z]+$/.test(val);
+    return isTrailingLetter
+      ? `<span class="ball letter-ball" style="background:#2563eb;color:#ffffff;border-color:#1d4ed8;font-weight:700;">${val}</span>`
+      : `<span class="ball">${val}</span>`;
+  })
+  .join("");
         isLastRow && letter
           ? `<span class="ball letter-box">${esc(letter.toUpperCase())}</span>`
           : "";
