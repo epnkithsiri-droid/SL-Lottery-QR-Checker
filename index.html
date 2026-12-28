@@ -673,6 +673,80 @@ body.dark-mode .zodiac-badge {
     font-size: 12px;
   }
 }
+   #slWatchlistSection {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+html[data-theme="light"] #slWatchlistSection,
+body[data-theme="light"] #slWatchlistSection,
+body.light-theme #slWatchlistSection {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.sl-wl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sl-wl-header h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.sl-wl-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sl-btn-sm {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(37, 99, 235, 0.18);
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.sl-btn-danger {
+  background: rgba(220, 38, 38, 0.16);
+}
+
+.sl-wl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sl-wl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.65);
+}
+
+html[data-theme="light"] .sl-wl-item,
+body[data-theme="light"] .sl-wl-item,
+body.light-theme .sl-wl-item {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+.sl-wl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+} 
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
@@ -2975,6 +3049,16 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
 
      <div id="slTcResult" class="sl-meta-card" style="margin-top: 10px; display: none;"></div>
    </div>
+      <section id="slWatchlistSection" class="sl-card" aria-label="Watchlist">
+  <div class="sl-wl-header">
+    <h2 id="slWlTitle">Watchlist / Saved Tickets</h2>
+    <div class="sl-wl-actions">
+      <button type="button" id="slWlSaveCurrent" class="sl-btn-sm">⭐ Save Current</button>
+      <button type="button" id="slWlClear" class="sl-btn-sm sl-btn-danger">Clear</button>
+    </div>
+  </div>
+  <div id="slWlList" class="sl-wl-list"></div>
+</section>
 
       <!-- Tab 2: About -->
       <div id="sl-tab-about" class="sl-tab-pane">
@@ -3560,6 +3644,210 @@ document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
 });
 
 applyLanguage(getLang());
+</script>
+  <script>
+(function () {
+  var STORAGE_KEY = "sl_lottery_watchlist_v1";
+
+  var LABELS = {
+    si: {
+      title: "Watchlist / සුරැකි ටිකට්",
+      save: "⭐ Save Current",
+      clear: "Clear",
+      check: "Check",
+      empty: "Saved ටිකට් නැහැ. Draw No / Letter / Numbers දාලා 'Save Current' ඔබන්න.",
+      confirmClear: "Saved Watchlist එක සම්පූර්ණයෙන්ම මකන්නද?",
+      needInput: "මුලින් Draw No, Letter හෝ Ticket Numbers ඇතුළත් කරන්න."
+    },
+    en: {
+      title: "Watchlist / Saved Tickets",
+      save: "⭐ Save Current",
+      clear: "Clear",
+      check: "Check",
+      empty: "No saved tickets yet. Enter Draw No / Letter / Numbers and tap 'Save Current'.",
+      confirmClear: "Clear the entire Watchlist?",
+      needInput: "Enter Draw No, Letter, or Ticket Numbers first."
+    },
+    ta: {
+      title: "Watchlist / சேமித்த சீட்டுகள்",
+      save: "⭐ Save Current",
+      clear: "Clear",
+      check: "Check",
+      empty: "சேமித்த சீட்டுகள் இல்லை. Draw No / Letter / Numbers உள்ளிட்டு 'Save Current' அழுத்தவும்.",
+      confirmClear: "Watchlist முழுவதையும் அழிக்கவா?",
+      needInput: "முதலில் Draw No, Letter அல்லது Ticket Numbers உள்ளிடவும்."
+    }
+  };
+
+  function getLang() {
+    var active = document.querySelector("#slLangBar .sl-lang-btn.active");
+    var lang = (active && active.getAttribute("data-lang")) || document.documentElement.lang || "si";
+    if (lang.indexOf("en") === 0) return "en";
+    if (lang.indexOf("ta") === 0) return "ta";
+    return "si";
+  }
+
+  function loadWatchlist() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveWatchlist(items) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {}
+  }
+
+  function getCurrentInputValue() {
+    var drawEl = document.querySelector("#slTcDraw");
+    var letterEl = document.querySelector("#slTcLetter");
+    var numsEl = document.querySelector("#slTcNums");
+
+    var draw = drawEl ? drawEl.value.trim() : "";
+    var letter = letterEl ? letterEl.value.trim() : "";
+    var nums = numsEl ? numsEl.value.trim() : "";
+
+    return {
+      draw: draw,
+      letter: letter,
+      nums: nums,
+      label: [draw, letter, nums].filter(Boolean).join(" | ")
+    };
+  }
+
+  function applyStaticLabels() {
+    var t = LABELS[getLang()] || LABELS.si;
+    var titleEl = document.getElementById("slWlTitle");
+    var saveEl = document.getElementById("slWlSaveCurrent");
+    var clearEl = document.getElementById("slWlClear");
+    if (titleEl) titleEl.textContent = t.title;
+    if (saveEl) saveEl.textContent = t.save;
+    if (clearEl) clearEl.textContent = t.clear;
+  }
+
+  function renderWatchlist() {
+    applyStaticLabels();
+    var listEl = document.getElementById("slWlList");
+    if (!listEl) return;
+
+    var t = LABELS[getLang()] || LABELS.si;
+    var items = loadWatchlist();
+
+    if (!items.length) {
+      listEl.innerHTML = '<div style="opacity:0.75;font-size:0.9rem;">' + t.empty + "</div>";
+      return;
+    }
+
+    listEl.innerHTML = items.map(function (item, idx) {
+      var label = item.label || [item.draw, item.letter, item.nums].filter(Boolean).join(" | ");
+      return (
+        '<div class="sl-wl-item">' +
+          '<div class="sl-wl-meta">' +
+            '<strong>' + label + "</strong>" +
+            '<span style="font-size:0.78rem;opacity:0.75;">' + (item.date || "") + "</span>" +
+          "</div>" +
+          '<div style="display:flex;gap:6px;align-items:center;">' +
+            '<button type="button" class="sl-btn-sm" data-wl-check="' + idx + '">' + t.check + "</button>" +
+            '<button type="button" class="sl-btn-sm sl-btn-danger" data-wl-del="' + idx + '">✕</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function triggerTicketCheck(item) {
+    var drawEl = document.querySelector("#slTcDraw");
+    var letterEl = document.querySelector("#slTcLetter");
+    var numsEl = document.querySelector("#slTcNums");
+
+    if (drawEl) {
+      drawEl.value = item.draw || "";
+      drawEl.dispatchEvent(new Event("input", { bubbles: true }));
+      drawEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (letterEl) {
+      letterEl.value = item.letter || "";
+      letterEl.dispatchEvent(new Event("input", { bubbles: true }));
+      letterEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (numsEl) {
+      numsEl.value = item.nums || "";
+      numsEl.dispatchEvent(new Event("input", { bubbles: true }));
+      numsEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    var checkBtn = document.getElementById("slTcBtn");
+    if (checkBtn) {
+      checkBtn.click();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!target) return;
+
+    if (target.closest && target.closest("#slLangBar .sl-lang-btn")) {
+      setTimeout(renderWatchlist, 60);
+    }
+
+    if (target.id === "slWlSaveCurrent") {
+      var cur = getCurrentInputValue();
+      var t = LABELS[getLang()] || LABELS.si;
+      if (!cur.label) {
+        alert(t.needInput);
+        return;
+      }
+      var items = loadWatchlist();
+      var exists = items.some(function (x) {
+        return (x.draw || "") === cur.draw &&
+               (x.letter || "") === cur.letter &&
+               (x.nums || "") === cur.nums;
+      });
+      if (!exists) {
+        items.unshift({
+          draw: cur.draw,
+          letter: cur.letter,
+          nums: cur.nums,
+          label: cur.label,
+          date: new Date().toISOString().slice(0, 10)
+        });
+        saveWatchlist(items.slice(0, 30));
+        renderWatchlist();
+      }
+    }
+
+    if (target.id === "slWlClear") {
+      var tClear = LABELS[getLang()] || LABELS.si;
+      if (confirm(tClear.confirmClear)) {
+        saveWatchlist([]);
+        renderWatchlist();
+      }
+    }
+
+    var checkBtnEl = target.closest ? target.closest("[data-wl-check]") : null;
+    if (checkBtnEl) {
+      var idx = Number(checkBtnEl.getAttribute("data-wl-check"));
+      var itemsNow = loadWatchlist();
+      if (itemsNow[idx]) {
+        triggerTicketCheck(itemsNow[idx]);
+      }
+    }
+
+    var delBtnEl = target.closest ? target.closest("[data-wl-del]") : null;
+    if (delBtnEl) {
+      var delIdx = Number(delBtnEl.getAttribute("data-wl-del"));
+      var itemsDel = loadWatchlist();
+      itemsDel.splice(delIdx, 1);
+      saveWatchlist(itemsDel);
+      renderWatchlist();
+    }
+  });
+
+  window.addEventListener("load", renderWatchlist);
+})();
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
