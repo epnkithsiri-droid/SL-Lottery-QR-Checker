@@ -726,6 +726,34 @@ body.light-theme #slWatchlistSection {
 .sl-btn-danger {
   background: rgba(220, 38, 38, 0.22);
 }
+   .sl-wl-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sl-wl-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sl-wl-code {
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.sl-wl-date {
+  font-size: 0.8rem;
+  opacity: 0.78;
+  white-space: nowrap;
+  margin-left: auto;
+} 
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
@@ -3735,19 +3763,18 @@ function syncWatchlistTabVisibility() {
     listEl.innerHTML = items.map(function (item, idx) {
       var label = item.label || [item.draw, item.letter, item.nums].filter(Boolean).join(" | ");
       return (
-        '<div class="sl-wl-item">' +
-          '<div class="sl-wl-meta">' +
-            '<strong>' + label + "</strong>" +
-            '<span style="font-size:0.78rem;opacity:0.75;">' + (item.date || "") + "</span>" +
-          "</div>" +
-          '<div style="display:flex;gap:6px;align-items:center;">' +
-            '<button type="button" class="sl-btn-sm" data-wl-check="' + idx + '">' + t.check + "</button>" +
-            '<button type="button" class="sl-btn-sm sl-btn-danger" data-wl-del="' + idx + '">✕</button>' +
-          "</div>" +
-        "</div>"
-      );
+          '<div class="sl-wl-item">' +
+            '<div class="sl-wl-meta">' +
+              '<strong class="sl-wl-code">' + label + '</strong>' +
+              '<span class="sl-wl-date">' + (item.date || "") + '</span>' +
+            '</div>' +
+            '<div class="sl-wl-actions">' +
+              '<button type="button" class="sl-btn-sm" data-wl-check="' + idx + '">' + t.check + '</button>' +
+              '<button type="button" class="sl-btn-sm sl-btn-danger" data-wl-del="' + idx + '">✕</button>' +
+            '</div>' +
+          '</div>'
+        );
     }).join("");
-  }
 
   function triggerTicketCheck(item) {
     var drawEl = document.querySelector("#slTcDraw");
