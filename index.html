@@ -1770,6 +1770,7 @@ const isZodiacToken = (val) => {
 };
 
 const tokens = rawTokens.filter((t) => !isZodiacToken(t));
+      const formattedTokens = formatTicketNumbers(tokens);
       const safeMeta = meta || {};
 const isLagna = /lagna/i.test(String(safeMeta.name || ""));
 const displayTokens = isLagna
@@ -1781,8 +1782,8 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
   const letter = String(safeMeta.letter || "").trim();
   const rowsHtml = safeMeta.subDraws
-    .map((row, idx, arr) => {
-      const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
+   const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
+const balls = formatTicketNumbers(nums);
      const balls = nums
   .map((n, i, list) => {
     const rawVal = String(n).trim();
@@ -2160,7 +2161,7 @@ const safeSpecialVal =
           <div class="ticket-meta">Draw No: <b>${escapeHtml(matchedItem.draw)}</b> | Date: <b>${escapeHtml(matchedItem.date || "-")}</b></div>
           ${dayName ? `<div class="ticket-day">${escapeHtml(dayName)}</div>` : ""}
           ${zodiacHtml || (matchedItem?.letter ? renderZodiacBadgeHtml(matchedItem.zodiac || matchedItem.letter) : "")}
-          ${renderWinningBalls(matchedItem.winning_numbers, safeSpecialVal, matchedItem.draw, matchedItem)}
+          ${renderWinningBalls(formatTicketNumbers(matchedItem.winning_numbers, userNums), safeSpecialVal, matchedItem.draw, matchedItem)}
           ${(/jaya/i.test(String(matchedItem?.name || "")) && String(matchedItem?.draw || "").trim() === "680") ? "" : renderSpecialNumberBox(safeSpecialVal, matchedItem.draw)}
           ${renderPromotionalBoxes(matchedItem)}
           <div class="action-row">
@@ -3509,6 +3510,33 @@ function getLang() {
 function t(key, langOverride) {
   const lang = langOverride || window.__SL_CURRENT_LANG || getLang();
   return (SL_I18N[lang] && SL_I18N[lang][key]) || SL_I18N.si[key] || key;
+}
+  function formatTicketNumbers(nums, extraNums = []) {
+  const baseList = (Array.isArray(nums) ? nums : [])
+    .map((v) => String(v ?? '').trim())
+    .filter(Boolean);
+
+  const combinedForCheck = [
+    ...baseList,
+    ...(Array.isArray(extraNums) ? extraNums : []).map((v) => String(v ?? '').trim()).filter(Boolean)
+  ];
+
+  const hasTwoDigit = combinedForCheck.some((n) => /^\d+$/.test(n) && Number(n) >= 10);
+
+  return baseList.map((n) => {
+    if (!/^\d+$/.test(n)) return n;
+    const numVal = Number(n);
+    if (hasTwoDigit) {
+      return numVal < 10 ? String(numVal).padStart(2, '0') : String(numVal);
+    }
+    return String(numVal);
+  });
+}
+
+function normalizeLotteryNum(val) {
+  const s = String(val ?? '').trim();
+  if (!s) return '';
+  return /^\d+$/.test(s) ? String(Number(s)) : s.toLowerCase();
 }
 
 function applyLanguage(lang) {
