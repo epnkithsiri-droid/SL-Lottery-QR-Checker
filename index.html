@@ -3408,24 +3408,51 @@ const zodiacHtml = row.zodiac
       .map((n) => n.trim())
       .filter(Boolean)
       .map((n) => (/^\d+$/.test(n) ? n.padStart(2, '0') : n.toUpperCase()));
+const getDrawNum = (r) =>
+  String(r?.draw ?? r?.draw_no ?? r?.drawNo ?? r?.draw_number ?? r?.drawNumber ?? '')
+    .trim()
+    .replace(/^0+/, '');
 
-  const findDrawRow = (item) => {
-    const pool = Array.isArray(window.lotteryresults)
-      ? window.lotteryresults
-      : (typeof lotteryresults !== 'undefined' && Array.isArray(lotteryresults) ? lotteryresults : []);
-    const targetDraw = String(item.draw || '').trim().replace(/^0+/, '');
-    const targetName = String(item.name || '').trim().toLowerCase();
+const getResultsPool = async () => {
+  if (Array.isArray(window.lotteryresults) && window.lotteryresults.length) {
+    return window.lotteryresults;
+  }
 
-    return pool.find((row) => {
-      const rowDraw = String(row.draw || '').trim().replace(/^0+/, '');
-      if (rowDraw !== targetDraw) return false;
-      if (!targetName) return true;
-      return String(row.name || '').trim().toLowerCase().includes(targetName);
-    });
-  };
+  const version = String(window.__RESULTS_VERSION__ || Date.now());
+  const candidates = [
+    `./results.json?v=${encodeURIComponent(version)}`,
+    './results.json',
+    'results.json'
+  ];
 
-  const evaluateItem = (item) => {
-    const row = findDrawRow(item);
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data?.results)) return data.results;
+      if (Array.isArray(data?.draws)) return data.draws;
+      if (Array.isArray(data?.items)) return data.items;
+    } catch (_) {}
+  }
+
+  return [];
+};
+const findDrawRow = (item, pool = []) => {
+  const targetDraw = String(item.draw || '').trim().replace(/^0+/, '');
+  const targetName = String(item.name || '').trim().toLowerCase();
+
+  return pool.find((row) => {
+    const rowDraw = getDrawNum(row);
+    if (rowDraw !== targetDraw) return false;
+    if (!targetName) return true;
+    return String(row.name || '').trim().toLowerCase().includes(targetName);
+  });
+}; 
+
+  const evaluateItem = (item, pool = []) => {
+    const row = findDrawRow(item, pool);
     if (!row) {
       return { status: 'Pending', matchedCount: 0, letterOk: false, drawDate: '' };
     }
@@ -3493,15 +3520,9 @@ const zodiacHtml = row.zodiac
         return;
       }
 
-      if (
-        (!Array.isArray(window.lotteryresults) || !window.lotteryresults.length) &&
-        typeof loadResultsData === 'function'
-      ) {
-        await loadResultsData();
-      }
-
-      const checked = items.map((item) => ({ item, evalRes: evaluateItem(item) }));
-      renderWatchlistCheckSummary(checked);
+     const pool = await getResultsPool();
+    const checked = items.map((item) => ({ item, evalRes: evaluateItem(item, pool) }));
+    renderWatchlistCheckSummary(checked);
     });
   }
 
