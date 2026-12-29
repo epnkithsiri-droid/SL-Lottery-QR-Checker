@@ -1781,26 +1781,28 @@ const isAdaSampatha = String(safeMeta.name || "").toLowerCase().includes("ada sa
 if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.length >= 2) {
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
   const letter = String(safeMeta.letter || "").trim();
-  const rowsHtml = safeMeta.subDraws
- const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
-const formattedNums = formatTicketNumbers(nums);
-const balls = formattedNums.map((n, i, list) => {
+ const rowsHtml = safeMeta.subDraws.map((row, rowIdx, rowsArr) => {
+  const isLastRow = rowIdx === rowsArr.length - 1;
+  const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
+  const formattedNums = formatTicketNumbers(nums);
+  const balls = formattedNums.map((n, i, list) => {
     const rawVal = String(n).trim();
     const val = esc(rawVal);
     const isLetter = /^[A-Za-z]+$/.test(rawVal);
     const isTrailingLetter = isLastRow && i === list.length - 1 && isLetter;
     return isTrailingLetter
-      ? `<span class="ball letter-ball" style="background:#2563eb !important;color:#ffffff !important;border-color:#1d4ed8 !important;font-weight:700;">${val}</span>`
+      ? `<span class="ball letter-ball" style="background:#2563eb !important;color:#ffffff !important;">${val}</span>`
       : `<span class="ball">${val}</span>`;
-  })
-  .join("");
-        isLastRow && letter
-          ? `<span class="ball letter-box">${esc(letter.toUpperCase())}</span>`
-          : "";
-      return `<div class="balls-row ada-sub-row">${balls}${letterHtml}</div>`;
-    })
-    .join("");
-  return `<div class="ada-subdraws-wrap">${rowsHtml}</div>`;
+  }).join("");
+
+  const letterHtml = (isLastRow && letter)
+    ? `<span class="ball letter-box">${esc(letter.toUpperCase())}</span>`
+    : "";
+
+  return `<div class="balls-row ada-sub-row">${balls}${letterHtml}</div>`;
+}).join("");
+
+return `<div class="ada-subdraws-wrap">${rowsHtml}</div>`;
 } else if (isAdaSampatha) {
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
   const parts = raw.split(/\s+/).filter(Boolean);
