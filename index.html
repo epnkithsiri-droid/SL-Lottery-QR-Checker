@@ -3066,11 +3066,14 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
       <section id="slWatchlistSection" class="sl-card" aria-label="Watchlist">
   <div class="sl-wl-header">
     <h2 id="slWlTitle">Watchlist / Saved Tickets</h2>
-    <div class="sl-wl-actions">
-      <button type="button" id="slWlSaveCurrent" class="sl-btn-sm">⭐ Save Current</button>
-      <button type="button" id="slWlClear" class="sl-btn-sm sl-btn-danger">Clear</button>
-    </div>
-  </div>
+   <div class="sl-wl-actions" style="display:flex; gap:6px; flex-wrap:wrap;">
+  <button type="button" id="slWlSaveCurrent" class="sl-btn-sm">⭐ Save Current</button>
+  <button type="button" id="slWlCheckAll" class="sl-btn-sm">🔍 Check All</button>
+  <button type="button" id="slWlExportJson" class="sl-btn-sm">⬇️ Export JSON</button>
+  <label for="slWlImportFile" class="sl-btn-sm" style="cursor:pointer; margin:0;">⬆️ Import JSON</label>
+  <input type="file" id="slWlImportFile" accept="application/json,.json" style="display:none;">
+  <button type="button" id="slWlClear" class="sl-btn-sm sl-btn-danger">Clear</button>
+</div>
   <div id="slWlList" class="sl-wl-list"></div>
 </section>
 
@@ -3383,6 +3386,189 @@ const zodiacHtml = row.zodiac
         }
       });
     }
+    (() => {
+  const SL_WATCHLIST_KEY = 'sl_lottery_watchlist_v1';
+
+  const readWatchlist = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SL_WATCHLIST_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const writeWatchlist = (items) => {
+    localStorage.setItem(SL_WATCHLIST_KEY, JSON.stringify(items));
+  };
+
+  const normalizeNums = (val) =>
+    String(val || '')
+      .split(/[\s,]+/)
+      .map((n) => n.trim())
+      .filter(Boolean)
+      .map((n) => (/^\d+$/.test(n) ? n.padStart(2, '0') : n.toUpperCase()));
+
+  const findDrawRow = (item) => {
+    const pool = Array.isArray(window.lotteryresults)
+      ? window.lotteryresults
+      : (typeof lotteryresults !== 'undefined' && Array.isArray(lotteryresults) ? lotteryresults : []);
+    const targetDraw = String(item.draw || '').trim().replace(/^0+/, '');
+    const targetName = String(item.name || '').trim().toLowerCase();
+
+    return pool.find((row) => {
+      const rowDraw = String(row.draw || '').trim().replace(/^0+/, '');
+      if (rowDraw !== targetDraw) return false;
+      if (!targetName) return true;
+      return String(row.name || '').trim().toLowerCase().includes(targetName);
+    });
+  };
+
+  const evaluateItem = (item) => {
+    const row = findDrawRow(item);
+    if (!row) {
+      return { status: 'Pending', matchedCount: 0, letterOk: false, drawDate: '' };
+    }
+
+    const userNums = normalizeNums(item.numbers);
+    const winNums = normalizeNums(row.winning_numbers);
+    const matchedCount = winNums.filter((w) => userNums.includes(w)).length;
+
+    const userLetter = String(item.letter || '').trim().toUpperCase();
+    const winLetter = String(row.letter || row.english_letter || '').trim().toUpperCase();
+    const winZodiac = String(row.zodiac || '').trim().toUpperCase();
+    const letterOk = Boolean(
+      userLetter &&
+      ((winLetter && winLetter === userLetter) || (winZodiac && winZodiac.includes(userLetter)))
+    );
+
+    return {
+      status: 'Checked',
+      matchedCount,
+      letterOk,
+      drawDate: String(row.date || '')
+    };
+  };
+
+  const renderWatchlistCheckSummary = (results) => {
+    const listEl = document.getElementById('slWlList');
+    if (!listEl) return;
+
+    const existing = document.getElementById('slWlCheckSummary');
+    if (existing) existing.remove();
+
+    const box = document.createElement('div');
+    box.id = 'slWlCheckSummary';
+    box.style.cssText = 'margin-top:8px; padding:8px; border-radius:8px; background:rgba(15,23,42,0.05); font-size:12px;';
+
+    box.innerHTML = results
+      .map(({ item, evalRes }) => {
+        const badge =
+          evalRes.status === 'Pending'
+            ? '⏳ Pending'
+            : evalRes.matchedCount >= 3 || (evalRes.matchedCount >= 1 && evalRes.letterOk)
+              ? `🎉 Match: ${evalRes.matchedCount}${evalRes.letterOk ? ' + Letter' : ''}`
+              : `✓ Checked (${evalRes.matchedCount} match${evalRes.letterOk ? ' + Letter' : ''})`;
+
+        const label = [item.name, item.draw && `#${item.draw}`, item.letter, item.numbers]
+          .filter(Boolean)
+          .join(' • ');
+
+        return `<div style="display:flex; justify-content:space-between; gap:8px; padding:4px 0; border-bottom:1px solid rgba(148,163,184,0.2);">
+          <span>${String(label)}</span>
+          <strong>${badge}</strong>
+        </div>`;
+      })
+      .join('');
+
+    listEl.prepend(box);
+  };
+
+  const checkAllBtn = document.getElementById('slWlCheckAll');
+  if (checkAllBtn) {
+    checkAllBtn.addEventListener('click', async () => {
+      const items = readWatchlist();
+      if (!items.length) {
+        alert('Watchlist එකේ සුරැකි ටිකට් නෑ.');
+        return;
+      }
+
+      if (
+        (!Array.isArray(window.lotteryresults) || !window.lotteryresults.length) &&
+        typeof loadResultsData === 'function'
+      ) {
+        await loadResultsData();
+      }
+
+      const checked = items.map((item) => ({ item, evalRes: evaluateItem(item) }));
+      renderWatchlistCheckSummary(checked);
+    });
+  }
+
+  const exportBtn = document.getElementById('slWlExportJson');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const payload = {
+        app: 'SL-Lottery-QR-Checker',
+        exportedAt: new Date().toISOString(),
+        items: readWatchlist()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sl-lottery-watchlist-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  const importInput = document.getElementById('slWlImportFile');
+  if (importInput) {
+    importInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const incoming = Array.isArray(parsed) ? parsed : Array.isArray(parsed.items) ? parsed.items : null;
+        if (!incoming) {
+          alert('වලංගු JSON watchlist file එකක් නෙවෙයි.');
+          return;
+        }
+
+        const current = readWatchlist();
+        const seen = new Set(
+          current.map((x) => `${x.name || ''}|${x.draw || ''}|${x.letter || ''}|${x.numbers || ''}`)
+        );
+
+        let added = 0;
+        for (const row of incoming) {
+          if (!row || typeof row !== 'object') continue;
+          const sig = `${row.name || ''}|${row.draw || ''}|${row.letter || ''}|${row.numbers || ''}`;
+          if (!seen.has(sig)) {
+            seen.add(sig);
+            current.push({
+              name: String(row.name || ''),
+              draw: String(row.draw || ''),
+              letter: String(row.letter || ''),
+              numbers: String(row.numbers || '')
+            });
+            added++;
+          }
+        }
+
+        writeWatchlist(current);
+        alert(`Import සාර්ථකයි: අලුත් ටිකට් ${added}ක් එකතු වුණා. (Page refresh කරලා list එක බලන්න)`);
+      } catch (_) {
+        alert('JSON file එක කියවීමේ දෝෂයක්.');
+      } finally {
+        importInput.value = '';
+      }
+    });
+  }
+})();
     syncTheme();
   })();
   const SL_I18N = {
