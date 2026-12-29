@@ -3686,13 +3686,21 @@ applyLanguage(getLang());
     }
   };
 
-  function getLang() {
-    var active = document.querySelector("#slLangBar .sl-lang-btn.active");
-    var lang = (active && active.getAttribute("data-lang")) || document.documentElement.lang || "si";
-    if (lang.indexOf("en") === 0) return "en";
-    if (lang.indexOf("ta") === 0) return "ta";
-    return "si";
-  }
+ function getLang() {
+  var active = document.querySelector("#slLangBar .sl-lang-btn.active, [data-lang].active");
+  var lang =
+    (active && (active.getAttribute("data-lang") || active.dataset.lang)) ||
+    window.__SL_CURRENT_LANG__ ||
+    window.__SL_LANG__ ||
+    localStorage.getItem("sl_lang") ||
+    localStorage.getItem("lang") ||
+    document.documentElement.lang ||
+    "si";
+  lang = String(lang).toLowerCase();
+  if (lang.indexOf("en") === 0) return "en";
+  if (lang.indexOf("ta") === 0) return "ta";
+  return "si";
+}
 
   function loadWatchlist() {
     try {
@@ -3778,7 +3786,33 @@ applyLanguage(getLang());
       );
     }).join("");
   }
+function bindWatchlistLangSync() {
+  var refresh = function () {
+    clearTimeout(window.__slWlLangTimer);
+    window.__slWlLangTimer = setTimeout(renderWatchlist, 80);
+  };
 
+  window.addEventListener("languagechange", refresh);
+  window.addEventListener("storage", function (e) {
+    if (!e.key || /lang/i.test(e.key)) refresh();
+  });
+
+  var langBar = document.getElementById("slLangBar");
+  if (langBar && typeof MutationObserver !== "undefined") {
+    new MutationObserver(refresh).observe(langBar, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["class", "aria-pressed", "data-active"]
+    });
+  }
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(refresh).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"]
+    });
+  }
+}
   function triggerTicketCheck(item) {
     var drawEl = document.querySelector("#slTcDraw");
     var letterEl = document.querySelector("#slTcLetter");
@@ -3877,6 +3911,7 @@ applyLanguage(getLang());
   window.addEventListener("load", function () {
     syncWatchlistTabVisibility();
     renderWatchlist();
+    bindWatchlistLangSync();
   });
 })();
 </script>
