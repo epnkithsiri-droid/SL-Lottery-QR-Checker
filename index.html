@@ -3325,12 +3325,15 @@ if (slTcClearBtn) {
             .map((n) => n.padStart(2, '0'));
 
           const html = matches.map((row) => {
-            const winNums = String(row.winning_numbers || '')
-              .split(/[\s,]+/)
-              .filter(Boolean)
-              .map((n) => n.padStart(2, '0'));
-
-            const matchedCount = winNums.filter((w) => userNums.includes(w)).length;
+        const winNumsRaw = String(row.winning_numbers || '')
+  .split(/[\s,]+/)
+  .filter(Boolean);
+const winNums = winNumsRaw.map((n) => n.padStart(2, '0'));
+const matchedCount = winNums.filter((w) => userNums.includes(w)).length;
+const winNumsDisplay = typeof formatTicketNumbers === 'function'
+  ? formatTicketNumbers(winNumsRaw)
+  : winNumsRaw.map((n) => String(n).replace(/^0+(?=\d)/, ''));
+            
            const winZodiac = String(row.zodiac || '').trim().toLowerCase();
 const userZodiac = userLetter.toLowerCase();
 const winLetter = String(row.letter || row.english_letter || '').trim().toUpperCase();
@@ -3347,9 +3350,13 @@ const userParts = userLetter
 const letterOk = Boolean(
   userLetter &&
     (winParts.some((p) => userParts.includes(p)) ||
-      (winZodiac && winZodiac.includes(userLetter.toLowerCase())) ||
-      (winLetter && winLetter === userLetter.toUpperCase()))
-);
+     const ballsHtml = winNumsDisplay
+  .map((w, idx) => {
+    const isMatch = userNums.includes(winNums[idx]) || userNums.includes(w);
+    return `<span class="sl-tc-ball ${isMatch ? 'match' : ''}">${escapeHtml(String(w))}</span>`;
+  })
+  .join('');
+            
               const ballsHtml = winNums
               .map((w) => `<span class="sl-tc-ball ${userNums.includes(w) ? 'match' : ''}">${w}</span>`)
               .join('');
