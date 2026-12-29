@@ -1774,17 +1774,16 @@ const tokens = rawTokens.filter((t) => !isZodiacToken(t));
       const safeMeta = meta || {};
 const isLagna = /lagna/i.test(String(safeMeta.name || ""));
 const displayTokens = isLagna
-  ? tokens.filter((t) => /^\d+$/.test(String(t).trim())).slice(-4)
-  : tokens;
+  ? formattedTokens.filter((t) => /^\d+$/.test(String(t).trim())).slice(-4)
+  : formattedTokens;
      
 const isAdaSampatha = String(safeMeta.name || "").toLowerCase().includes("ada sampatha");
 if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.length >= 2) {
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
   const letter = String(safeMeta.letter || "").trim();
   const rowsHtml = safeMeta.subDraws
-   const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
-const balls = formatTicketNumbers(nums);
-     const balls = nums
+   const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean)
+     const balls = formatTicketNumbers(nums);
   .map((n, i, list) => {
     const rawVal = String(n).trim();
     const val = esc(rawVal);
