@@ -142,7 +142,7 @@
     "provider": "NLB",
     "draw": "991",
     "date": "2026-12-29",
-    "winning_numbers": "7 7 7 7 7 3",
+    "winning_numbers": "7 7 7 7 7 3 7 7 7",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": null
@@ -163,6 +163,7 @@
     "provider": "NLB",
     "draw": "532",
     "date": "2026-12-29",
+      "zodiac": "Taurus / වෘෂභ",
     "winning_numbers": "2 38 45",
     "letterColor": "#111827",
     "specialNumbers": [],
