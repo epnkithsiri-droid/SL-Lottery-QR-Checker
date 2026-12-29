@@ -3458,7 +3458,13 @@ const findDrawRow = (item, pool = []) => {
     }
 
     const userNums = normalizeNums(item.numbers);
-    const winNums = normalizeNums(row.winning_numbers);
+   const rawWinning =
+    row.winning_numbers ??
+    row.winningNumbers ??
+    row.numbers ??
+    row.winning_nums ??
+    '';
+  const winNums = normalizeNums(rawWinning);
     const matchedCount = winNums.filter((w) => userNums.includes(w)).length;
 
     const userLetter = String(item.letter || '').trim().toUpperCase();
