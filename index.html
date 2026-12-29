@@ -817,10 +817,10 @@ body.light-theme #slWatchlistSection {
     </div>
 
     <div class="card">
-      <div class="history-header">
-        <div class="history-title">මෑතදී පරීක්ෂා කළ ඒවා</div>
-        <button type="button" class="btn-soft" onclick="clearHistory()">History මකන්න</button>
-      </div>
+     <div class="history-header">
+  <div id="slHistoryTitle" class="history-title">මෑතදී පරීක්ෂා කළ ඒවා</div>
+  <button id="slClearHistoryBtn" type="button" class="btn-soft" onclick="clearHistory()">ඉතිහාසය මකන්න</button>
+</div>
       <div id="history" class="history-list">
         <span style="font-size:12px;color:#6b7280;">තවම ඉතිහාසයක් නැත</span>
       </div>
@@ -3431,6 +3431,7 @@ privacyLink: 'Privacy Policy & Terms (සිංහල / EN / தமிழ்)',
     numsPh: 'e.g. 05 08 28 72',
     checkBtn: '🔍 Check Ticket',
     clearBtn: 'Clear',
+    clearHistory: 'Clear History',
     needDraw: 'Please enter a Draw No.',
     needInput: 'Please enter ticket numbers or a letter/zodiac.',
     notFound: 'No results found for this Draw No.',
@@ -3487,7 +3488,7 @@ privacyLink: 'Privacy Policy & Terms (සිංහල / EN / தமிழ்)',
     latestDraws: 'புதிய Draw Numbers',
     recentTitle: 'அண்மையில் சரிபார்த்தவை',
     noHistory: 'வரலாறு எதுவும் இல்லை',
-    clearHistory: 'History அழி',
+   clearHistory: 'வரலாற்றை அழி',
     emptyHint: 'Draw Number உள்ளிட்டு "பார்" அழுத்தவும் அல்லது QR Code Scan செய்யவும்.',
     privacyLink: 'Privacy Policy & Terms (SI / EN / TA)',
     themeDesc: 'பயன்பாட்டு தீமை மாற்றவும்',
@@ -3541,6 +3542,8 @@ setText('#slSyncDesc', t('syncDesc'));
 setText('#slShareAppText', t('shareApp'));
 setText('#slPrivacyBullet1', t('privacyBullet1'));
 setText('#slPrivacyBullet2', t('privacyBullet2'));
+ setText('#slClearHistoryBtn', t('clearHistory'));
+setText('#slHistoryTitle', t('historyTitle')); 
 
   const tabMap = {
     'sl-tab-settings': t('tabSettings'),
