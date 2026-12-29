@@ -1782,9 +1782,9 @@ if (isAdaSampatha && Array.isArray(safeMeta.subDraws) && safeMeta.subDraws.lengt
   const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v);
   const letter = String(safeMeta.letter || "").trim();
   const rowsHtml = safeMeta.subDraws
-   const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean)
-     const balls = formatTicketNumbers(nums);
-  .map((n, i, list) => {
+ const nums = Array.isArray(row) ? row : String(row || "").split(/\s+/).filter(Boolean);
+const formattedNums = formatTicketNumbers(nums);
+const balls = formattedNums.map((n, i, list) => {
     const rawVal = String(n).trim();
     const val = esc(rawVal);
     const isLetter = /^[A-Za-z]+$/.test(rawVal);
