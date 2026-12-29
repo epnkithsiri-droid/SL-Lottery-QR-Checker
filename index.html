@@ -3457,7 +3457,13 @@ const findDrawRow = (item, pool = []) => {
       return { status: 'Pending', matchedCount: 0, letterOk: false, drawDate: '' };
     }
 
-    const userNums = normalizeNums(item.numbers);
+   const rawItemNums =
+    item.numbers ??
+    item.nums ??
+    item.winning_numbers ??
+    item.winningNumbers ??
+    '';
+  const userNums = normalizeNums(rawItemNums);
    const rawWinning =
     row.winning_numbers ??
     row.winningNumbers ??
