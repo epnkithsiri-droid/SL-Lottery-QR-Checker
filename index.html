@@ -2989,46 +2989,51 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
     </div>
 
     <div class="sl-tab-body">
-      <!-- Tab 1: Settings -->
-      <div id="sl-tab-settings" class="sl-tab-pane active">
-        <div class="sl-setting-row">
-          <div>
-            <div class="sl-setting-title">Dark / Light Mode</div>
-            <div class="sl-setting-sub">තේමාව මාරු කරන්න</div>
-          </div>
-          <button id="slMenuThemeBtn" class="sl-action-btn" type="button">Toggle</button>
-        </div>
+    <!-- Tab 1: Settings -->
+<div id="sl-tab-settings" class="sl-tab-pane active">
+  <div class="sl-setting-row">
+    <div>
+      <div class="sl-setting-title">Dark / Light Mode</div>
+      <div class="sl-setting-sub" id="slThemeDesc">තේමාව මාරු කරන්න</div>
+    </div>
+    <button id="slMenuThemeBtn" class="sl-action-btn" type="button">Toggle</button>
+  </div>
 
-        <div class="sl-setting-row">
-          <div>
-            <div class="sl-setting-title">Vibration / Sound</div>
-            <div class="sl-setting-sub">QR scan වුණාම දැනුම්දීම</div>
-          </div>
-          <label class="sl-toggle-label">
-            <input type="checkbox" id="slVibrateToggle" checked> On
-          </label>
-        </div>
+  <div class="sl-setting-row">
+    <div>
+      <div class="sl-setting-title">Vibration / Sound</div>
+      <div class="sl-setting-sub" id="slVibrationDesc">QR scan වුණාම දැනුම්දීම</div>
+    </div>
+    <label class="sl-toggle-label">
+      <input type="checkbox" id="slVibrateToggle" checked> On
+    </label>
+  </div>
 
-        <div class="sl-setting-row">
-          <div>
-            <div class="sl-setting-title">Clear Cache &amp; Sync</div>
-            <div class="sl-setting-sub">අලුත්ම ප්‍රතිඵල නැවත load කරන්න</div>
-          </div>
-          <button id="slClearCacheBtn" class="sl-action-btn" type="button">Sync</button>
-        </div>
-        <div id="slCacheMsg" class="sl-toast">✓ Cache cleared! Reloading...</div>
+  <div class="sl-setting-row">
+    <div>
+      <div class="sl-setting-title">Clear Cache &amp; Sync</div>
+      <div class="sl-setting-sub" id="slSyncDesc">අලුත්ම ප්‍රතිඵල නැවත load කරන්න</div>
+    </div>
+    <button id="slClearCacheBtn" class="sl-action-btn" type="button">Sync</button>
+  </div>
+  <div id="slCacheMsg" class="sl-toast">✓ Cache cleared! Reloading...</div>
 
-        <button id="slShareAppBtn" class="sl-action-btn primary" type="button">
-          📤 Share App (යෙදුම බෙදාගන්න)
-        </button>
-      </div>
-      <!-- Tab: Ticket Check -->
-   <div id="sl-tab-check" class="sl-tab-pane">
-     <div class="sl-setting-title" style="margin-bottom: 4px;">මගේ ටිකට් එක පරීක්ෂා කරන්න</div>
-     <div class="sl-setting-sub" style="margin-bottom: 10px;">
-       Draw number එක සහ ඔබේ ටිකට් අංක (space එකකින් වෙන් කර) ඇතුළත් කරන්න.
-     </div>
+  <button id="slShareAppBtn" class="sl-action-btn primary" type="button">
+    <span id="slShareAppText">Share App (යෙදුම බෙදාගන්න)</span>
+  </button>
+</div>
 
+<!-- Tab: Ticket Check -->
+<div id="sl-tab-check" class="sl-tab-pane">
+  <div id="slCheckHeading" class="sl-setting-title" style="margin-bottom: 4px;">මගේ ටිකට් එක පරීක්ෂා කරන්න</div>
+  <div id="slCheckDesc" class="sl-setting-sub" style="margin-bottom: 10px;">
+    Draw number එක සහ ඔබේ ටිකට් අංක (space එකකින් වෙන් කර) ඇතුළත් කරන්න.
+  </div>
+```[cite: 18, 19]
+
+### අවසන් පියවර
+* `applyLanguage()` ඇතුළේ `checkHeading` සහ `checkDesc` සඳහාත් `setText('#slCheckHeading', t('checkHeading'));` සහ `setText('#slCheckDesc', t('checkDesc'));` තියෙනවද බලන්න (නැත්නම් එකතු කරන්න).
+* **Commit changes** (`main` branch එකට) කරලා live page එකේ **`Ctrl + Shift + R`** කරලා **English / සිංහල / தமிழ்** 3ම මාරු කරලා බලන්න. 
      <div class="sl-tc-grid">
        <div class="sl-tc-field">
          <label for="slTcDraw">Draw No (වාර අංකය)</label>
@@ -3067,17 +3072,17 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
   <div id="slWlList" class="sl-wl-list"></div>
 </section>
 
-      <!-- Tab 2: About -->
-      <div id="sl-tab-about" class="sl-tab-pane">
-        <p style="margin-top:0;">
-          <strong>SL Lottery QR Checker</strong> (v1.0.0) යනු ශ්‍රී ලංකාවේ ලොතරැයි දිනුම් ප්‍රතිඵල (DLB / NLB) QR කේතය හෝ අංක මගින් පහසුවෙන් පරීක්ෂා කළ හැකි PWA යෙදුමකි.
-        </p>
-        <div class="sl-meta-card" id="slSyncMeta">
-          Sync Status: Checking results.json...
-        </div>
-        <div class="sl-disclaimer-box">
-          <strong>වගකීමෙන් බැහැරවීම (Disclaimer):</strong> මෙය නිල රජයේ (DLB / NLB) යෙදුමක් නොවේ. ජයග්‍රාහී ටිකට්පත් සෑම විටම නිල මූලාශ්‍ර සමඟ නැවත තහවුරු කරගන්න.
-        </div>
+     <!-- Tab 2: About -->
+<div id="sl-tab-about" class="sl-tab-pane">
+  <p id="slAboutDesc" style="margin-top:0;">
+    <strong>SL Lottery QR Checker</strong> (v1.0.0) යනු ශ්‍රී ලංකාවේ ලොතරැයි දිනුම් ප්‍රතිඵල (DLB / NLB) QR කේතය හෝ අංක මගින් පහසුවෙන් පරීක්ෂා කළ හැකි PWA යෙදුමකි.
+  </p>
+  <div class="sl-meta-card" id="slSyncMeta">
+    Sync Status: Checking results.json...
+  </div>
+  <div class="sl-disclaimer-box" id="slDisclaimerText">
+    <strong>වගකීමෙන් බැහැරවීම (Disclaimer):</strong> මෙය නිල රජයේ (DLB / NLB) යෙදුමක් නොවේ. ජයග්‍රාහී ටිකට්පත් සෑම විටම නිල මූලාශ්‍ර සමඟ නැවත තහවුරු කරගන්න.
+  </div>
         <div style="margin-top: 12px;">
           <div class="sl-setting-title" style="margin-bottom: 6px;">Contact / Feedback</div>
           <a class="sl-link-card" href="mailto:epnkithsiri@gmail.com">
@@ -3091,10 +3096,10 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
         <a class="sl-link-card" href="./legal.html">
           📄 Privacy Policy &amp; Terms (සිංහල / EN / தமிழ்)
         </a>
-        <p style="font-size: 0.8rem; color: #475569; margin-top: 8px;">
-          • Camera access භාවිතා කරන්නේ QR කේත scan කිරීමට පමණි.<br>
-          • ඔබගේ පුද්ගලික තොරතුරු හෝ ඡායාරූප කිසිවක් server එකකට upload නොකරයි.
-        </p>
+       <p id="slPrivacyBullets" style="font-size: 0.8rem; color: #475569; margin-top: 8px;">
+  • <span id="slPrivacyBullet1">Camera access is used only to scan QR codes.</span><br>
+  • <span id="slPrivacyBullet2">Your personal data or photos are never uploaded to any server.</span>
+</p>
       </div>
     </div>
   </div>
@@ -3515,6 +3520,16 @@ window.__SL_CURRENT_LANG = lang;
   if (numsEl) numsEl.placeholder = t('numsPh');
   if (checkBtn) checkBtn.textContent = t('checkBtn');
   if (clearBtn) clearBtn.textContent = t('clearBtn');
+  setText('#slCheckHeading', t('checkHeading'));
+setText('#slCheckDesc', t('checkDesc'));
+  setText('#slAboutDesc', t('aboutDesc'));
+setText('#slDisclaimerText', t('disclaimerText'));
+setText('#slThemeDesc', t('themeDesc'));
+setText('#slVibrationDesc', t('vibrationDesc'));
+setText('#slSyncDesc', t('syncDesc'));
+setText('#slShareAppText', t('shareApp'));
+setText('#slPrivacyBullet1', t('privacyBullet1'));
+setText('#slPrivacyBullet2', t('privacyBullet2'));
 
   const tabMap = {
     'sl-tab-settings': t('tabSettings'),
