@@ -1169,6 +1169,12 @@ function renderLetterOrZodiacHtml(entry, styleAttr = "") {
   if (z && z.src) {
     return "";
   }
+
+  // උඩ zodiac-badge එක දැනටමත් තියෙන විට පහළ duplicate box එක hide කරන්න
+  if (String(entry?.zodiac || "").trim()) {
+    return "";
+  }
+
   const letter = String(entry?.letter || "").trim();
   if (!letter) return "";
   const safeLetter = typeof escapeHtml === "function" ? escapeHtml(letter) : letter;
