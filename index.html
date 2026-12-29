@@ -1952,6 +1952,10 @@ if (isWaasiFirstBall) window.__waasiFirst11Done = true;
          html += `<span class="num-ball ${isPurple ? "purple" : ""} ${isWaasiFirstBall ? "waasi-first-ball" : ""}">${escapeHtml(cleanTok)}</span>`; 
         }
       });
+      if (letter && !html.includes("letter-box")) {
+  const safeLetter = escapeHtml(letter.toUpperCase());
+  html += `<span class="ball letter-box"${letterStyle}>${safeLetter}</span>`;
+}
 
       const cleanSpecialVal = String(specialVal || "").trim();
       const isFiveDigitSpecial = /^\d(?:\s*\d){4}$/.test(cleanSpecialVal);
