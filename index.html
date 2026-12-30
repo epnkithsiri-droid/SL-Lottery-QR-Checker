@@ -907,6 +907,30 @@ body.dark-mode #newResultsText::before {
     max-height: calc(100dvh - 74px) !important;
   }
 }
+/* Align #slMenuSheet cleanly beside/below the menu button */
+#slMenuOverlay #slMenuSheet,
+#slMenuOverlay .sl-menu-sheet {
+  top: 122px !important;
+  left: 72px !important;
+  width: min(620px, calc(100vw - 88px)) !important;
+  max-height: calc(100dvh - 140px) !important;
+}
+
+@media (max-width: 600px) {
+  #slMenuOverlay #slMenuSheet,
+  #slMenuOverlay .sl-menu-sheet {
+    top: 112px !important;
+    left: 16px !important;
+    width: calc(100vw - 32px) !important;
+    max-height: calc(100dvh - 128px) !important;
+  }
+}
+    #slMenuOverlay #fbMessage,
+#slMenuOverlay textarea#fbMessage {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #475569 !important;
+}
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
@@ -4832,6 +4856,56 @@ function sendFeedbackEmail() {
       sheet.appendChild(panel);
     }
   });
+})();
+    (function () {
+  const dict = {
+    en: {
+      fbCategory: 'Category',
+      fbMessage: 'Message',
+      fbTypes: ['Feedback', 'Bug Report', 'Feature Request', 'Other']
+    },
+    si: {
+      fbCategory: 'වර්ගය',
+      fbMessage: 'පණිවිඩය',
+      fbTypes: ['ප්‍රතිචාර', 'දෝෂ වාර්තාව', 'නව අදහස', 'වෙනත්']
+    },
+    ta: {
+      fbCategory: 'வகை',
+      fbMessage: 'செய்தி',
+      fbTypes: ['கருத்து', 'பிழை அறிக்கை', 'புதிய கோரிக்கை', 'மற்றவை']
+    }
+  };
+
+  function syncFeedbackLang() {
+    const lang = (window.currentLang || document.documentElement.lang || 'si').slice(0, 2).toLowerCase();
+    const pack = dict[lang] || dict.si;
+
+    const typeSelect = document.getElementById('fbType');
+    if (typeSelect) {
+      const prev = typeSelect.selectedIndex;
+      [...typeSelect.options].forEach((opt, i) => {
+        if (pack.fbTypes[i]) opt.textContent = pack.fbTypes[i];
+      });
+      if (prev >= 0) typeSelect.selectedIndex = prev;
+    }
+
+    const panel = document.getElementById('sl-tab-feedback') || document.querySelector('[data-tab="feedback"]');
+    if (panel) {
+      panel.querySelectorAll('label, span, div').forEach(el => {
+        if (el.children.length > 0) return;
+        const t = el.textContent.trim();
+        if (['වර්ගය', 'Category', 'வகை'].includes(t)) el.textContent = pack.fbCategory;
+        if (['පණිවිඩය', 'Message', 'செய்தி'].includes(t)) el.textContent = pack.fbMessage;
+      });
+    }
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-lang], .lang-btn, #slMenuOverlay .sl-tab-btn')) {
+      setTimeout(syncFeedbackLang, 30);
+    }
+  });
+  window.addEventListener('load', () => setTimeout(syncFeedbackLang, 100));
 })();
 </script>
 <!-- ===== End Main Menu Modal ===== -->
