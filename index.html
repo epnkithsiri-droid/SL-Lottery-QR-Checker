@@ -878,17 +878,17 @@ body.dark-mode #newResultsText::before {
     display: none;
   }
 }
-/* Exact fix for #slMenuOverlay & .sl-menu-sheet */
+/* 1. Modal overlay backdrop & centered sheet */
 #slMenuOverlay {
   position: fixed !important;
   inset: 0 !important;
   z-index: 99999 !important;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.55);
+  align-items: center !important;
+  justify-content: center !important;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  overflow: hidden !important;
 }
 
 #slMenuOverlay.open,
@@ -900,6 +900,7 @@ body.dark-mode #newResultsText::before {
 
 #slMenuOverlay .sl-menu-sheet {
   width: min(100%, 560px) !important;
+  max-width: calc(100vw - 24px) !important;
   max-height: calc(100dvh - 24px) !important;
   display: flex !important;
   flex-direction: column !important;
@@ -908,31 +909,14 @@ body.dark-mode #newResultsText::before {
   z-index: 100000 !important;
 }
 
-#slMenuOverlay .sl-menu-header,
-#slMenuOverlay .sl-tabs {
-  flex-shrink: 0 !important;
-}
-
-#slMenuOverlay .sl-tabs {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  gap: 6px !important;
-}
-
-#slMenuOverlay .sl-tab-btn {
-  display: inline-flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  gap: 6px !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-}
-
-/* Modal body scroll inside #slMenuSheet */
-#slMenuOverlay .sl-menu-sheet > :not(.sl-menu-header):not(.sl-tabs) {
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch !important;
+/* 2. Hide legacy/duplicate drawer when #slMenuOverlay is open */
+body:has(#slMenuOverlay.open) .menu-drawer,
+body:has(#slMenuOverlay.show) .menu-drawer,
+body:has(#slMenuOverlay[style*="display: flex"]) .menu-drawer,
+body:has(#slMenuOverlay[style*="display: block"]) .menu-drawer,
+#slMenuOverlay ~ .drawer,
+#slMenuOverlay ~ .dropdown-menu {
+  display: none !important;
 }
   </style>
   <!-- Google tag (gtag.js) -->
