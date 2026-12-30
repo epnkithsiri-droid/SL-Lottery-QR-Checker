@@ -4857,28 +4857,46 @@ function sendFeedbackEmail() {
     }
   });
 })();
-    (function () {
+  (function () {
   const dict = {
     en: {
       fbCategory: 'Category',
       fbMessage: 'Message',
+      fbPlaceholder: 'Write here...',
       fbTypes: ['Feedback', 'Bug Report', 'Feature Request', 'Other']
     },
     si: {
       fbCategory: 'වර්ගය',
       fbMessage: 'පණිවිඩය',
+      fbPlaceholder: 'මෙතන ලියන්න...',
       fbTypes: ['ප්‍රතිචාර', 'දෝෂ වාර්තාව', 'නව අදහස', 'වෙනත්']
     },
     ta: {
       fbCategory: 'வகை',
       fbMessage: 'செய்தி',
+      fbPlaceholder: 'இங்கே எழுதுங்கள்...',
       fbTypes: ['கருத்து', 'பிழை அறிக்கை', 'புதிய கோரிக்கை', 'மற்றவை']
     }
   };
 
-  function syncFeedbackLang() {
-    const lang = (window.currentLang || document.documentElement.lang || 'si').slice(0, 2).toLowerCase();
+  function detectLang(clickedEl) {
+    const txt = (clickedEl?.textContent || '').trim().toLowerCase();
+    if (txt.includes('english') || txt === 'en') return 'en';
+    if (txt.includes('தமிழ்') || txt.includes('tamil') || txt === 'ta') return 'ta';
+    if (txt.includes('සිංහල') || txt.includes('sinhala') || txt === 'si') return 'si';
+
+    const attr = (clickedEl?.dataset?.lang || clickedEl?.getAttribute('lang') || '').toLowerCase();
+    if (attr.startsWith('en') || attr.startsWith('ta') || attr.startsWith('si')) return attr.slice(0, 2);
+
+    const htmlLang = (document.documentElement.lang || window.currentLang || '').toLowerCase();
+    if (htmlLang.startsWith('en') || htmlLang.startsWith('ta') || htmlLang.startsWith('si')) return htmlLang.slice(0, 2);
+
+    return 'si';
+  }
+
+  function applyFeedbackLang(lang) {
     const pack = dict[lang] || dict.si;
+    window.__slFbLang = lang;
 
     const typeSelect = document.getElementById('fbType');
     if (typeSelect) {
@@ -4888,6 +4906,9 @@ function sendFeedbackEmail() {
       });
       if (prev >= 0) typeSelect.selectedIndex = prev;
     }
+
+    const msgBox = document.getElementById('fbMessage');
+    if (msgBox) msgBox.setAttribute('placeholder', pack.fbPlaceholder);
 
     const panel = document.getElementById('sl-tab-feedback') || document.querySelector('[data-tab="feedback"]');
     if (panel) {
@@ -4901,11 +4922,24 @@ function sendFeedbackEmail() {
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-lang], .lang-btn, #slMenuOverlay .sl-tab-btn')) {
-      setTimeout(syncFeedbackLang, 30);
+    const target = e.target.closest('button, a, [data-lang], .lang-btn, #slMenuOverlay .sl-tab-btn');
+    if (!target) return;
+
+    const raw = (target.textContent || '').trim().toLowerCase();
+    const isLangBtn =
+      target.hasAttribute('data-lang') ||
+      target.classList.contains('lang-btn') ||
+      ['english', 'தமிழ்', 'tamil', 'සිංහල', 'sinhala', 'en', 'ta', 'si'].includes(raw);
+
+    if (isLangBtn) {
+      const lang = detectLang(target);
+      [50, 200, 500].forEach(ms => setTimeout(() => applyFeedbackLang(lang), ms));
+    } else if (target.closest('#slMenuOverlay .sl-tab-btn')) {
+      setTimeout(() => applyFeedbackLang(window.__slFbLang || detectLang(null)), 50);
     }
   });
-  window.addEventListener('load', () => setTimeout(syncFeedbackLang, 100));
+
+  window.addEventListener('load', () => setTimeout(() => applyFeedbackLang(detectLang(null)), 200));
 })();
 </script>
 <!-- ===== End Main Menu Modal ===== -->
