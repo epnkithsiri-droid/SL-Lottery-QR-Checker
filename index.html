@@ -878,93 +878,59 @@ body.dark-mode #newResultsText::before {
     display: none;
   }
 }
-  /* Modal tab bar - keep all tabs on one horizontal line */
+ /* Modal & Feedback tab clean layout */
+.modal-backdrop,
+.sl-modal-backdrop,
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+}
+
+.modal-content,
+.sl-modal,
+[role="dialog"] {
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 100000;
+}
+
 .sl-tabs,
 [role="tablist"] {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
   gap: 6px;
-  scrollbar-width: none;
-}
-
-.sl-tabs::-webkit-scrollbar,
-[role="tablist"]::-webkit-scrollbar {
-  display: none;
+  flex-shrink: 0;
 }
 
 .sl-tab,
-[role="tab"] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex: 0 0 auto;
-  flex-shrink: 0;
-  white-space: nowrap;
-  flex-direction: row;
-  padding: 8px 12px;
-  font-size: 13px;
-  line-height: 1.2;
-}
-
-.sl-tab svg,
-.sl-tab i,
-[role="tab"] svg,
-[role="tab"] i {
-  flex-shrink: 0;
-  width: 15px;
-  height: 15px;
-}  
-    /* Modal body scroll & visibility fix */
-.sl-modal,
-[role="dialog"] {
-  max-height: 90vh;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.sl-modal-body,
-.modal-body,
-[role="tabpanel"]:not([hidden]) {
-  display: block;
-  overflow-y: auto;
-  max-height: 70vh;
-  padding-bottom: 24px;
-}
-    /* 1. Modal & tab content header එකට යට නොවී තියන්න */
-.modal-backdrop,
-.sl-modal-backdrop,
-[role="dialog"],
-.modal,
-.modal-dialog {
-  z-index: 9999 !important;
-}
-
-.modal-content,
-.sl-modal,
-[role="dialog"] > div {
-  max-height: 85vh !important;
-  overflow-y: auto !important;
-  position: relative !important;
-  z-index: 10000 !important;
-}
-
-/* 2. Feedback ඇතුළු හැම tab එකක්ම single line එකේ තියන්න */
-.modal-tabs button,
+[role="tab"],
 .sl-tabs button,
-[role="tablist"] button,
-.tab-btn,
-.sl-tab {
-  display: inline-flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  width: auto !important;
+[role="tablist"] button {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.modal-body,
+.sl-modal-body,
+[role="tabpanel"]:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
   </style>
   <!-- Google tag (gtag.js) -->
