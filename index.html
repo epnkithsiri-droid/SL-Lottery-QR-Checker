@@ -1919,6 +1919,14 @@ if (
 ) {
   return;
 }
+    const normalizedTok = tokLower.replace(/[^a-z\u0D80-\u0DFF]/g, "");
+const hasZodiacWord =
+  /^(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/i.test(normalizedTok) ||
+  /^(මේෂ|වෘෂභ|මිථුන|කටක|සිංහ|කන්‍යා|තුලා|වෘශ්චික|ධනු|මකර|කුම්භ|මීන)$/.test(normalizedTok);
+
+if (hasZodiacWord) {
+  return;
+}    
         const paddedTok = /^\d+$/.test(cleanTok) ? cleanTok.padStart(2, "0") : cleanTok;
         const isJayaNoSpecialMatch =
   /jaya/i.test(String(safeMeta.name || "")) &&
