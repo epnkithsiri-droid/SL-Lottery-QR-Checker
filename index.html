@@ -1964,8 +1964,14 @@ if (letter && !hasZodiacBadge && !html.includes("letter-box")) {
       if (isFiveDigitSpecial) {
         html += `<button type="button" class="special-btn" onclick="toggleSpecialPanel()">SPECIAL<br>DRAW</button>`;
       }
+ html += `</div>`;
+      const zodiacTextPattern =
+  /\b(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)\b|මේෂ|වෘෂභ|මිථුන|කටක|සිංහ|කන්‍යා|තුලා|වෘශ්චික|ධනු|මකර|කුම්භ|මීන/i;
 
-      html += `</div>`;
+html = html.replace(
+  /<span\b[^>]*class="[^"]*\bletter-box\b[^"]*"[^>]*>[\s\S]*?<\/span>/gi,
+  (tag) => (zodiacTextPattern.test(tag) ? "" : tag)
+);
       return html;
     }
 
