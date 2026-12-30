@@ -902,6 +902,14 @@ body.dark-mode #newResultsText::before {
         <div class="meta-right">
           <span id="netStatusBadge" class="badge-online">Online</span>
           <button type="button" class="btn-soft" id="themeToggleBtn" onclick="toggleTheme()">Dark</button>
+          <span id="netStatusBadge" class="badge-online">Online</span>
+    <button type="button" class="btn-soft" id="themeToggleBtn" onclick="toggleTheme()">Dark</button>
+    <span id="cacheSyncStatus" class="cache-sync-badge" aria-live="polite">
+      <span id="cacheSyncText">Cache</span>
+      <button type="button" id="forceUpdateBtn" class="btn-soft" onclick="forceRefreshLotteryResults()">
+        Update Now
+      </button>
+    </span>
         </div>
       </div>
       <div id="newResultsBanner" class="new-results-banner" role="status" aria-live="polite">
@@ -3124,6 +3132,22 @@ body.light-theme #slLangBar .sl-lang-btn:not(.active),
 body.theme-light #slLangBar .sl-lang-btn:not(.active) {
   color: #0f172a !important;
   opacity: 1 !important;
+}
+  .cache-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+.cache-sync-badge.is-offline {
+  border-color: rgba(217, 119, 6, 0.45);
+}
+.cache-sync-badge.is-updating #forceUpdateBtn {
+  opacity: 0.65;
+  pointer-events: none;
 }
 </style>
 
