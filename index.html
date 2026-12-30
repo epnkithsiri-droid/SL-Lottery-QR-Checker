@@ -3169,6 +3169,41 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
   white-space: nowrap;
   flex-shrink: 0;
 }
+  @media (max-width: 600px) {
+  .meta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .meta-right {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #cacheSyncStatus {
+    max-width: 100%;
+    padding: 4px 8px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  #forceUpdateBtn {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .lang-group {
+    gap: 4px;
+    flex-shrink: 1;
+  }
+
+  .sl-lang-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
@@ -4554,7 +4589,7 @@ function getSyncStrings() {
       live: "நேரலை",
       cache: "தேக்கம்",
       updating: "புதுப்பிக்கிறது...",
-      updateBtn: "இப்போது புதுப்பி",
+      updateBtn: "புதுப்பி",
       updatingBtn: "Updating...",
       updatedToast: "முடிவுகள் புதுப்பிக்கப்பட்டன",
       offlineToast: "Offline — Cache தரவு காட்டப்படுகிறது"
@@ -4666,6 +4701,7 @@ window.addEventListener("load", function () {
     isRefreshingLotteryData = false;
     renderCacheSyncUI();
   }
+      
 }
 </script>
 <!-- ===== End Main Menu Modal ===== -->
