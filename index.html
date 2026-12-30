@@ -740,19 +740,21 @@ body.light-theme #slWatchlistSection {
   white-space: nowrap;
   margin-left: auto;
 } 
-   .new-results-banner {
+  .new-results-banner {
   display: none;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: #eff6ff;
-  border: 1px solid #93c5fd;
-  color: #1e3a8a;
-  padding: 10px 12px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  font-size: 13px;
-  font-weight: 700;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  border: 1.5px solid #2563eb;
+  border-left: 5px solid #1d4ed8;
+  color: #0f172a;
+  padding: 11px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
 }
 .new-results-banner.show {
   display: flex;
@@ -762,11 +764,120 @@ body.light-theme #slWatchlistSection {
   gap: 6px;
   flex-shrink: 0;
 }
+.new-results-banner .btn-soft {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  font-weight: 700;
+}
+.new-results-banner .btn-soft:last-child {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  border-color: #93c5fd;
+}
 body.dark-mode .new-results-banner {
-  background: #172554;
-  border-color: #3b82f6;
-  color: #dbeafe;
-} 
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+  border-color: #60a5fa;
+  border-left-color: #93c5fd;
+  color: #f8fafc;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .new-results-banner .btn-soft {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #60a5fa;
+}
+body.dark-mode .new-results-banner .btn-soft:last-child {
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  border-color: #60a5fa;
+}
+    @keyframes bannerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 7px rgba(37, 99, 235, 0);
+  }
+}
+
+.new-results-banner {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.new-results-banner.show {
+  display: flex;
+  animation: bannerSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.new-results-banner:hover {
+  transform: translateY(-1px);
+}
+
+/* වම් පැත්තේ blinking/pulse dot එක */
+#newResultsText::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #2563eb;
+  vertical-align: middle;
+  animation: livePulse 1.8s infinite;
+}
+
+/* සියුම් shimmer gloss effect */
+.new-results-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.7s ease;
+}
+
+.new-results-banner.show:hover::after {
+  left: 140%;
+}
+
+body.dark-mode #newResultsText::before {
+  background: #60a5fa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-results-banner.show,
+  #newResultsText::before {
+    animation: none;
+  }
+  .new-results-banner::after {
+    display: none;
+  }
+}
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
