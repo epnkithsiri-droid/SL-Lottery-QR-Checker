@@ -4365,15 +4365,53 @@ function bindWatchlistLangSync() {
 })();
    const SEEN_LATEST_DATE_KEY = "sl_lottery_seen_latest_date_v1";
 const DISMISSED_LATEST_DATE_KEY = "sl_lottery_dismissed_latest_date_v1";
+    
+    function getCurrentBannerLang() {
+  const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+  const dataLang = (
+    document.body?.dataset?.lang ||
+    document.documentElement?.dataset?.lang ||
+    localStorage.getItem("sl_lang") ||
+    localStorage.getItem("lang") ||
+    ""
+  ).toLowerCase();
+  const activeBtn = document.querySelector("#slLangBar .sl-lang-btn.active");
+  const btnLang = (activeBtn?.dataset?.lang || "").toLowerCase();
+  const combined = `${btnLang} ${dataLang} ${htmlLang}`;
+  if (combined.includes("ta") || combined.includes("தமிழ்")) return "ta";
+  if (combined.includes("en")) return "en";
+  return "si";
+}
+
+function formatNewResultsBannerText(dateStr) {
+  const lang = getCurrentBannerLang();
+  const suffix = dateStr ? ` (${dateStr})` : "";
+  if (lang === "en") return `New results available${suffix}`;
+  if (lang === "ta") return `புதிய முடிவுகள் உள்ளன${suffix}`;
+  return `නව ප්‍රතිඵල ඇත${suffix}`;
+}
+
+function refreshNewResultsBannerLang() {
+  const banner = document.getElementById("newResultsBanner");
+  const textEl = document.getElementById("newResultsText");
+  if (!banner || !textEl || !banner.classList.contains("show")) return;
+  const currentDate = banner.dataset.latestDate || pendingLatestDate || "";
+  textEl.textContent = formatNewResultsBannerText(currentDate);
+  const openBtn = banner.querySelector(".btn-soft");
+  if (openBtn) {
+    const lang = getCurrentBannerLang();
+    openBtn.textContent = lang === "en" ? "Check" : lang === "ta" ? "பார்க்க" : "බලන්න";
+  }
+}
 let pendingLatestDate = "";
 
 function checkNewResultsBanner(latestDateStr) {
   const latestKey = typeof normalizeDateKey === "function"
     ? normalizeDateKey(latestDateStr)
     : String(latestDateStr || "").trim();
+  
   if (!latestKey) return;
-
-  let seenKey = "";
+let seenKey = "";
   let dismissedKey = "";
   try {
     seenKey = localStorage.getItem(SEEN_LATEST_DATE_KEY) || "";
@@ -4389,8 +4427,17 @@ function checkNewResultsBanner(latestDateStr) {
     pendingLatestDate = latestKey;
     const banner = document.getElementById("newResultsBanner");
     const text = document.getElementById("newResultsText");
-    if (text) text.textContent = `නව ප්‍රතිඵල ඇත (${latestDateStr || latestKey})`;
-    if (banner) banner.classList.add("show");
+   const displayDate = latestDateStr || latestKey;
+    if (banner) banner.dataset.latestDate = displayDate;
+    if (text) text.textContent = formatNewResultsBannerText(displayDate);
+    if (banner) {
+      banner.classList.add("show");
+      const openBtn = banner.querySelector(".btn-soft");
+      if (openBtn) {
+        const lang = getCurrentBannerLang();
+        openBtn.textContent = lang === "en" ? "Check" : lang === "ta" ? "பார்க்க" : "බලන්න";
+      }
+    }
   }
 }
 
