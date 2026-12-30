@@ -3147,6 +3147,28 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
   opacity: 0.65;
   pointer-events: none;
 }
+  .meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meta-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+#cacheSyncStatus,
+#forceUpdateBtn,
+#themeToggleBtn,
+#netStatusBadge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
