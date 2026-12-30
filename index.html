@@ -4117,8 +4117,27 @@ document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) =>
   const val = phraseMap.get(key);
   if (val) el.textContent = val;
 });
-  function syncResultCardActionLabels() {
-  const lang = (document.documentElement.lang || window.__slLang || "si").toLowerCase();
+ function getActiveLang() {
+  const fromWin = (window.currentLang || window.slLang || window.__slLang || "").toLowerCase();
+  if (["si", "en", "ta"].includes(fromWin)) return fromWin;
+
+  try {
+    for (const k of ["sl_lottery_lang", "sl_lang", "lang", "language"]) {
+      const v = (localStorage.getItem(k) || "").toLowerCase();
+      if (v.startsWith("ta")) return "ta";
+      if (v.startsWith("en")) return "en";
+      if (v.startsWith("si")) return "si";
+    }
+  } catch (_) {}
+
+  const htmlLang = (document.documentElement.lang || "si").toLowerCase();
+  if (htmlLang.startsWith("ta")) return "ta";
+  if (htmlLang.startsWith("en")) return "en";
+  return "si";
+}
+
+function syncResultCardActionLabels() {
+  const lang = getActiveLang();
   const labels = {
     si: { share: "ප්‍රතිඵලය Share කරන්න", copy: "Copy" },
     en: { share: "Share Result", copy: "Copy" },
@@ -4130,14 +4149,45 @@ document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) =>
 
   resultBox.querySelectorAll("button").forEach(btn => {
     const txt = (btn.textContent || "").trim();
-    if (txt.includes("Share") || txt.includes("බෙදා") || txt.includes("பகிர்") || btn.id === "shareResultBtn") {
-      btn.textContent = current.share;
+    if (
+      txt.includes("Share") ||
+      txt.includes("ප්‍රතිඵලය") ||
+      txt.includes("බෙදා") ||
+      txt.includes("பகிர்") ||
+      btn.id === "shareResultBtn"
+    ) {
+      if (btn.textContent !== current.share) btn.textContent = current.share;
     } else if (txt === "Copy" || txt === "நகலெடு" || txt.includes("Copy")) {
-      btn.textContent = current.copy;
+      if (btn.textContent !== current.copy) btn.textContent = current.copy;
     }
   });
 }
-syncResultCardActionLabels();
+
+(function attachShareLabelWatcher() {
+  const run = () => syncResultCardActionLabels();
+  run();
+
+  const target = document.getElementById("result") || document.body;
+  if (target && typeof MutationObserver !== "undefined") {
+    let scheduled = false;
+    const obs = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        run();
+      });
+    });
+    obs.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["lang"] });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#slLangBar, .sl-lang-bar, [data-lang]")) {
+      setTimeout(run, 50);
+      setTimeout(run, 250);
+    }
+  });
+})();
 const cleanPhraseMap = new Map(
   Array.from(phraseMap.entries()).map(([k, v]) => [cleanText(k), v])
 );
