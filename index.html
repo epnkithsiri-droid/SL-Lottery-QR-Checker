@@ -1814,13 +1814,15 @@ if (
         if (!lotteryResults.length) {
           try {
             const cached = JSON.parse(localStorage.getItem(RESULTS_CACHE_KEY) || "[]");
-            if (Array.isArray(cached)) lotteryResults = cached;
+            if (Array.isArray(cached)) {lotteryResults = cached;
+            lastResultsSource = "cache";}
           } catch (_) {}
         }
       }
       const latestDate = getLatestRecordDate();
       updateLastSyncLabel(latestDate);
       renderLatestDraws();
+      if (typeof renderCacheSyncUI === "function") renderCacheSyncUI();
     }
 
     function getSinhalaDayName(dateStr) {
@@ -4475,6 +4477,42 @@ window.addEventListener("load", function () {
     }, 50);
   }
 });
+    async function forceRefreshLotteryResults() {
+  const s = getSyncStrings();
+  if (!navigator.onLine) {
+    lastResultsSource = "cache";
+    renderCacheSyncUI();
+    if (typeof showToast === "function") showToast(s.offlineToast);
+    return;
+  }
+
+  isRefreshingLotteryData = true;
+  renderCacheSyncUI();
+
+  try {
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update();
+    }
+
+    if (typeof loadResultsData === "function") {
+      await loadResultsData();
+    }
+
+    const latestDate = typeof getLatestRecordDate === "function" ? getLatestRecordDate() : "";
+    if (latestDate && typeof checkNewResultsBanner === "function") {
+      checkNewResultsBanner(latestDate);
+    }
+
+    lastResultsSource = "online";
+    if (typeof showToast === "function") showToast(s.updatedToast);
+  } catch (err) {
+    lastResultsSource = "cache";
+  } finally {
+    isRefreshingLotteryData = false;
+    renderCacheSyncUI();
+  }
+}
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
