@@ -4117,6 +4117,26 @@ const privacyEl = Array.from(document.querySelectorAll('a, button')).find((el) =
   cleanText(el.textContent).includes('Privacy Policy')
 );
 if (privacyEl && dict.privacyLink) privacyEl.textContent = dict.privacyLink;
+  const currentLang = lang || getCurrentAppLang();
+
+// 1. All chip button
+const allChip = document.querySelector('#providerChips [data-provider="ALL"]');
+if (allChip) {
+  allChip.textContent =
+    currentLang === "si" ? "සියල්ල" : currentLang === "ta" ? "அனைத்தும்" : "All";
+}
+
+// 2. History heading
+const historyTitleEl = document.getElementById("historyTitle");
+if (historyTitleEl) {
+  historyTitleEl.textContent =
+    currentLang === "si" ? "ඉතිහාසය" : currentLang === "ta" ? "வரலாறு" : "History";
+}
+
+// 3. Cache sync badge + Update Now button
+if (typeof renderCacheSyncUI === "function") {
+  renderCacheSyncUI();
+}
 }
 
 document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
@@ -4481,14 +4501,14 @@ function getSyncStrings() {
       live: "සජීවී",
       cache: "Cache",
       updating: "යාවත්කාලීන වෙමින්...",
-      updateBtn: "Update Now",
+      updateBtn: "යාවත්කාලීන කරන්න",
       updatingBtn: "Updating...",
       updatedToast: "ප්‍රතිඵල යාවත්කාලීන වුණා",
       offlineToast: "Offline — Cache දත්ත පෙන්වයි"
     },
     en: {
       live: "Live",
-      cache: "Cache",
+      cache: "Cached",
       updating: "Updating...",
       updateBtn: "Update Now",
       updatingBtn: "Updating...",
@@ -4497,9 +4517,9 @@ function getSyncStrings() {
     },
     ta: {
       live: "நேரலை",
-      cache: "Cache",
+      cache: "தேக்கம்",
       updating: "புதுப்பிக்கிறது...",
-      updateBtn: "Update Now",
+      updateBtn: "இப்போது புதுப்பி",
       updatingBtn: "Updating...",
       updatedToast: "முடிவுகள் புதுப்பிக்கப்பட்டன",
       offlineToast: "Offline — Cache தரவு காட்டப்படுகிறது"
