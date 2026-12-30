@@ -878,7 +878,7 @@ body.dark-mode #newResultsText::before {
     display: none;
   }
 }
-/* 1. Modal overlay backdrop & centered sheet */
+/* Keep #slMenuOverlay centered with header + tabs on TOP and body BELOW */
 #slMenuOverlay {
   position: fixed !important;
   inset: 0 !important;
@@ -886,9 +886,8 @@ body.dark-mode #newResultsText::before {
   display: none;
   align-items: center !important;
   justify-content: center !important;
-  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+  padding: 12px !important;
   background: rgba(0, 0, 0, 0.6) !important;
-  overflow: hidden !important;
 }
 
 #slMenuOverlay.open,
@@ -899,24 +898,25 @@ body.dark-mode #newResultsText::before {
 }
 
 #slMenuOverlay .sl-menu-sheet {
-  width: min(100%, 560px) !important;
-  max-width: calc(100vw - 24px) !important;
-  max-height: calc(100dvh - 24px) !important;
+  width: min(100%, 520px) !important;
+  max-height: 90dvh !important;
   display: flex !important;
   flex-direction: column !important;
+  flex-wrap: nowrap !important;
   overflow: hidden !important;
-  position: relative !important;
-  z-index: 100000 !important;
 }
 
-/* 2. Hide legacy/duplicate drawer when #slMenuOverlay is open */
-body:has(#slMenuOverlay.open) .menu-drawer,
-body:has(#slMenuOverlay.show) .menu-drawer,
-body:has(#slMenuOverlay[style*="display: flex"]) .menu-drawer,
-body:has(#slMenuOverlay[style*="display: block"]) .menu-drawer,
-#slMenuOverlay ~ .drawer,
-#slMenuOverlay ~ .dropdown-menu {
-  display: none !important;
+#slMenuOverlay .sl-menu-header,
+#slMenuOverlay .sl-tabs {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+}
+
+#slMenuOverlay .sl-tab-panel,
+#slMenuOverlay [id^="sl-tab-"] {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
 }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -2629,13 +2629,24 @@ const safeSpecialVal =
   }
   #slMenuOverlay.open { display: block; }
 
-  /* Dropdown Panel anchored directly below the button */
-  .sl-menu-sheet {
+/* Centered Full-Safe Modal Panel */
+  #slMenuOverlay {
     position: fixed;
-    left: 16px;
-    top: 70px;
-    width: min(390px, calc(100vw - 32px));
-    max-height: calc(100vh - 92px);
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.55);
+  }
+  #slMenuOverlay.open {
+    display: flex;
+  }
+  .sl-menu-sheet {
+    position: relative;
+    width: min(460px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
     background: #ffffff !important;
     color: #0f172a !important;
     border: 1px solid #cbd5e1;
@@ -2645,18 +2656,16 @@ const safeSpecialVal =
     overflow: hidden;
     box-shadow: 0 14px 36px rgba(15, 23, 42, 0.32);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    transform-origin: top left;
     opacity: 0;
-    transform: translateY(-8px) scale(0.97);
+    transform: translateY(-6px) scale(0.98);
     transition: opacity 0.18s ease, transform 0.18s ease;
-    z-index: 9998;
+    z-index: 100000;
   }
   #slMenuOverlay.open .sl-menu-sheet {
     display: flex;
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-
   /* Dark Mode Sync for Menu Sheet */
   .sl-menu-sheet.sl-dark {
     background: #0f172a !important;
