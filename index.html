@@ -4464,8 +4464,7 @@ let seenKey = "";
     }
   }
 }
-let lastResultsSource = typeof lastResultsSource !== "undefined" ? lastResultsSource : "cache";
-let isRefreshingLotteryData = typeof isRefreshingLotteryData !== "undefined" ? isRefreshingLotteryData : false;
+    
 
 function getCurrentAppLang() {
   const active = document.querySelector(".sl-lang-btn.active");
@@ -4515,18 +4514,30 @@ function renderCacheSyncUI() {
   const btnEl = document.getElementById("forceUpdateBtn");
   if (!wrap || !textEl || !btnEl) return;
 
+  let source = "cache";
+  try {
+    if (typeof lastResultsSource !== "undefined") source = lastResultsSource;
+  } catch (_) {}
+
+  let refreshing = false;
+  try {
+    if (typeof isRefreshingLotteryData !== "undefined") {
+      refreshing = Boolean(isRefreshingLotteryData);
+    }
+  } catch (_) {}
+
   const s = getSyncStrings();
-  const offline = !navigator.onLine || lastResultsSource === "cache";
+  const offline = !navigator.onLine || source === "cache";
 
   wrap.classList.toggle("is-offline", offline);
-  wrap.classList.toggle("is-updating", Boolean(isRefreshingLotteryData));
+  wrap.classList.toggle("is-updating", refreshing);
 
-  if (isRefreshingLotteryData) {
+  if (refreshing) {
     textEl.textContent = s.updating;
     btnEl.textContent = s.updatingBtn;
     btnEl.disabled = true;
   } else {
-    textEl.textContent = navigator.onLine && lastResultsSource === "online" ? s.live : s.cache;
+    textEl.textContent = navigator.onLine && source === "online" ? s.live : s.cache;
     btnEl.textContent = s.updateBtn;
     btnEl.disabled = false;
   }
