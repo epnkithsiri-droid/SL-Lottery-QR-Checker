@@ -1943,7 +1943,11 @@ if (isWaasiFirstBall) window.__waasiFirst11Done = true;
          html += `<span class="num-ball ${isPurple ? "purple" : ""} ${isWaasiFirstBall ? "waasi-first-ball" : ""}">${escapeHtml(cleanTok)}</span>`; 
         }
       });
-     if (letter && !html.includes("letter-box")) {
+    const hasZodiacBadge =
+  html.includes("zodiac-badge") ||
+  Boolean(String(safeMeta?.zodiac || data?.zodiac || "").trim());
+
+if (letter && !hasZodiacBadge && !html.includes("letter-box")) {
   const safeLetter = escapeHtml(letter.toUpperCase());
   const letterBall = `<span class="ball letter-box"${letterStyle}>${safeLetter}</span>`;
   html = html.replace('<div class="balls-row">', `<div class="balls-row">${letterBall}`);
