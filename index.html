@@ -68,6 +68,7 @@
       font-size: 12px;
       margin-bottom: 10px;
     }
+    
     .meta-right {
       display: flex;
       gap: 8px;
@@ -739,6 +740,33 @@ body.light-theme #slWatchlistSection {
   white-space: nowrap;
   margin-left: auto;
 } 
+   .new-results-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  color: #1e3a8a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.new-results-banner.show {
+  display: flex;
+}
+.new-results-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+body.dark-mode .new-results-banner {
+  background: #172554;
+  border-color: #3b82f6;
+  color: #dbeafe;
+} 
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
@@ -763,6 +791,13 @@ body.light-theme #slWatchlistSection {
         <div class="meta-right">
           <span id="netStatusBadge" class="badge-online">Online</span>
           <button type="button" class="btn-soft" id="themeToggleBtn" onclick="toggleTheme()">Dark</button>
+        </div>
+      </div>
+      <div id="newResultsBanner" class="new-results-banner" role="status" aria-live="polite">
+        <span id="newResultsText">නව ප්‍රතිඵල ඇත</span>
+        <div class="new-results-actions">
+          <button type="button" class="btn-soft" onclick="openLatestFromBanner()">බලන්න</button>
+          <button type="button" class="btn-soft" onclick="dismissNewResultsBanner()">✕</button>
         </div>
       </div>
    <div class="controls-stack">
@@ -948,6 +983,7 @@ body.light-theme #slWatchlistSection {
       el.textContent = latestDateStr
         ? `අවසන් දත්ත දිනය: ${latestDateStr}`
         : "දත්ත සූදානම්";
+      if (typeof checkNewResultsBanner === "function") checkNewResultsBanner(latestDateStr);
     }
 
     function detectProvider(itemOrName = "") {
@@ -4216,6 +4252,62 @@ function bindWatchlistLangSync() {
     bindWatchlistLangSync();
   });
 })();
+   const SEEN_LATEST_DATE_KEY = "sl_lottery_seen_latest_date_v1";
+const DISMISSED_LATEST_DATE_KEY = "sl_lottery_dismissed_latest_date_v1";
+let pendingLatestDate = "";
+
+function checkNewResultsBanner(latestDateStr) {
+  const latestKey = typeof normalizeDateKey === "function"
+    ? normalizeDateKey(latestDateStr)
+    : String(latestDateStr || "").trim();
+  if (!latestKey) return;
+
+  let seenKey = "";
+  let dismissedKey = "";
+  try {
+    seenKey = localStorage.getItem(SEEN_LATEST_DATE_KEY) || "";
+    dismissedKey = localStorage.getItem(DISMISSED_LATEST_DATE_KEY) || "";
+  } catch (_) {}
+
+  if (!seenKey) {
+    try { localStorage.setItem(SEEN_LATEST_DATE_KEY, latestKey); } catch (_) {}
+    return;
+  }
+
+  if (latestKey > seenKey && dismissedKey !== latestKey) {
+    pendingLatestDate = latestKey;
+    const banner = document.getElementById("newResultsBanner");
+    const text = document.getElementById("newResultsText");
+    if (text) text.textContent = `නව ප්‍රතිඵල ඇත (${latestDateStr || latestKey})`;
+    if (banner) banner.classList.add("show");
+  }
+}
+
+function openLatestFromBanner() {
+  if (pendingLatestDate) {
+    try {
+      localStorage.setItem(SEEN_LATEST_DATE_KEY, pendingLatestDate);
+      localStorage.removeItem(DISMISSED_LATEST_DATE_KEY);
+    } catch (_) {}
+  }
+  const banner = document.getElementById("newResultsBanner");
+  if (banner) banner.classList.remove("show");
+  if (typeof renderLatestDraws === "function") renderLatestDraws();
+  if (typeof showToast === "function") showToast("අලුත්ම ප්‍රතිඵල යාවත්කාලීන වුණා");
+}
+
+function dismissNewResultsBanner() {
+  if (pendingLatestDate) {
+    try { localStorage.setItem(DISMISSED_LATEST_DATE_KEY, pendingLatestDate); } catch (_) {}
+  }
+  const banner = document.getElementById("newResultsBanner");
+  if (banner) banner.classList.remove("show");
+}
+
+window.addEventListener("load", function () {
+  const latestDate = typeof getLatestRecordDate === "function" ? getLatestRecordDate() : "";
+  if (latestDate) checkNewResultsBanner(latestDate);
+});
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
