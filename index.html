@@ -4117,26 +4117,39 @@ const privacyEl = Array.from(document.querySelectorAll('a, button')).find((el) =
   cleanText(el.textContent).includes('Privacy Policy')
 );
 if (privacyEl && dict.privacyLink) privacyEl.textContent = dict.privacyLink;
-  const currentLang = lang || getCurrentAppLang();
+ try {
+  const syncLang = String(
+    lang ||
+      window.__SL_CURRENT_LANG ||
+      localStorage.getItem("sl_lang") ||
+      document.documentElement.lang ||
+      "si"
+  );
 
-// 1. All chip button
-const allChip = document.querySelector('#providerChips [data-provider="ALL"]');
-if (allChip) {
-  allChip.textContent =
-    currentLang === "si" ? "සියල්ල" : currentLang === "ta" ? "அனைத்தும்" : "All";
-}
+  const allChip = document.querySelector('#providerChips [data-provider="ALL"]');
+  if (allChip) {
+    allChip.textContent =
+      syncLang.startsWith("si")
+        ? "සියල්ල"
+        : syncLang.startsWith("ta")
+          ? "அனைத்தும்"
+          : "All";
+  }
 
-// 2. History heading
-const historyTitleEl = document.getElementById("historyTitle");
-if (historyTitleEl) {
-  historyTitleEl.textContent =
-    currentLang === "si" ? "ඉතිහාසය" : currentLang === "ta" ? "வரலாறு" : "History";
-}
+  const historyTitleEl = document.getElementById("historyTitle");
+  if (historyTitleEl) {
+    historyTitleEl.textContent =
+      syncLang.startsWith("si")
+        ? "ඉතිහාසය"
+        : syncLang.startsWith("ta")
+          ? "வரலாறு"
+          : "History";
+  }
 
-// 3. Cache sync badge + Update Now button
-if (typeof renderCacheSyncUI === "function") {
-  renderCacheSyncUI();
-}
+  if (typeof renderCacheSyncUI === "function") {
+    renderCacheSyncUI();
+  }
+} catch (_) {}
 }
 
 document.querySelectorAll('.sl-lang-btn').forEach((btn) => {
