@@ -4464,7 +4464,73 @@ let seenKey = "";
     }
   }
 }
+let lastResultsSource = typeof lastResultsSource !== "undefined" ? lastResultsSource : "cache";
+let isRefreshingLotteryData = typeof isRefreshingLotteryData !== "undefined" ? isRefreshingLotteryData : false;
 
+function getCurrentAppLang() {
+  const active = document.querySelector(".sl-lang-btn.active");
+  const lang = (active && active.dataset && active.dataset.lang) || document.documentElement.lang || "si";
+  if (lang.startsWith("en")) return "en";
+  if (lang.startsWith("ta")) return "ta";
+  return "si";
+}
+
+function getSyncStrings() {
+  const lang = getCurrentAppLang();
+  const dict = {
+    si: {
+      live: "සජීවී",
+      cache: "Cache",
+      updating: "යාවත්කාලීන වෙමින්...",
+      updateBtn: "Update Now",
+      updatingBtn: "Updating...",
+      updatedToast: "ප්‍රතිඵල යාවත්කාලීන වුණා",
+      offlineToast: "Offline — Cache දත්ත පෙන්වයි"
+    },
+    en: {
+      live: "Live",
+      cache: "Cache",
+      updating: "Updating...",
+      updateBtn: "Update Now",
+      updatingBtn: "Updating...",
+      updatedToast: "Results updated",
+      offlineToast: "Offline — showing cached data"
+    },
+    ta: {
+      live: "நேரலை",
+      cache: "Cache",
+      updating: "புதுப்பிக்கிறது...",
+      updateBtn: "Update Now",
+      updatingBtn: "Updating...",
+      updatedToast: "முடிவுகள் புதுப்பிக்கப்பட்டன",
+      offlineToast: "Offline — Cache தரவு காட்டப்படுகிறது"
+    }
+  };
+  return dict[lang] || dict.si;
+}
+
+function renderCacheSyncUI() {
+  const wrap = document.getElementById("cacheSyncStatus");
+  const textEl = document.getElementById("cacheSyncText");
+  const btnEl = document.getElementById("forceUpdateBtn");
+  if (!wrap || !textEl || !btnEl) return;
+
+  const s = getSyncStrings();
+  const offline = !navigator.onLine || lastResultsSource === "cache";
+
+  wrap.classList.toggle("is-offline", offline);
+  wrap.classList.toggle("is-updating", Boolean(isRefreshingLotteryData));
+
+  if (isRefreshingLotteryData) {
+    textEl.textContent = s.updating;
+    btnEl.textContent = s.updatingBtn;
+    btnEl.disabled = true;
+  } else {
+    textEl.textContent = navigator.onLine && lastResultsSource === "online" ? s.live : s.cache;
+    btnEl.textContent = s.updateBtn;
+    btnEl.disabled = false;
+  }
+}
 function openLatestFromBanner() {
   if (pendingLatestDate) {
     try {
