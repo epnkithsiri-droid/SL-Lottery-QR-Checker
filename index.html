@@ -933,6 +933,39 @@ body.dark-mode #newResultsText::before {
   max-height: 70vh;
   padding-bottom: 24px;
 }
+    /* 1. Modal & tab content header එකට යට නොවී තියන්න */
+.modal-backdrop,
+.sl-modal-backdrop,
+[role="dialog"],
+.modal,
+.modal-dialog {
+  z-index: 9999 !important;
+}
+
+.modal-content,
+.sl-modal,
+[role="dialog"] > div {
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  z-index: 10000 !important;
+}
+
+/* 2. Feedback ඇතුළු හැම tab එකක්ම single line එකේ තියන්න */
+.modal-tabs button,
+.sl-tabs button,
+[role="tablist"] button,
+.tab-btn,
+.sl-tab {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+}
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
