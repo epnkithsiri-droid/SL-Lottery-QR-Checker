@@ -4107,6 +4107,7 @@ const phraseMap = new Map([
   ['QR Code Scan කරන්න', dict.scanBtn],
   ['Scan QR Code', dict.scanBtn],
   ['QR Code Scan செய்க', dict.scanBtn]
+  
 ]);
 
 document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) => {
@@ -4116,6 +4117,27 @@ document.querySelectorAll('h1, h2, h3, p, span, button, a, div').forEach((el) =>
   const val = phraseMap.get(key);
   if (val) el.textContent = val;
 });
+  function syncResultCardActionLabels() {
+  const lang = (document.documentElement.lang || window.__slLang || "si").toLowerCase();
+  const labels = {
+    si: { share: "ප්‍රතිඵලය Share කරන්න", copy: "Copy" },
+    en: { share: "Share Result", copy: "Copy" },
+    ta: { share: "முடிவைப் பகிர்", copy: "நகலெடு" }
+  };
+  const current = labels[lang] || labels.si;
+  const resultBox = document.getElementById("result");
+  if (!resultBox) return;
+
+  resultBox.querySelectorAll("button").forEach(btn => {
+    const txt = (btn.textContent || "").trim();
+    if (txt.includes("Share") || txt.includes("බෙදා") || txt.includes("பகிர்") || btn.id === "shareResultBtn") {
+      btn.textContent = current.share;
+    } else if (txt === "Copy" || txt === "நகலெடு" || txt.includes("Copy")) {
+      btn.textContent = current.copy;
+    }
+  });
+}
+syncResultCardActionLabels();
 const cleanPhraseMap = new Map(
   Array.from(phraseMap.entries()).map(([k, v]) => [cleanText(k), v])
 );
