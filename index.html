@@ -878,6 +878,44 @@ body.dark-mode #newResultsText::before {
     display: none;
   }
 }
+  /* Modal tab bar - keep all tabs on one horizontal line */
+.sl-tabs,
+[role="tablist"] {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  scrollbar-width: none;
+}
+
+.sl-tabs::-webkit-scrollbar,
+[role="tablist"]::-webkit-scrollbar {
+  display: none;
+}
+
+.sl-tab,
+[role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  flex-direction: row;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.sl-tab svg,
+.sl-tab i,
+[role="tab"] svg,
+[role="tab"] i {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}  
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
