@@ -878,27 +878,34 @@ body.dark-mode #newResultsText::before {
     display: none;
   }
 }
+/* Align #slMenuSheet to the left alongside the menu button */
 #slMenuOverlay.open {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 12px !important;
+  display: block !important;
+  padding: 0 !important;
+  background: rgba(2, 6, 23, 0.72) !important;
 }
 
-#slMenuOverlay #slMenuSheet {
-  width: min(560px, calc(100vw - 24px)) !important;
-  max-height: calc(100dvh - 24px) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
+#slMenuOverlay #slMenuSheet,
+#slMenuOverlay .sl-menu-sheet {
+  position: fixed !important;
+  top: 66px !important;
+  left: 14px !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  width: min(560px, calc(100vw - 28px)) !important;
+  max-height: calc(100dvh - 82px) !important;
+  transform: none !important;
 }
 
-#slMenuOverlay #slMenuSheet > .sl-tab-panel,
-#slMenuOverlay #slMenuSheet > [id^="sl-tab-"] {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  overflow-y: auto !important;
-  width: 100% !important;
+@media (max-width: 600px) {
+  #slMenuOverlay #slMenuSheet,
+  #slMenuOverlay .sl-menu-sheet {
+    top: 62px !important;
+    left: 10px !important;
+    width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 74px) !important;
+  }
 }
   </style>
   <!-- Google tag (gtag.js) -->
