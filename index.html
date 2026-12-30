@@ -3227,6 +3227,8 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
       <button class="sl-tab-btn" type="button" data-tab="sl-tab-check">🎟️ Check</button>
       <button class="sl-tab-btn" type="button" data-tab="sl-tab-about">ℹ️ About</button>
       <button class="sl-tab-btn" type="button" data-tab="sl-tab-legal">🔒 Legal</button>
+<button class="sl-tab-btn" type="button" data-tab="sl-tab-feedback">💬 Feedback</button>
+</div>
     </div>
 
     <div class="sl-tab-body">
@@ -3340,6 +3342,26 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
   • <span id="slPrivacyBullet2">Your personal data or photos are never uploaded to any server.</span>
 </p>
       </div>
+      <!-- Tab 4: Feedback -->
+<div id="sl-tab-feedback" class="sl-tab-pane">
+  <div class="sl-setting-title" style="margin-bottom:6px;">Feedback</div>
+
+  <label for="fbType">වර්ගය</label>
+  <select id="fbType">
+    <option value="Suggestion">යෝජනාවක්</option>
+    <option value="Bug">දෝෂයක් (Bug)</option>
+    <option value="Result Issue">ප්‍රතිඵල ගැටලුවක්</option>
+  </select>
+
+  <label for="fbMessage">පණිවිඩය</label>
+  <textarea id="fbMessage" rows="4" placeholder="මෙතන ලියන්න..."></textarea>
+
+  <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+    <button type="button" class="btn-primary" onclick="sendFeedbackEmail()">Email</button>
+    <button type="button" class="btn-soft" onclick="sendFeedbackWhatsApp()">WhatsApp</button>
+    <button type="button" class="btn-soft" onclick="copyFeedbackText()">Copy</button>
+  </div>
+</div>
     </div>
   </div>
 </div>
@@ -4774,6 +4796,28 @@ window.addEventListener("load", function () {
   }
       
 }
+  function notifyFeedback(msg) {
+  if (typeof showToast === "function") {
+    showToast(msg);
+  } else {
+    alert(msg);
+  }
+}
+
+function buildFeedbackText() {
+  const type = document.getElementById("fbType")?.value || "Feedback";
+  const msg = (document.getElementById("fbMessage")?.value || "").trim();
+  if (!msg) return null;
+  return `[SL Lottery QR Checker - ${type}]\n${msg}`;
+}
+
+function sendFeedbackEmail() {
+  const text = buildFeedbackText();
+  if (!text) return notifyFeedback("කරුණාකර පණිවිඩයක් ලියන්න.");
+  const email = "epnkithsiri@gmail.com";
+  window.location.href = `mailto:${email}?subject=${encodeURIComponent("App Feedback")}&body=${encodeURIComponent(text)}`;
+}
+
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
