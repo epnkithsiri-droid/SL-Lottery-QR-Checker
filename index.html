@@ -4466,6 +4466,15 @@ window.addEventListener("load", function () {
   const latestDate = typeof getLatestRecordDate === "function" ? getLatestRecordDate() : "";
   if (latestDate) checkNewResultsBanner(latestDate);
 });
+    document.addEventListener("click", (e) => {
+  if (e.target.closest("#slLangBar .sl-lang-btn, [data-lang], .lang-btn")) {
+    setTimeout(() => {
+      if (typeof refreshNewResultsBannerLang === "function") {
+        refreshNewResultsBannerLang();
+      }
+    }, 50);
+  }
+});
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
