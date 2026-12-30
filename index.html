@@ -878,59 +878,61 @@ body.dark-mode #newResultsText::before {
     display: none;
   }
 }
- /* Modal & Feedback tab clean layout */
-.modal-backdrop,
-.sl-modal-backdrop,
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
+/* Exact fix for #slMenuOverlay & .sl-menu-sheet */
+#slMenuOverlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
-}
-
-.modal-content,
-.sl-modal,
-[role="dialog"] {
-  width: min(100%, 560px);
-  max-height: calc(100dvh - 24px);
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
-  position: relative;
-  z-index: 100000;
+  background: rgba(0, 0, 0, 0.55);
 }
 
-.sl-tabs,
-[role="tablist"] {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 6px;
-  flex-shrink: 0;
+#slMenuOverlay.open,
+#slMenuOverlay.show,
+#slMenuOverlay[style*="display: block"],
+#slMenuOverlay[style*="display: flex"] {
+  display: flex !important;
 }
 
-.sl-tab,
-[role="tab"],
-.sl-tabs button,
-[role="tablist"] button {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  flex-shrink: 0;
+#slMenuOverlay .sl-menu-sheet {
+  width: min(100%, 560px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 100000 !important;
 }
 
-.modal-body,
-.sl-modal-body,
-[role="tabpanel"]:not([hidden]) {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+#slMenuOverlay .sl-menu-header,
+#slMenuOverlay .sl-tabs {
+  flex-shrink: 0 !important;
+}
+
+#slMenuOverlay .sl-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 6px !important;
+}
+
+#slMenuOverlay .sl-tab-btn {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* Modal body scroll inside #slMenuSheet */
+#slMenuOverlay .sl-menu-sheet > :not(.sl-menu-header):not(.sl-tabs) {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
 }
   </style>
   <!-- Google tag (gtag.js) -->
