@@ -878,73 +878,27 @@ body.dark-mode #newResultsText::before {
     display: none;
   }
 }
-/* Unified single dialog for #slMenuSheet */
-#slMenuOverlay {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99999 !important;
-  display: none;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
-  background: rgba(2, 6, 23, 0.65) !important;
-}
-
 #slMenuOverlay.open {
   display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px !important;
 }
 
-#slMenuOverlay #slMenuSheet,
-#slMenuOverlay .sl-menu-sheet,
-#slMenuOverlay .sl-menu-sheet.sl-dark {
-  position: relative !important;
-  inset: auto !important;
-  left: auto !important;
-  top: auto !important;
-  right: auto !important;
-  transform: none !important;
-  opacity: 1 !important;
+#slMenuOverlay #slMenuSheet {
   width: min(560px, calc(100vw - 24px)) !important;
   max-height: calc(100dvh - 24px) !important;
-  margin: 0 auto !important;
   display: flex !important;
   flex-direction: column !important;
-  flex-wrap: nowrap !important;
   overflow: hidden !important;
-  background: #0f172a !important;
-  color: #f8fafc !important;
-  border: 1px solid #334155 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.55) !important;
 }
 
-#slMenuOverlay .sl-menu-header,
-#slMenuOverlay .sl-tabs {
-  flex: 0 0 auto !important;
-  width: 100% !important;
-}
-
-#slMenuOverlay .sl-tabs {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  gap: 6px !important;
-}
-
-#slMenuOverlay .sl-tab-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-}
-
-#slMenuOverlay .sl-menu-sheet > :not(.sl-menu-header):not(.sl-tabs) {
+#slMenuOverlay #slMenuSheet > .sl-tab-panel,
+#slMenuOverlay #slMenuSheet > [id^="sl-tab-"] {
   flex: 1 1 auto !important;
   min-height: 0 !important;
-  width: 100% !important;
   overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch !important;
+  width: 100% !important;
 }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -4859,6 +4813,19 @@ function sendFeedbackEmail() {
   window.location.href = `mailto:${email}?subject=${encodeURIComponent("App Feedback")}&body=${encodeURIComponent(text)}`;
 }
 
+</script>
+  <script>
+(function () {
+  const overlay = document.getElementById('slMenuOverlay');
+  const sheet = document.getElementById('slMenuSheet');
+  if (!overlay || !sheet) return;
+
+  overlay.querySelectorAll('.sl-tab-panel, [id^="sl-tab-"]').forEach(panel => {
+    if (panel.parentElement !== sheet) {
+      sheet.appendChild(panel);
+    }
+  });
+})();
 </script>
 <!-- ===== End Main Menu Modal ===== -->
 </body>
