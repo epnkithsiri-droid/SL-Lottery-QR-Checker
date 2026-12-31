@@ -931,6 +931,24 @@ body.dark-mode #newResultsText::before {
   color: #f8fafc !important;
   border: 1px solid #475569 !important;
 }
+   /* Nudge #slMenuSheet slightly further left toward the menu button */
+#slMenuOverlay #slMenuSheet,
+#slMenuOverlay .sl-menu-sheet {
+  top: 122px !important;
+  left: 24px !important;
+  width: min(620px, calc(100vw - 40px)) !important;
+  max-height: calc(100dvh - 140px) !important;
+}
+
+@media (max-width: 600px) {
+  #slMenuOverlay #slMenuSheet,
+  #slMenuOverlay .sl-menu-sheet {
+    top: 112px !important;
+    left: 12px !important;
+    width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 128px) !important;
+  }
+} 
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCGX2KJ686"></script>
