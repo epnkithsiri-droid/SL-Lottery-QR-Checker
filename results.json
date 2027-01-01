@@ -142,7 +142,8 @@
     "provider": "NLB",
     "draw": "994",
     "date": "2027-01-01",
-    "winning_numbers": "5 5 1 5 5 4",
+     "letter": "K",
+    "winning_numbers": "5 5 1 5 5 4 1 5 5",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": null
@@ -163,6 +164,7 @@
     "provider": "NLB",
     "draw": "535",
     "date": "2027-01-01",
+     "zodiac": "Cancer / කටක",
     "winning_numbers": "29 34 56",
     "letterColor": "#111827",
     "specialNumbers": [],
