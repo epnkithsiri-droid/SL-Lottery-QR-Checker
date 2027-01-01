@@ -2,6 +2,217 @@
   {
     "name": "Mahajana Sampatha",
     "provider": "NLB",
+    "draw": "6419",
+    "date": "2027-01-01",
+    "letter": "K",
+    "winning_numbers": "0 7 4 1 5 5",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Shanida",
+    "provider": "DLB",
+    "draw": "5554",
+    "date": "2027-01-01",
+    "letter": "D",
+    "winning_numbers": "18 24 33 46",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Lagna Wasana",
+    "provider": "DLB",
+    "draw": "5105",
+    "date": "2027-01-01",
+    "letter": "Taurus / වෘෂභ",
+    "zodiac": "Taurus / වෘෂභ",
+    "winning_numbers": "24 29 51 58",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Govisetha",
+    "provider": "NLB",
+    "draw": "4661",
+    "date": "2027-01-01",
+    "letter": "U",
+    "winning_numbers": "4 29 31 61",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Super Ball",
+    "provider": "DLB",
+    "draw": "3393",
+    "date": "2027-01-01",
+    "letter": "W",
+    "winning_numbers": "03 06 19 51",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Ada Kotipathi",
+    "provider": "DLB",
+    "draw": "3219",
+    "date": "2027-01-01",
+    "letter": "B",
+    "winning_numbers": "61 65 69 74",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Mega Power",
+    "provider": "NLB",
+    "draw": "2767",
+    "date": "2027-01-01",
+    "letter": "K",
+    "winning_numbers": "9 1 39 57 71",
+    "special_number": "09",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "09"
+    ],
+    "specialColor": null
+  },
+  {
+    "name": "Kapruka",
+    "provider": "DLB",
+    "draw": "2569",
+    "date": "2027-01-01",
+    "letter": "W",
+    "winning_numbers": "04 06 08 53 08",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "08"
+    ],
+    "specialColor": "#fb7185"
+  },
+  {
+    "name": "Dhana Nidhanaya",
+    "provider": "NLB",
+    "draw": "2449",
+    "date": "2027-01-01",
+    "letter": "V",
+    "winning_numbers": "7 29 54 76",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Handahana",
+    "provider": "NLB",
+    "draw": "1728",
+    "date": "2027-01-01",
+    "letter": "Aquarius / කුම්භ",
+    "zodiac": "Aquarius / කුම්භ",
+    "winning_numbers": "2 11 41 58",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Sasiri",
+    "provider": "DLB",
+    "draw": "1223",
+    "date": "2027-01-01",
+    "winning_numbers": "05 10 39",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Supiri Dhana Sampatha",
+    "provider": "DLB",
+    "draw": "1127",
+    "date": "2027-01-01",
+    "letter": "J",
+    "winning_numbers": "8 8 2 7 5 9",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Ada Sampatha",
+    "provider": "NLB",
+    "draw": "994",
+    "date": "2027-01-01",
+    "winning_numbers": "5 5 1 5 5 4",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Jaya Sampatha",
+    "provider": "DLB",
+    "draw": "601",
+    "date": "2027-01-01",
+    "letter": "J",
+    "winning_numbers": "2 7 5 9",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Suba-dawusak",
+    "provider": "NLB",
+    "draw": "535",
+    "date": "2027-01-01",
+    "winning_numbers": "29 34 56",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "promotionalNumbers": [
+      "4 2 3 7",
+      "2 3 7"
+    ],
+    "specialColor": null
+  },
+  {
+    "name": "Waasi",
+    "provider": "DLB",
+    "draw": "93",
+    "date": "2027-01-01",
+    "letter": "R",
+    "winning_numbers": "28 47 07",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "07"
+    ],
+    "specialColor": null
+  },
+  {
+    "name": "Ayubo",
+    "provider": "NLB",
+    "draw": "82",
+    "date": "2027-01-01",
+    "letter": "O",
+    "winning_numbers": "6 9 5 6",
+    "letterColor": "#111827",
+    "specialNumbers": [],
+    "specialColor": null
+  },
+  {
+    "name": "Lagna Waasi",
+    "provider": "NLB",
+    "draw": "4",
+    "date": "2027-01-01",
+    "letter": "Libra / තුලා",
+    "zodiac": "Libra / තුලා",
+    "winning_numbers": "40 92 33",
+    "letterColor": "#111827",
+    "specialNumbers": [
+      "33"
+    ],
+    "specialColor": null
+  },
+  {
+    "name": "Mahajana Sampatha",
+    "provider": "NLB",
     "draw": "6418",
     "date": "2026-12-31",
     "letter": "R",
@@ -164,7 +375,7 @@
     "provider": "NLB",
     "draw": "534",
     "date": "2026-12-31",
-     "zodiac": "Cancer / කටක",
+    "zodiac": "Cancer / කටක",
     "winning_numbers": "21 37 57",
     "letterColor": "#111827",
     "specialNumbers": [],
