@@ -19,7 +19,17 @@
     "winning_numbers": "18 24 33 46",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": null
+    "specialColor": null,
+    "secondChance": {
+      "label": "Lucky Chance / 2nd Chance",
+      "digits": [
+        "1",
+        "5",
+        "1",
+        "6",
+        "4"
+      ]
+    }
   },
   {
     "name": "Lagna Wasana",
@@ -53,7 +63,17 @@
     "winning_numbers": "03 06 19 51",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": null
+    "specialColor": null,
+    "secondChance": {
+      "label": "Lucky Chance / 2nd Chance",
+      "digits": [
+        "5",
+        "3",
+        "7",
+        "5",
+        "9"
+      ]
+    }
   },
   {
     "name": "Ada Kotipathi",
@@ -142,8 +162,8 @@
     "provider": "NLB",
     "draw": "994",
     "date": "2027-01-01",
-     "letter": "K",
-    "winning_numbers": "5 5 1 5 5 4 1 5 5",
+    "letter": "K",
+    "winning_numbers": "5 5 1 5 5 4",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": null
@@ -164,7 +184,7 @@
     "provider": "NLB",
     "draw": "535",
     "date": "2027-01-01",
-     "zodiac": "Cancer / කටක",
+    "zodiac": "Cancer / කටක",
     "winning_numbers": "29 34 56",
     "letterColor": "#111827",
     "specialNumbers": [],
