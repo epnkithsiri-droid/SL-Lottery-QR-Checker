@@ -3274,31 +3274,38 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
     font-size: 12px;
   }
 }
- /* Fallback mobile scroll fix for #slMenuOverlay & Saved Tickets */
-#slMenuOverlay {
+/* Fix dialog scrolling and stop background scroll */
+#slMenuOverlay,
+#slMenuOverlay.open,
+#slMenuOverlay.is-open,
+#slMenuOverlay.active {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  padding: 12px !important;
+}
+
+#slMenuOverlay > div,
+#slMenuOverlay [id*="sheet"],
+#slMenuOverlay [class*="sheet"],
+#slMenuOverlay [id*="panel"] {
+  max-height: calc(100dvh - 24px) !important;
   overflow-y: auto !important;
   -webkit-overflow-scrolling: touch !important;
   overscroll-behavior: contain !important;
-  max-height: 100dvh !important;
 }
 
-#slMenuOverlay [id*="sheet"],
-#slMenuOverlay [class*="sheet"],
-#slMenuOverlay [id*="panel"],
-#slMenuOverlay [class*="body"],
-#slMenuOverlay [class*="content"] {
-  max-height: none !important;
-  overflow: visible !important;
-}
-
-/* Watchlist / Saved Tickets list එක ඇතුළෙන් scroll වීමට */
+/* Watchlist list එක පමණක් scroll කරන්න ඕනේ නම් */
 #slMenuOverlay [id*="watchlist"],
 #slMenuOverlay [class*="watchlist"],
 #slMenuOverlay [id*="saved"],
 #slMenuOverlay [class*="saved"] {
-  max-height: 260px !important;
+  max-height: 240px !important;
   overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch !important;
 }
 </style>
 
