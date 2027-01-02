@@ -142,7 +142,8 @@
     "provider": "NLB",
     "draw": "995",
     "date": "2027-01-02",
-    "winning_numbers": "0 8 9 0 8 3",
+    "letter": "Y",
+    "winning_numbers": "0 8 9 0 8 3 9 0 8",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": null
@@ -163,6 +164,7 @@
     "provider": "NLB",
     "draw": "536",
     "date": "2027-01-02",
+    "zodiac": "Aquarius / කුම්භ",
     "winning_numbers": "14 31 33",
     "letterColor": "#111827",
     "specialNumbers": [],
