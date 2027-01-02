@@ -3274,19 +3274,21 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
     font-size: 12px;
   }
 }
-/* Fix dialog scrolling and stop background scroll */
-#slMenuOverlay,
-#slMenuOverlay.open,
-#slMenuOverlay.is-open,
-#slMenuOverlay.active {
+/* Fix dialog scrolling WITHOUT forcing it open */
+#slMenuOverlay {
   position: fixed !important;
   inset: 0 !important;
   z-index: 99999 !important;
   overflow: hidden !important;
+  padding: 12px !important;
+}
+
+#slMenuOverlay.open,
+#slMenuOverlay.is-open,
+#slMenuOverlay.active {
   display: flex !important;
   align-items: flex-start !important;
   justify-content: flex-start !important;
-  padding: 12px !important;
 }
 
 #slMenuOverlay > div,
@@ -3299,7 +3301,7 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
   overscroll-behavior: contain !important;
 }
 
-/* Watchlist list එක පමණක් scroll කරන්න ඕනේ නම් */
+/* Watchlist list එක ඇතුළෙන් scroll වීමට */
 #slMenuOverlay [id*="watchlist"],
 #slMenuOverlay [class*="watchlist"],
 #slMenuOverlay [id*="saved"],
