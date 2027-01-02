@@ -19,7 +19,17 @@
     "winning_numbers": "14 18 58 66",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": null
+    "specialColor": null,
+    "secondChance": {
+      "label": "Lucky Chance / 2nd Chance",
+      "digits": [
+        "2",
+        "7",
+        "5",
+        "0",
+        "0"
+      ]
+    }
   },
   {
     "name": "Lagna Wasana",
@@ -53,7 +63,17 @@
     "winning_numbers": "06 36 72 78",
     "letterColor": "#111827",
     "specialNumbers": [],
-    "specialColor": null
+    "specialColor": null,
+    "secondChance": {
+      "label": "Lucky Chance / 2nd Chance",
+      "digits": [
+        "2",
+        "9",
+        "6",
+        "0",
+        "9"
+      ]
+    }
   },
   {
     "name": "Ada Kotipathi",
@@ -143,7 +163,7 @@
     "draw": "995",
     "date": "2027-01-02",
     "letter": "Y",
-    "winning_numbers": "0 8 9 0 8 3 9 0 8",
+    "winning_numbers": "0 8 9 0 8 3",
     "letterColor": "#111827",
     "specialNumbers": [],
     "specialColor": null
