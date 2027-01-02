@@ -3274,6 +3274,29 @@ body.theme-light #slLangBar .sl-lang-btn:not(.active) {
     font-size: 12px;
   }
 }
+  /* Fix scrolling inside #slMenuSheet and Check tab on mobile */
+#slMenuOverlay #slMenuSheet,
+#slMenuOverlay .sl-menu-sheet {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 90vh !important;
+  max-height: 90dvh !important;
+  overflow: hidden !important;
+}
+
+#slMenuOverlay .sl-tab-body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  min-height: 0 !important;
+  padding-bottom: 24px !important;
+}
+
+#slMenuOverlay #sl-tab-check {
+  overflow-y: visible !important;
+  padding-bottom: 20px !important;
+}
 </style>
 
 <!-- Menu Button (Top Left) -->
